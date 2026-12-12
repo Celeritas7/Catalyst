@@ -1,0 +1,173 @@
+# Catalyst: fixed Burmese practice sentences (sentence bank, first batch).
+# Written by hand, with no AI generation calls or quota. Edit this file, then run:
+#   node tools/build_sentence_bank.mjs
+# That checks every sentence and writes data/sentence-bank/my.built.json and
+# sql/catalyst-bank-my.sql. Generating SQL does not authorize applying it to a database.
+#
+# Every sentence is draft material: checked stays false until a native speaker
+# reviews it, as in data/grammar.yaml.
+#   t     - Burmese text, words separated by spaces as in grammar.yaml
+#   h     - the part that shows the lesson's grammar (text or list, must appear in t)
+#   e     - English meaning
+#   mr    - Marathi meaning (male speaker's verb forms; see speaker below)
+#   words - KG Chart words used, by the keys in the words list below
+#   dev   - optional Devanagari override; otherwise the pinned Burmese converter writes it
+# Concept ids are the ids in data/grammar.yaml.
+
+language: my
+speaker: male   # ကျွန်တော် and Marathi -तो forms. A woman says ကျွန်မ and -ते.
+source: "KG Chart Burmese words (kg_chart_vocabulary_translations), read 2026-12-12"
+
+# KG Chart words used in this batch: Burmese and Marathi exactly as KG Chart has them.
+# A few KG entries are whole phrases (ပူတယ်။); the stem used in sentences is given.
+words:
+  fish:            {my: ငါး, mr: मासा, topic: food}
+  chicken:         {my: ကြက်သား, mr: चिकन, topic: food}
+  beef:            {my: အမဲသား, mr: गोमांस, topic: food}
+  pork:            {my: ဝက်သား, mr: डुकराचे मांस, topic: food}
+  egg:             {my: ကြက်ဥ, mr: अंडे, topic: food}
+  bread:           {my: ပေါင်မုန့်, mr: ब्रेड, topic: food}
+  pizza:           {my: ပီဇာ, mr: पिझ्झा, topic: food}
+  hamburger:       {my: ဟမ်ဘာဂါ, mr: हॅम्बर्गर, topic: food}
+  rice:            {my: ထမင်း, mr: भात, topic: food}
+  apple:           {my: ပန်းသီး, mr: सफरचंद, topic: fruits}
+  water:           {my: ရေ, mr: पाणी, topic: drink}
+  tea:             {my: လက်ဖက်ရည်, mr: चहा, topic: drink}
+  coffee:          {my: ကော်ဖီ, mr: कॉफी, topic: drink}
+  orange_juice:    {my: လိမ္မော်သီးဖျော်ရည်, mr: संत्र्याचा रस, topic: drink}
+  beer:            {my: ဘီယာ, mr: बिअर, topic: drink}
+  wine:            {my: ဝိုင်, mr: वाइन, topic: drink}
+  sugar:           {my: သကြား, mr: साखर, topic: seasoning}
+  butter:          {my: ထောပတ်, mr: लोणी, topic: seasoning}
+  dog:             {my: ခွေး, mr: कुत्रा, topic: animals}
+  cat:             {my: ကြောင်, mr: मांजर, topic: animals}
+  horse:           {my: မြင်း, mr: घोडा, topic: animals}
+  elephant:        {my: ဆင်, mr: हत्ती, topic: animals}
+  father:          {my: ဖေဖေ, mr: वडील, topic: family}
+  mother:          {my: မေမေ, mr: आई, topic: family}
+  elder_brother:   {my: အစ်ကို, mr: दादा, topic: family}
+  younger_brother: {my: ညီ, mr: लहान भाऊ, topic: family}
+  younger_sister:  {my: ညီမ, mr: लहान बहीण, topic: family}
+  dish:            {my: ပန်းကန်, mr: ताट, topic: tableware}
+  cup:             {my: ခွက်, mr: कप, topic: tableware}
+  bus:             {my: ဘတ်စ်ကား, mr: बस, topic: transportation}
+  train:           {my: ရထား, mr: रेल्वे, topic: transportation}
+  car:             {my: ကား, mr: कार, topic: transportation}
+  airplane:        {my: လေယာဉ်ပျံ, mr: विमान, topic: transportation}
+  bicycle:         {my: စက်ဘီး, mr: सायकल, topic: transportation}
+  taxi:            {my: တက္ကစီ, mr: टॅक्सी, topic: transportation}
+  soccer:          {my: ဘောလုံး, mr: फुटबॉल, topic: sport}
+  tennis:          {my: တင်းနစ်, mr: टेनिस, topic: sport}
+  room_key:        {my: အခန်းသော့, mr: खोलीची चावी, topic: hotel}
+  right:           {my: ညာဘက်, mr: उजवीकडे, topic: directions}
+  day:             {my: နေ့, mr: दिवस, topic: date}
+  today:           {my: ဒီနေ့, mr: आज, topic: date}
+  yesterday:       {my: မနေ့က, mr: काल, topic: date}
+  tomorrow:        {my: မနက်ဖြန်, mr: उद्या, topic: date}
+  day_after_tomorrow: {my: သဘက်ခါ, mr: परवा, topic: date}
+  monday:          {my: တနင်္လာနေ့, mr: सोमवार, topic: days_of_week}
+  friday:          {my: သောကြာနေ့, mr: शुक्रवार, topic: days_of_week}
+  saturday:        {my: စနေနေ့, mr: शनिवार, topic: days_of_week}
+  january:         {my: ဇန်နဝါရီလ, mr: जानेवारी, topic: months}
+  march:           {my: မတ်လ, mr: मार्च, topic: months}
+  rain:            {my: မိုး, mr: पाऊस, topic: weather}
+  hot:             {my: ပူ, mr: गरम, topic: weather}
+  cold:            {my: အေး, mr: थंड, topic: weather}
+
+sentences:
+  verb_final:
+    - {t: "ကျွန်တော် ငါး စားတယ်။", h: "စားတယ်", e: "I eat fish.", mr: "मी मासा खातो.", words: [fish]}
+    - {t: "ဖေဖေ ကော်ဖီ သောက်တယ်။", h: "သောက်တယ်", e: "Dad drinks coffee.", mr: "बाबा कॉफी पितात.", words: [father, coffee]}
+    - {t: "ကျွန်တော် ဘတ်စ်ကား စီးတယ်။", h: "စီးတယ်", e: "I take the bus.", mr: "मी बसने जातो.", words: [bus]}
+  modifier_before_noun:
+    - {t: "မနေ့က စားခဲ့တဲ့ ပီဇာ", h: "တဲ့", e: "the pizza I ate yesterday", mr: "काल खाल्लेला पिझ्झा", words: [yesterday, pizza]}
+    - {t: "ကော်ဖီ သောက်တဲ့ လူ", h: "တဲ့", e: "a person who drinks coffee", mr: "कॉफी पिणारा माणूस", words: [coffee]}
+    - {t: "ကျွန်တော် ဝယ်ခဲ့တဲ့ ပေါင်မုန့်", h: "တဲ့", e: "the bread I bought", mr: "मी विकत घेतलेला ब्रेड", words: [bread]}
+  topic_wa:
+    - {t: "ကျွန်တော်ကတော့ ကော်ဖီ သောက်မယ်။", h: "ကတော့", e: "As for me, I'll have coffee.", mr: "मी तर कॉफी पिणार.", words: [coffee]}
+    - {t: "မြင်းက မြန်တယ်။", h: "က", e: "Horses are fast.", mr: "घोडा वेगवान असतो.", words: [horse]}
+    - {t: "ဒီနေ့ကတော့ အေးတယ်။", h: "ကတော့", e: "Today, though, it's cold.", mr: "आज तर थंडी आहे.", words: [today, cold]}
+  subject_ga:
+    - {t: "ညီက ထမင်း ချက်တယ်။", h: "က", e: "My younger brother is the one who cooks the rice.", mr: "लहान भाऊ भात शिजवतो.", words: [younger_brother, rice]}
+    - {t: "ဘယ်သူက ကော်ဖီ သောက်မလဲ။", h: "က", e: "Who will have coffee?", mr: "कॉफी कोण पिणार?", words: [coffee]}
+    - {t: "ကြောင်က ငါး စားတယ်။", h: "က", e: "The cat eats fish.", mr: "मांजर मासा खाते.", words: [cat, fish]}
+  object_o:
+    - {t: "ကျွန်တော် ခွေးကို ချစ်တယ်။", h: "ကို", e: "I love the dog.", mr: "माझं कुत्र्यावर प्रेम आहे.", words: [dog]}
+    - {t: "ပေါင်မုန့် စားတယ်။", h: "ပေါင်မုန့်", e: "I eat bread. (no marker on a plain object)", mr: "मी ब्रेड खातो.", words: [bread]}
+    - {t: "ဒီ ပန်းကန်ကို ဆေးပါ။", h: "ကို", e: "Please wash this dish.", mr: "हे ताट धुवा.", words: [dish]}
+  place_de_ni:
+    - {t: "ဟိုတယ်မှာ ကော်ဖီ သောက်တယ်။", h: "မှာ", e: "I drink coffee at the hotel.", mr: "मी हॉटेलमध्ये कॉफी पितो.", words: [coffee]}
+    - {t: "ပန်းကန်ပေါ်မှာ ကြက်ဥ ရှိတယ်။", h: "မှာ", e: "There is an egg on the plate.", mr: "ताटात अंडे आहे.", words: [dish, egg]}
+    - {t: "ကားထဲမှာ ခွေး ရှိတယ်။", h: "မှာ", e: "There is a dog in the car.", mr: "गाडीत कुत्रा आहे.", words: [car, dog]}
+  direction_ni_e:
+    - {t: "ညီမကို ပန်းသီး ပေးတယ်။", h: "ကို", e: "I give an apple to my younger sister.", mr: "मी लहान बहिणीला सफरचंद देतो.", words: [younger_sister, apple]}
+    - {t: "ဖေဖေ့ကို ဖုန်း ဆက်မယ်။", h: "ကို", e: "I'll call Dad.", mr: "मी बाबांना फोन करणार.", words: [father]}
+    - {t: "ညာဘက်ကို ကွေ့ပါ။", h: "ကို", e: "Turn to the right.", mr: "उजवीकडे वळा.", words: [right]}
+  also_mo:
+    - {t: "ကျွန်တော်လည်း လက်ဖက်ရည် သောက်မယ်။", h: "လည်း", e: "I'll have tea too.", mr: "मीपण चहा पिणार.", words: [tea]}
+    - {t: "ကြက်သားလည်း စားတယ်၊ အမဲသားလည်း စားတယ်။", h: "လည်း", e: "I eat chicken, and beef too.", mr: "मी चिकनपण खातो, गोमांसपण खातो.", words: [chicken, beef]}
+    - {t: "မနက်ဖြန်လည်း မိုး ရွာမယ်။", h: "လည်း", e: "It will rain tomorrow too.", mr: "उद्यापण पाऊस पडेल.", words: [tomorrow, rain]}
+  from_until:
+    - {t: "တနင်္လာနေ့ကနေ သောကြာနေ့အထိ အလုပ်လုပ်တယ်။", h: [ကနေ, အထိ], e: "I work from Monday to Friday.", mr: "मी सोमवारपासून शुक्रवारपर्यंत काम करतो.", words: [monday, friday]}
+    - {t: "ဇန်နဝါရီလကနေ မတ်လအထိ အေးတယ်။", h: [ကနေ, အထိ], e: "It's cold from January to March.", mr: "जानेवारीपासून मार्चपर्यंत थंडी असते.", words: [january, march, cold]}
+    - {t: "ဘူတာကနေ ဘတ်စ်ကားနဲ့ လာတယ်။", h: ကနေ, e: "I come from the station by bus.", mr: "मी स्टेशनवरून बसने येतो.", words: [bus]}
+  possessive_no:
+    - {t: "အစ်ကိုရဲ့ ကား", h: "ရဲ့", e: "my elder brother's car", mr: "दादाची गाडी", words: [elder_brother, car]}
+    - {t: "ကျွန်တော့် ခွေး", h: "ကျွန်တော့်", e: "my dog (creaky tone ့ instead of ရဲ့)", mr: "माझा कुत्रा", words: [dog]}
+    - {t: "မေမေရဲ့ ထမင်း", h: "ရဲ့", e: "Mum's rice (the rice Mum cooks)", mr: "आईचा भात", words: [mother, rice]}
+  with_to:
+    - {t: "ပေါင်မုန့်နဲ့ ထောပတ် စားတယ်။", h: "နဲ့", e: "I eat bread and butter.", mr: "मी ब्रेड आणि लोणी खातो.", words: [bread, butter]}
+    - {t: "ညီနဲ့ တင်းနစ် ကစားတယ်။", h: "နဲ့", e: "I play tennis with my younger brother.", mr: "मी लहान भावाबरोबर टेनिस खेळतो.", words: [younger_brother, tennis]}
+    - {t: "ကော်ဖီကို သကြားနဲ့ သောက်တယ်။", h: "နဲ့", e: "I drink coffee with sugar.", mr: "मी साखर घालून कॉफी पितो.", words: [coffee, sugar]}
+  yes_no_ka:
+    - {t: "လက်ဖက်ရည် သောက်မလား။", h: "လား", e: "Will you have tea?", mr: "चहा घेणार का?", words: [tea]}
+    - {t: "ဒါ ငါးလား။", h: "လား", e: "Is this fish?", mr: "हा मासा आहे का?", words: [fish]}
+    - {t: "ကြောင် ရှိလား။", h: "လား", e: "Do you have a cat?", mr: "तुमच्याकडे मांजर आहे का?", words: [cat]}
+  wh_question:
+    - {t: "ဘာ သောက်မလဲ။", h: [ဘာ, လဲ], e: "What will you drink?", mr: "काय पिणार?", words: []}
+    - {t: "ဘတ်စ်ကား ဘယ်မှာ စီးရမလဲ။", h: [ဘယ်, လဲ], e: "Where do I catch the bus?", mr: "बस कुठे पकडायची?", words: [bus]}
+    - {t: "ဘယ်နေ့ သွားမလဲ။", h: [ဘယ်, လဲ], e: "Which day will you go?", mr: "कोणत्या दिवशी जाणार?", words: [day]}
+  tag_ne:
+    - {t: "ဒီနေ့ အေးတယ် နော်။", h: "နော်", e: "It's cold today, isn't it?", mr: "आज थंडी आहे ना?", words: [today, cold]}
+    - {t: "ဒီ ပီဇာ ကောင်းတယ် နော်။", h: "နော်", e: "This pizza is good, isn't it?", mr: "हा पिझ्झा छान आहे ना?", words: [pizza]}
+    - {t: "သောကြာနေ့ လာခဲ့ နော်။", h: "နော်", e: "Come on Friday, OK?", mr: "शुक्रवारी ये हं.", words: [friday]}
+  past:
+    - {t: "မနေ့က ကြက်သား စားခဲ့တယ်။", h: "ခဲ့", e: "I ate chicken yesterday.", mr: "मी काल चिकन खाल्लं.", words: [yesterday, chicken]}
+    - {t: "ကော်ဖီ သောက်ပြီးပြီ။", h: "ပြီးပြီ", e: "I've already had coffee.", mr: "माझी कॉफी पिऊन झाली.", words: [coffee]}
+    - {t: "မနေ့က ရထားနဲ့ သွားခဲ့တယ်။", h: "ခဲ့", e: "I went by train yesterday.", mr: "मी काल रेल्वेने गेलो.", words: [yesterday, train]}
+  progressive:
+    - {t: "အခု ထမင်း စားနေတယ်။", h: "နေ", e: "I'm having a meal now.", mr: "मी आता जेवतोय.", words: [rice]}
+    - {t: "ကြောင် အိပ်နေတယ်။", h: "နေ", e: "The cat is sleeping.", mr: "मांजर झोपली आहे.", words: [cat]}
+    - {t: "အခန်းသော့ ယူထားတယ်။", h: "ထား", e: "I've taken the room key (and have it).", mr: "मी खोलीची चावी घेऊन ठेवली आहे.", words: [room_key]}
+  future:
+    - {t: "မနက်ဖြန် ငါး ဝယ်မယ်။", h: "မယ်", e: "I'll buy fish tomorrow.", mr: "मी उद्या मासा विकत घेणार.", words: [tomorrow, fish]}
+    - {t: "သဘက်ခါ ရထား စီးမယ်။", h: "မယ်", e: "I'll take the train the day after tomorrow.", mr: "मी परवा रेल्वेने जाणार.", words: [day_after_tomorrow, train]}
+    - {t: "စနေနေ့ ဘောလုံး ကစားမယ်။", h: "မယ်", e: "I'll play football on Saturday.", mr: "मी शनिवारी फुटबॉल खेळणार.", words: [saturday, soccer]}
+  experience:
+    - {t: "ဆင် စီးဖူးတယ်။", h: "ဖူး", e: "I have ridden an elephant.", mr: "मी हत्तीवर बसलो आहे.", words: [elephant]}
+    - {t: "ဝိုင် မသောက်ဖူးဘူး။", h: "ဖူး", e: "I have never drunk wine.", mr: "मी कधीच वाइन प्यायलो नाही.", words: [wine]}
+    - {t: "လေယာဉ်ပျံ စီးဖူးလား။", h: "ဖူး", e: "Have you ever been on a plane?", mr: "तुम्ही कधी विमानात बसला आहात का?", words: [airplane]}
+  want_tai:
+    - {t: "ပီဇာ စားချင်တယ်။", h: "ချင်", e: "I want to eat pizza.", mr: "मला पिझ्झा खायचा आहे.", words: [pizza]}
+    - {t: "လိမ္မော်သီးဖျော်ရည် သောက်ချင်တယ်။", h: "ချင်", e: "I want to drink orange juice.", mr: "मला संत्र्याचा रस प्यायचा आहे.", words: [orange_juice]}
+    - {t: "ရထားနဲ့ သွားချင်တယ်။", h: "ချင်", e: "I want to go by train.", mr: "मला रेल्वेने जायचं आहे.", words: [train]}
+  ability:
+    - {t: "စက်ဘီး စီးတတ်တယ်။", h: "တတ်", e: "I can ride a bicycle. (I know how)", mr: "मला सायकल चालवता येते.", words: [bicycle]}
+    - {t: "ကျွန်တော် ထမင်း ချက်တတ်တယ်။", h: "တတ်", e: "I can cook rice. (I know how)", mr: "मला भात शिजवता येतो.", words: [rice]}
+    - {t: "ဒီနေ့ မလာနိုင်ဘူး။", h: "နိုင်", e: "I can't come today.", mr: "मी आज येऊ शकत नाही.", words: [today]}
+  because:
+    - {t: "ပူလို့ ရေ သောက်တယ်။", h: "လို့", e: "It's hot, so I drink water.", mr: "गरम आहे म्हणून मी पाणी पितो.", words: [hot, water]}
+    - {t: "မိုး ရွာနေလို့ တက္ကစီ စီးတယ်။", h: "လို့", e: "It's raining, so I take a taxi.", mr: "पाऊस पडतोय म्हणून मी टॅक्सी घेतो.", words: [rain, taxi]}
+    - {t: "ဗိုက်ဆာလို့ ဟမ်ဘာဂါ စားတယ်။", h: "လို့", e: "I'm hungry, so I eat a hamburger.", mr: "भूक लागली म्हणून मी हॅम्बर्गर खातो.", words: [hamburger]}
+  politeness:
+    - {t: "ရေ ပေးပါ။", h: "ပါ", e: "Water, please.", mr: "पाणी द्या.", words: [water]}
+    - {t: "လက်ဖက်ရည် တစ်ခွက် ပေးပါ။", h: "ပါ", e: "One cup of tea, please.", mr: "एक कप चहा द्या.", words: [tea, cup]}
+    - {t: "ကျေးဇူးပြုပြီး အခန်းသော့ ပေးပါ။", h: "ပါ", e: "Please give me the room key.", mr: "कृपया खोलीची चावी द्या.", words: [room_key]}
+  negation:
+    - {t: "ဝက်သား မစားဘူး။", h: [မ, ဘူး], e: "I don't eat pork.", mr: "मी डुकराचे मांस खात नाही.", words: [pork]}
+    - {t: "ဘီယာ မသောက်ဘူး။", h: [မ, ဘူး], e: "I don't drink beer.", mr: "मी बिअर पीत नाही.", words: [beer]}
+    - {t: "ဒီနေ့ ကား မမောင်းဘူး။", h: [မ, ဘူး], e: "I'm not driving today.", mr: "आज मी गाडी चालवत नाही.", words: [today, car]}
+  counters:
+    - {t: "ကြက်ဥ နှစ်လုံး ပေးပါ။", h: "နှစ်လုံး", e: "Two eggs, please.", mr: "दोन अंडी द्या.", words: [egg]}
+    - {t: "ခွေး သုံးကောင် ရှိတယ်။", h: "သုံးကောင်", e: "There are three dogs.", mr: "तीन कुत्रे आहेत.", words: [dog]}
+    - {t: "ကော်ဖီ တစ်ခွက် သောက်တယ်။", h: "တစ်ခွက်", e: "I drink a cup of coffee.", mr: "मी एक कप कॉफी पितो.", words: [coffee, cup]}
