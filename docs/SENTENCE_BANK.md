@@ -16,6 +16,9 @@ or network are involved.
   `checked` stays false) and adds the Devanagari line with the same pinned
   Burmese converter the lessons use.
 - `data/sentence-bank/my.built.json`: generated bank with Devanagari lines.
+- `js/catalyst-bank.js`: generated app copy. Each lesson's Learn tab shows a
+  "More Burmese sentences" step-through (reveal meaning, previous/next) when
+  Burmese is one of the lesson languages. It is bundled, so it works offline.
 - `sql/catalyst-bank-my.sql`: generated draft for Supabase (one new read-only
   table `catalyst_bank_sentences` plus the 72 rows). **Not applied.**
 
@@ -32,8 +35,6 @@ node tools/build_sentence_bank.mjs          # or --check to write nothing
 ## Not done yet (each needs the owner's go-ahead)
 
 1. Native-speaker review of the 72 sentences.
-2. Showing the bank in the app (for example, under each lesson's examples or as
-   a practice round), then `npm run build:app`.
-3. Loading into Supabase: review and run `sql/catalyst-bank-my.sql` once in the
+2. Loading into Supabase: review and run `sql/catalyst-bank-my.sql` once in the
    SQL editor. The app can also bundle `my.built.json` and work without this step.
-4. Japanese and Chinese banks in the same format.
+3. Japanese and Chinese banks in the same format.

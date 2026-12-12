@@ -535,8 +535,8 @@
         <div className="flex justify-between items-center text-sm text-slate-500 mt-4"><span>Sentence {Math.min(n+1,list.length)} of {list.length}</span><span>From your KG Chart words</span></div>
         <Example key={x.id} ex={{t:x.t,h:x.h,dev:x.dev,e:''}} lang={lang} settings={settings} conv={conv}/>
         {reveal && <div className="text-sm text-slate-600 mt-1"><div lang={language==='mr'?'mr':'en'}>{meaning}</div>{language==='mr' && settings.showEnglish && <div lang="en" className="mt-1 text-slate-500">{x.e}</div>}</div>}
-        <button className="quiet-btn w-full mt-2" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide meaning':'Think of the meaning, then tap to reveal'}</button>
-        <div className="flex gap-3 mt-4"><button className="quiet-btn flex-1" disabled={n===0} onClick={()=>{setN(i=>i-1);setReveal(false);}}>← Previous</button><button className="quiet-btn flex-1" disabled={n>=list.length-1} onClick={()=>{setN(i=>i+1);setReveal(false);}}>Next sentence →</button></div>
+        <button className="quiet-btn w-full mt-2" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide this meaning':'Say it in your head, then reveal the meaning'}</button>
+        <div className="flex gap-3 mt-4"><button className="quiet-btn flex-1" disabled={n===0} onClick={()=>{setN(i=>i-1);setReveal(false);}}>← Previous sentence</button><button className="quiet-btn flex-1" disabled={n>=list.length-1} onClick={()=>{setN(i=>i+1);setReveal(false);}}>Next sentence →</button></div>
       </div>;
     }
     function ConceptPage({ concept, concepts, settings, update, conv, session, openSettings }) {
