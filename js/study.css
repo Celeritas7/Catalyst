@@ -49,3 +49,4 @@ select:focus-visible{outline:3px solid #a995f5;outline-offset:3px}
 .pattern-result { padding: 1.25rem; border: 1px solid #d7cafa; border-radius: 1rem; background: #faf8ff; }
 .pattern-practice .quiet-btn { margin-right: .5rem; }
 @media (max-width: 640px) { .pattern-controls { grid-template-columns: 1fr; } }
+.language-switch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:#fff;border:1px solid #e5dfee;border-radius:18px;padding:14px 18px}.language-switch-label{font-size:13px;font-weight:700;color:#5e42a7}.lesson-open{font-size:12px;font-weight:700;color:#7454ca;white-space:nowrap}.lesson-link strong{font-size:14px}.lesson-link small{font-size:11px}.bank-teaser{border:2px solid #d9cdf5;background:#faf7ff}.header-language{display:block;font-size:11px;color:#bae6fd;text-align:left;text-decoration:underline dotted;text-underline-offset:3px;min-height:28px;overflow-wrap:anywhere}.header-language span{color:#fde68a;text-decoration:none}

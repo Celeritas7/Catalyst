@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {mount}=require('./app-fixture.cjs');
 async function explore(app){
-  [...app.w.document.querySelectorAll('nav[aria-label="Main navigation"] button')].find(button=>button.textContent.includes('Explore')).click();
+  [...app.w.document.querySelectorAll('nav[aria-label="Main navigation"] button')].find(button=>button.textContent.includes('Lessons')).click();
   await app.wait(()=>app.has('Content coverage'));
 }
 const panel=app=>app.w.document.querySelector('[aria-labelledby="coverage-title"]');

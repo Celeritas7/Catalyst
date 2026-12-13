@@ -23,7 +23,7 @@ test('Japanese hearing explains authored forms bilingually, grades context separ
   const app=await mount({storage:{...storage,[notebookKey]:JSON.stringify({version:1,entries:[old]})}});
   try{
     app.click('☀Today');await app.wait(()=>!!link(app));
-    app.click('⌕Explore');await app.wait(()=>app.has('Content coverage')&&!!link(app));
+    app.click('☰Lessons');await app.wait(()=>app.has('Content coverage')&&!!link(app));
     await open(app);assert.ok(app.has('Draft content'));assert.ok(app.has('तुम्ही शांत खोलीत आहात'));
     const reading=app.w.document.querySelector('.activity-body .activity-reading');assert.equal(reading.lang,'ja');assert.equal(reading.textContent,'そと から とり の こえ が きこえます');
     await step(app,'Notice');const guides=[...app.w.document.querySelectorAll('.activity-form-guide')];assert.equal(guides.length,2);
@@ -104,7 +104,7 @@ test('bundled hearing activity remains available with an older online ability le
     await open(app);assert.ok(app.has('Synthetic older online ability summary'));assert.ok(app.has(birds));
     await step(app,'Notice');assert.ok(app.has('聞こえる → 聞こえます / 聞こえません'));
     app.click('Close activity');await app.wait(()=>!app.w.document.querySelector('.activity-panel'));assert.ok(app.has('Example 1 of 2'));
-    app.click('⌕Explore');await app.wait(()=>app.has('Showing online lessons.'));
+    app.click('☰Lessons');await app.wait(()=>app.has('Showing online lessons.'));
     const coverage=app.w.document.querySelector('[aria-labelledby="coverage-title"]');
     const metric=label=>[...coverage.querySelectorAll('dl div')].find(el=>el.querySelector('dt')?.textContent===label).querySelector('dd').textContent;
     assert.equal(metric('Examples'),'2');assert.equal(metric('Guided activities'),'2');assert.ok(link(app));assert.deepEqual(app.errors,[]);

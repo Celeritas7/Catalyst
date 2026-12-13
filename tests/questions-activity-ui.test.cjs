@@ -22,7 +22,7 @@ async function preference(app,label,value){
 test('Explore discovers the new activity, Marathi checks distinguish an offer/reply/noun question, and preferences preserve earlier work',async()=>{
   const app=await mount({storage:baseStorage});
   try{
-    [...app.w.document.querySelectorAll('nav[aria-label="Main navigation"] button')].find(el=>el.textContent.includes('Explore')).click();
+    [...app.w.document.querySelectorAll('nav[aria-label="Main navigation"] button')].find(el=>el.textContent.includes('Lessons')).click();
     await app.wait(()=>!!activityLink(app,titles.mr));activityLink(app,titles.mr).click();await app.wait(()=>app.has('तू कॉफी घेणार का?'));
     assert.ok(app.has('Draft content'));assert.ok(app.has('NIU SEAsite: noun questions with လား'));
     assert.equal(app.w.document.querySelector('.activity-panel').textContent.includes('Will you have coffee?'),false);

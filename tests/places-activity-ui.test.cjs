@@ -24,7 +24,7 @@ test('place activity is discoverable, explains both contexts bilingually and pre
   const app=await mount({storage:{...storage,[notebookKey]:JSON.stringify({version:1,entries:[old]})}});
   try{
     app.click('☀Today');await app.wait(()=>!!link(app));
-    app.click('⌕Explore');await app.wait(()=>app.has('Content coverage')&&!!link(app));
+    app.click('☰Lessons');await app.wait(()=>app.has('Content coverage')&&!!link(app));
     await open(app);assert.ok(app.has('स्वतःच्या अभ्यासाच्या सवयीबद्दल'));assert.ok(app.has('Draft content'));
     assert.equal(app.w.document.querySelector('.activity-panel').textContent.includes('Describing my study habit'),false);
     await step(app,'Notice');assert.ok(app.has('मी यांगूनला जाईन'));assert.ok(app.has('ग्रंथालयात एक मांजर आहे'));
