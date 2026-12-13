@@ -19,6 +19,7 @@
       interfaceLanguage:interfaceLanguages.includes(v.interfaceLanguage)?v.interfaceLanguage:'en',
       comparisonLanguages:[...new Set(comparisons.filter(l=>codes.includes(l)))],
       showEnglish:typeof v.showEnglish==='boolean'?v.showEnglish:false,
+      colourWords:typeof v.colourWords==='boolean'?v.colourWords:true,
       dev:typeof v.dev==='boolean'?v.dev:false,reading:v.reading!==false,view:v.view==='sentence'?'sentence':'lang',
       learned:Array.isArray(v.learned)?v.learned:[]};
   }

@@ -123,6 +123,37 @@
       return <>{out}</>;
     }
 
+    // ---- word colours (js/catalyst-words.js): the same colour marks the same word across the sentence, reading,
+    // Devanagari, Marathi and English lines. The grammar word is dark red; grey words have no Marathi word of their own. ----
+    const wordClass=k=>k==='G'?'wc-g':k==='n'?'wc-n':`wc-${Number(k)%5}`;
+    function wordsFor(ex,lang,settings){
+      if(settings.colourWords===false||!window.CatalystWords)return null;
+      const w=window.CatalystWords.lookup(lang,ex.t);
+      return w&&w.t.map(s=>s[0]).join('')===ex.t?w:null;
+    }
+    function Segs({segs,lit,setLit}) {
+      return <>{segs.map(([text,key],i)=>{
+        if(key==null)return <React.Fragment key={i}>{text}</React.Fragment>;
+        const state=lit==null?'':lit===key?' wc-lit':' wc-dim';
+        if(!setLit)return <span key={i} className={`wc ${wordClass(key)}${state}`}>{text}</span>;
+        return <span key={i} role="button" tabIndex={0} aria-pressed={lit===key} className={`wc wc-tap ${wordClass(key)}${state}`}
+          onClick={e=>{e.stopPropagation();setLit(l=>l===key?null:key);}}
+          onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setLit(l=>l===key?null:key);}}}>{text}</span>;
+      })}</>;
+    }
+    function useWide() {
+      const query='(min-width: 1024px)',get=()=>!!(window.matchMedia&&window.matchMedia(query).matches);
+      const [wide,setWide]=useState(get);
+      useEffect(()=>{
+        if(!window.matchMedia)return;
+        const m=window.matchMedia(query),f=()=>setWide(m.matches);
+        f();
+        if(m.addEventListener){m.addEventListener('change',f);return()=>m.removeEventListener('change',f);}
+        m.addListener(f);return()=>m.removeListener(f);
+      },[]);
+      return wide;
+    }
+
     function LangTag({ lang, small }) {
       const L = LANG[lang];
       return (
@@ -192,31 +223,40 @@
       const language=window.CatalystMeanings.language(settings),note=window.CatalystMeanings.note(text,language);
       return note?<p className="text-sm mt-2" lang={language}><strong>अर्थाची नोंद: </strong>{note}</p>:null;
     }
-    function Meaning({text,settings}) {
-      if (!text) return null;
+    function Meaning({text,fixed,settings,words,lit,big}) {
+      if (!text && !fixed) return null;
       const language=window.CatalystMeanings.language(settings);
-      const translated=window.CatalystMeanings.translate(text,language);
-      return <div className="text-sm text-slate-600 mt-1">
-        <div lang={language}>{translated || 'Translation not available in your meaning language yet.'}</div>
-        {translated && <MeaningNote text={text} settings={settings}/>}
-        {language!=='en' && settings.showEnglish && <div lang="en" className="mt-1 text-slate-500">{text}</div>}
+      const translated=fixed?(language==='mr'?fixed.mr:fixed.e):window.CatalystMeanings.translate(text,language);
+      const english=fixed?fixed.e:text;
+      // Colour a line only when it is exactly the text the word matches were written for.
+      const segsOf=line=>words&&line?(line===words.mr?words.m:line===words.en?words.n:null):null;
+      const show=line=>{const segs=segsOf(line);return segs?<Segs segs={segs} lit={lit}/>:line;};
+      return <div className={`${big ? 'text-base' : 'text-sm'} text-slate-600 mt-1`}>
+        <div lang={language}>{translated ? show(translated) : 'Translation not available in your meaning language yet.'}</div>
+        {translated && !fixed && <MeaningNote text={text} settings={settings}/>}
+        {words?.note && language==='mr' && segsOf(translated) && <p className="word-note">{words.note}</p>}
+        {language!=='en' && settings.showEnglish && <div lang="en" className="mt-1 text-slate-500">{show(english)}</div>}
       </div>;
     }
     function EnglishOption({settings,update}) {
-      const language=window.CatalystMeanings.language(settings);
-      return <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600 my-3"><span>Meanings: {LANG[language]?.name || language}</span>{language!=='en' && <label className="inline-flex items-center gap-2"><input type="checkbox" checked={!!settings.showEnglish} onChange={e=>update({showEnglish:e.target.checked})}/>Show English</label>}</div>;
+      const language=window.CatalystMeanings.language(settings),colour=settings.colourWords!==false;
+      return <div className="meaning-options flex flex-wrap items-center gap-3 text-sm text-slate-600 my-3"><span>Meanings: {LANG[language]?.name || language}</span>{language!=='en' && <label className="inline-flex items-center gap-2"><input type="checkbox" checked={!!settings.showEnglish} onChange={e=>update({showEnglish:e.target.checked})}/>Show English</label>}<label className="inline-flex items-center gap-2"><input type="checkbox" checked={colour} onChange={e=>update({colourWords:e.target.checked})}/>Colour words</label>{colour && <span className="word-legend"><span className="wc wc-g">Dark red</span> is the grammar word. Matching colours are the same word; tap a word to light it up.</span>}</div>;
     }
-    function Example({ ex, lang, settings, conv }) {
+    function Example({ ex, lang, settings, conv, size, fixed }) {
       const dev = useMemo(() => (STUDY.includes(lang) ? window.CatalystScripts.devanagari(ex, lang) : ''), [ex, lang, conv]);
-      const L = LANG[lang];
+      const [lit, setLit] = useState(null);
+      const L = LANG[lang], big = size === 'lg';
+      const words = wordsFor(ex, lang, settings);
+      const devSegs = words?.d && words.d.map(s => s[0]).join('') === dev ? words.d : null;
+      const readSegs = words?.r && words.r.map(s => s[0]).join('') === ex.r ? words.r : null;
       return (
         <div className="py-2.5 border-t border-slate-100 first:border-t-0">
           <div className="flex items-start gap-2">
             <div className="flex-1 min-w-0">
-              <div lang={lang} dir={L.dir} className={`${L.font} text-lg text-slate-900 leading-snug break-words`}><Highlight text={ex.t} parts={ex.h} /></div>
-              {settings.dev && dev && <div className="dev-line text-[15px] leading-snug mt-0.5">{dev}</div>}
-              {settings.reading && ex.r && <div className="text-xs text-slate-400 mt-0.5">{ex.r}</div>}
-              {ex.e && <Meaning text={ex.e} settings={settings}/>}
+              <div lang={lang} dir={L.dir} className={`${L.font} ${big ? 'text-2xl' : 'text-lg'} text-slate-900 leading-snug break-words`}>{words ? <Segs segs={words.t} lit={lit} setLit={setLit}/> : <Highlight text={ex.t} parts={ex.h} />}</div>
+              {settings.dev && dev && <div className={`dev-line ${big ? 'text-lg' : 'text-[15px]'} leading-snug mt-0.5`}>{devSegs ? <Segs segs={devSegs} lit={lit}/> : dev}</div>}
+              {settings.reading && ex.r && <div className={`${big ? 'text-sm' : 'text-xs'} text-slate-400 mt-0.5`}>{readSegs ? <Segs segs={readSegs} lit={lit}/> : ex.r}</div>}
+              {(ex.e || fixed) && <Meaning text={ex.e} fixed={fixed} settings={settings} words={words} lit={lit} big={big}/>}
             </div>
             {lang !== 'en' && <Speak text={ex.t} lang={lang} />}
           </div>
@@ -510,14 +550,24 @@
         </>}
       </section>;
     }
-    function Lesson({concept,langs,settings,conv,onPractice}) {
+    function RevealExample({ex,lang,settings,conv}) {
+      const [reveal,setReveal]=useState(false);
+      return <div className="example-card"><Example ex={{...ex,e:reveal?(ex.e || (lang==='en'?ex.t:'')):''}} lang={lang} settings={settings} conv={conv} size="lg"/>
+        <button className="quiet-btn reveal-btn" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide meaning':'Think of the meaning, then reveal'}</button></div>;
+    }
+    function Lesson({concept,langs,settings,conv,onPractice,wide}) {
       const [lang,setLang]=useState(langs[0]); const [n,setN]=useState(0); const [reveal,setReveal]=useState(false);
       const active=langs.includes(lang)?lang:langs[0],entry=concept.entries[active];
       const examples=entry?.ex||[],ex=examples[n]||examples[0];
-      return <div className="study-panel"><div className="flex items-center justify-between gap-2"><span className="eyebrow">01 / Explore the pattern</span><span className="text-2xl">{GROUP_ICON[concept.group]}</span></div>
-        <div className="flex gap-2 flex-wrap mt-5">{langs.map(l=><button className={`language-pill ${active===l?'selected':''}`} key={l} onClick={()=>{setLang(l);setN(0);setReveal(false);}}>{LANG[l].name}{l===settings.targetLanguage?' · learning':l===settings.anchor?' · reference':''}</button>)}</div>
-        <div className="pattern-box"><div className={`text-2xl font-bold ${LANG[active].font}`}>{entry?.form||'No entry yet'}</div><p className="mt-3 text-slate-600">{entry?.note}</p></div>
-        {ex && <><div className="flex justify-between items-center text-sm text-slate-500"><span>Example {Math.min(n+1,examples.length)} of {examples.length}</span><span>Read · listen · recall</span></div><Example ex={{...ex,e:reveal?(ex.e || (active==='en'?ex.t:'')):''}} lang={active} settings={settings} conv={conv}/>
+      const pills=<div className="flex gap-2 flex-wrap mt-5">{langs.map(l=><button className={`language-pill ${active===l?'selected':''}`} key={l} onClick={()=>{setLang(l);setN(0);setReveal(false);}}>{LANG[l].name}{l===settings.targetLanguage?' · learning':l===settings.anchor?' · reference':''}</button>)}</div>;
+      const pattern=<div className="pattern-box"><div className={`text-2xl font-bold ${LANG[active].font}`}>{entry?.form||'No entry yet'}</div><p className="mt-3 text-slate-600">{entry?.note}</p></div>;
+      const eyebrow=<div className="flex items-center justify-between gap-2"><span className="eyebrow">01 / Explore the pattern</span><span className="text-2xl">{GROUP_ICON[concept.group]}</span></div>;
+      // Desktop: the pattern stays on the left while every example sits on the right, each with its own reveal.
+      if (wide) return <div className="study-panel lesson-wide"><div className="lesson-pattern-col">{eyebrow}{pills}{pattern}<button className="primary-btn w-full" onClick={onPractice}>02 / Try it yourself →</button></div>
+        <div className="lesson-examples-col"><div className="flex justify-between items-center text-sm text-slate-500"><span>{examples.length} {examples.length===1?'example':'examples'}</span><span>Read · listen · recall</span></div>
+          {examples.map((x,k)=><RevealExample key={`${active}:${k}`} ex={x} lang={active} settings={settings} conv={conv}/>)}</div></div>;
+      return <div className="study-panel">{eyebrow}{pills}{pattern}
+        {ex && <><div className="flex justify-between items-center text-sm text-slate-500"><span>Example {Math.min(n+1,examples.length)} of {examples.length}</span><span>Read · listen · recall</span></div><Example key={`${active}:${n}`} ex={{...ex,e:reveal?(ex.e || (active==='en'?ex.t:'')):''}} lang={active} settings={settings} conv={conv}/>
           <button className="quiet-btn w-full mt-2" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide meaning':'Think of the meaning, then tap to reveal'}</button>
           <div className="flex gap-3 mt-5"><button className="quiet-btn flex-1" disabled={n===0} onClick={()=>{setN(i=>i-1);setReveal(false);}}>← Previous</button><button className="quiet-btn flex-1" disabled={n>=examples.length-1} onClick={()=>{setN(i=>i+1);setReveal(false);}}>Next example →</button></div></>}
         <button className="primary-btn w-full mt-5" onClick={onPractice}>02 / Try it yourself →</button>
@@ -526,23 +576,37 @@
     // Fixed, hand-written practice sentences (js/catalyst-bank.js). Bundled with the app; no model, quota or database.
     // The bank follows the language being learned: Japanese sentences when Japanese is chosen, Burmese for Burmese.
     function bankFor(concept,settings){const lang=settings.targetLanguage;return {lang,list:window.CatalystBank?.[lang]?.concepts?.[concept.id]||[]};}
-    function BankSentences({concept,langs,settings,conv}) {
+    function RevealBank({x,lang,settings,conv}) {
+      const [reveal,setReveal]=useState(false);
+      return <div className="example-card"><Example ex={{t:x.t,r:x.r,h:x.h,dev:x.dev,e:''}} fixed={reveal?{mr:x.mr,e:x.e}:null} lang={lang} settings={settings} conv={conv} size="lg"/>
+        <button className="quiet-btn reveal-btn" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide this meaning':'Say it in your head, then reveal'}</button></div>;
+    }
+    function BankSentences({concept,langs,settings,conv,wide}) {
       const {lang,list}=bankFor(concept,settings),name=LANG[lang]?.name||lang;
       const [n,setN]=useState(0); const [reveal,setReveal]=useState(false);
       if (!langs.includes(lang) || !list.length) return null;
-      const x=list[Math.min(n,list.length-1)],language=window.CatalystMeanings.language(settings);
-      const meaning=language==='mr'?x.mr:x.e;
-      return <div className="study-panel" aria-label={`More ${name} sentences`}>
-        <div className="flex items-center justify-between gap-2"><span className="eyebrow">More {name} sentences</span><span className="text-xs text-slate-500">Draft · awaiting native check</span></div>
+      const x=list[Math.min(n,list.length-1)];
+      const head=<div className="flex items-center justify-between gap-2"><span className="eyebrow">More {name} sentences</span><span className="text-xs text-slate-500">Draft · awaiting native check</span></div>;
+      // Desktop: all of the lesson's sentences at once, each with its own reveal.
+      if (wide) return <div className="study-panel" aria-label={`More ${name} sentences`}>{head}
+        <div className="flex justify-between items-center text-sm text-slate-500 mt-4"><span>{list.length} sentences</span><span>From your KG Chart words</span></div>
+        <div className="bank-grid">{list.map(item=><RevealBank key={item.id} x={item} lang={lang} settings={settings} conv={conv}/>)}</div></div>;
+      return <div className="study-panel" aria-label={`More ${name} sentences`}>{head}
         <div className="flex justify-between items-center text-sm text-slate-500 mt-4"><span>Sentence {Math.min(n+1,list.length)} of {list.length}</span><span>From your KG Chart words</span></div>
-        <Example key={x.id} ex={{t:x.t,r:x.r,h:x.h,dev:x.dev,e:''}} lang={lang} settings={settings} conv={conv}/>
-        {reveal && <div className="text-sm text-slate-600 mt-1"><div lang={language==='mr'?'mr':'en'}>{meaning}</div>{language==='mr' && settings.showEnglish && <div lang="en" className="mt-1 text-slate-500">{x.e}</div>}</div>}
+        <Example key={x.id} ex={{t:x.t,r:x.r,h:x.h,dev:x.dev,e:''}} fixed={reveal?{mr:x.mr,e:x.e}:null} lang={lang} settings={settings} conv={conv}/>
         <button className="quiet-btn w-full mt-2" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide this meaning':'Say it in your head, then reveal the meaning'}</button>
         <div className="flex gap-3 mt-4"><button className="quiet-btn flex-1" disabled={n===0} onClick={()=>{setN(i=>i-1);setReveal(false);}}>← Previous sentence</button><button className="quiet-btn flex-1" disabled={n>=list.length-1} onClick={()=>{setN(i=>i+1);setReveal(false);}}>Next sentence →</button></div>
       </div>;
     }
+    function LessonSidebar({concepts,current,settings}) {
+      const groups=[];
+      for (const c of concepts) { let g=groups[groups.length-1]; if (!g||g.name!==c.group) { g={name:c.group,items:[]}; groups.push(g); } g.items.push(c); }
+      return <aside className="lesson-sidebar" aria-label="All lessons">{groups.map(g=><div key={g.name} className="sidebar-group"><div className="eyebrow">{GROUP_ICON[g.name]} {g.name}</div>
+        {g.items.map(c=>{const number=concepts.indexOf(c)+1,done=settings.learned.includes(c.id),here=c.id===current;
+          return <button key={c.id} className={`sidebar-lesson ${here?'selected':''}`} aria-current={here?'page':undefined} onClick={()=>go(c.id)}><span className={`lesson-number ${done?'done':''}`}>{done?'✓':number}</span><span>{c.title}</span></button>;})}</div>)}</aside>;
+    }
     function ConceptPage({ concept, concepts, settings, update, conv, session, openSettings }) {
-      const [pick,setPick]=useState(null); const [chosenMode,setMode]=useState('learn');
+      const [pick,setPick]=useState(null); const [chosenMode,setMode]=useState('learn'); const wide=useWide();
       const langs=window.CatalystPreferences.languages(settings);
       const i=concepts.findIndex(c=>c.id===concept.id),next=concepts[i+1];
       const learned=settings.learned.includes(concept.id);
@@ -550,16 +614,19 @@
       // If the sentences tab goes away (a language with no bank yet), go back to Learn.
       const mode=chosenMode==='sentences'&&!bank.length?'learn':chosenMode;
       const tabs=[['learn','📖 Learn'],...(bank.length?[['sentences',`🗣 ${bankName} sentences (${bank.length})`]]:[]),['practice','🎯 Practice'],['compare','🌏 Compare'],['create','✨ Your words']];
-      return <div className="space-y-5"><div className="lesson-heading"><div className="eyebrow">{concept.group} · Lesson {i+1} of {concepts.length}</div><h1 className="study-title mt-2">{concept.title}</h1><p className="text-slate-500 mt-3 max-w-2xl">{concept.summary}</p></div>
-        <LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/><nav className="study-tabs" aria-label="Lesson mode">{tabs.map(([m,label])=><button key={m} className={mode===m?'selected':''} onClick={()=>setMode(m)} aria-current={mode===m?'page':undefined}>{label}</button>)}</nav>
-        {mode==='learn' && <><Lesson concept={concept} langs={langs} settings={settings} conv={conv} onPractice={()=>setMode('practice')}/>{bank.length>0&&<button className="lesson-link study-panel bank-teaser" onClick={()=>setMode('sentences')}><span className="lesson-number" aria-hidden="true">🗣</span><span className="flex-1"><strong>{bank.length} more {bankName} sentences for this lesson</strong><small>Built from your KG Chart words · tap to open</small></span><span className="lesson-open">Open ›</span></button>}<ActivityLibrary settings={settings} update={update} conceptId={concept.id}/></>}
-        {mode==='sentences' && <BankSentences key={`${concept.id}:${banked.lang}`} concept={concept} langs={langs} settings={settings} conv={conv}/>}
+      const heading=<div className="lesson-heading"><div className="eyebrow">{concept.group} · Lesson {i+1} of {concepts.length}</div><h1 className="study-title mt-2">{concept.title}</h1><p className="text-slate-500 mt-3 max-w-2xl">{concept.summary}</p></div>;
+      const page=<div className="space-y-5">{wide?<div className="lesson-headrow">{heading}<div className="lesson-options"><LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/></div></div>:<>{heading}
+        <LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/></>}<nav className="study-tabs" aria-label="Lesson mode">{tabs.map(([m,label])=><button key={m} className={mode===m?'selected':''} onClick={()=>setMode(m)} aria-current={mode===m?'page':undefined}>{label}</button>)}</nav>
+        {mode==='learn' && <><Lesson concept={concept} langs={langs} settings={settings} conv={conv} wide={wide} onPractice={()=>setMode('practice')}/>{bank.length>0&&<button className="lesson-link study-panel bank-teaser" onClick={()=>setMode('sentences')}><span className="lesson-number" aria-hidden="true">🗣</span><span className="flex-1"><strong>{bank.length} more {bankName} sentences for this lesson</strong><small>Built from your KG Chart words · tap to open</small></span><span className="lesson-open">Open ›</span></button>}<ActivityLibrary settings={settings} update={update} conceptId={concept.id}/></>}
+        {mode==='sentences' && <BankSentences key={`${concept.id}:${banked.lang}`} concept={concept} langs={langs} settings={settings} conv={conv} wide={wide}/>}
         {mode==='practice' && <Practice concepts={concepts} focus={concept.id} settings={settings} update={update} onClose={()=>setMode('learn')}/>}
         {mode==='compare' && <><Closeness concept={concept} langs={langs} pick={pick} setPick={setPick}/><div className="flex gap-2">{[['lang','By language'],['sentence','By sentence']].map(([v,label])=><button key={v} className={`language-pill ${settings.view===v?'selected':''}`} onClick={()=>update({view:v})}>{label}</button>)}</div>{settings.view==='sentence'?<SentenceView concept={concept} langs={langs} settings={settings} conv={conv}/>:<div className="grid gap-3 md:grid-cols-2">{langs.map(l=><EntryCard key={l} concept={concept} lang={l} langs={langs} settings={settings} conv={conv} pick={pick} setPick={setPick} anchor={l===settings.anchor}/>)}</div>}</>}
         {mode==='create' && <YourSentences key={`${concept.id}:${session?.user?.id||'guest'}:${settings.targetLanguage}:${settings.meaningLanguage}`} concept={concept} settings={settings} conv={conv} session={session} openSettings={openSettings}/>}
         <div className="flex flex-wrap gap-3"><button className={`quiet-btn flex-1 ${learned?'text-emerald-700':''}`} onClick={()=>update(s=>({learned:learned?s.learned.filter(x=>x!==concept.id):[...s.learned,concept.id]}))}>{learned?'✓ Learned · tap to undo':'✓ Mark as learned'}</button>{next && <button className="quiet-btn flex-1" onClick={()=>go(next.id)}>Next lesson →</button>}</div>
         <p className="text-xs text-slate-500">Learning progress is saved on this device. Examples await native-speaker review.</p>
       </div>;
+      // Desktop: the lesson list stays beside the lesson so you can move between lessons without going back.
+      return wide?<div className="lesson-desktop"><LessonSidebar concepts={concepts} current={concept.id} settings={settings}/><div className="lesson-main">{page}</div></div>:page;
     }
     function SkillSummary({data,conceptId}){
       const scores=window.CatalystReview.summary(data,conceptId);

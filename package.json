@@ -10,6 +10,8 @@
     "prepare:backend": "node tools/build_backend_install.cjs",
     "check:backend": "node tools/build_backend_install.cjs --check",
     "test:postgres": "node tools/validate_backend_postgres.mjs",
+    "build:words": "node tools/build_word_matches.mjs",
+    "check:words": "node tools/build_word_matches.mjs --check",
     "build:app": "node tools/build_app.cjs",
     "check:build": "node tools/build_app.cjs --check"
   },

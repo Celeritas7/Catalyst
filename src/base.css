@@ -14,3 +14,30 @@ body { font-family: 'DM Sans', 'Noto Sans JP', 'Noto Sans Myanmar', 'Noto Sans D
 .coverage-grid div{padding:1rem;background:#f8f6ff;border:1px solid #e8e2f5;border-radius:1rem;min-width:0}
 .coverage-grid dt{font-size:.875rem;color:#625777;overflow-wrap:anywhere}
 .coverage-grid dd{font-size:1.65rem;font-weight:700;margin-top:.25rem}
+/* Word colours: the same colour is the same word in the sentence, reading, Devanagari, Marathi and English lines. */
+.wc{border-radius:4px;transition:opacity .15s,background-color .15s}
+.wc-0{color:#1d4ed8}.wc-1{color:#15803d}.wc-2{color:#a16207}.wc-3{color:#7e22ce}.wc-4{color:#0e7490}
+.wc-g{color:#991b1b;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.wc-n{color:#6b7280}
+.wc-tap{cursor:pointer}
+.wc-lit{background:#fef3c7}
+.wc-dim{opacity:.3}
+.word-note{font-size:.8125rem;color:#6b7280;margin-top:.35rem}
+.word-legend{font-size:.75rem;color:#6b7280}
+@media(forced-colors:active){.wc-lit{outline:2px solid Highlight}}
+/* Desktop lesson layout (1024px and wider): lesson list beside the lesson, pattern beside the examples. */
+.lesson-desktop{display:grid;grid-template-columns:250px minmax(0,1fr);gap:2rem;align-items:start}
+.lesson-sidebar{position:sticky;top:5.5rem;max-height:calc(100vh - 11rem);overflow-y:auto;padding-right:.5rem}
+.sidebar-group{margin-bottom:1rem}.sidebar-group .eyebrow{display:block;margin:0 0 .35rem .25rem}
+.sidebar-lesson{display:flex;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.45rem .5rem;border-radius:12px;font-size:13px;line-height:1.35;color:#4b4060}
+.sidebar-lesson:hover{background:#f3effb}.sidebar-lesson.selected{background:#eee8fc;color:#5e42a7;font-weight:700}
+.lesson-main .study-panel{max-width:none}
+.lesson-headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+.lesson-options{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0;max-width:24rem}
+.lesson-options .meaning-options{justify-content:flex-end;margin-bottom:0}.lesson-options .word-legend{text-align:right}
+.lesson-wide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem;align-items:start}
+.lesson-pattern-col{position:sticky;top:5.5rem}
+.lesson-examples-col{display:flex;flex-direction:column;gap:.75rem}
+.example-card{border:1px solid #eee9f5;border-radius:16px;padding:.5rem 1rem 1rem}
+.reveal-btn{width:100%;margin-top:.5rem}
+.bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:.75rem}
