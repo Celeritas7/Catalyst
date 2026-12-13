@@ -34,3 +34,15 @@ test('Lessons tab lists lessons first and the language chip opens a short list',
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
+
+test('the sentences tab follows the language being learned',async()=>{
+  const app=await mount({storage:{catalyst_settings:JSON.stringify({targetLanguage:'ja',anchor:'mr',meaningLanguage:'mr',showEnglish:false,comparisonLanguages:[]})}});
+  try{
+    assert.ok(tab(app,'Japanese sentences (3)'),'Japanese sentences tab');
+    assert.ok(!tab(app,'Burmese sentences'),'no Burmese tab while learning Japanese');
+    assert.match(q(app,'.bank-teaser').textContent,/3 more Japanese sentences/);
+    tab(app,'Japanese sentences').click();await app.wait(()=>!!q(app,'[aria-label="More Japanese sentences"]'));
+    assert.ok(app.has('私は魚を食べます。'),'first Japanese sentence');assert.ok(app.has('Sentence 1 of 3'));
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});

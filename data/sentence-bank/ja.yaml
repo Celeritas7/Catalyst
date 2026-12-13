@@ -1,0 +1,174 @@
+# Catalyst: fixed Japanese practice sentences (sentence bank, first batch).
+# Written by hand, with no AI generation calls or quota. Edit this file, then run:
+#   node tools/build_sentence_bank.mjs
+# That checks every sentence and writes data/sentence-bank/ja.built.json,
+# js/catalyst-bank.js and sql/catalyst-bank-ja.sql. Generating SQL does not
+# authorize applying it to a database.
+#
+# Every sentence is draft material: checked stays false until a native speaker
+# reviews it, as in data/grammar.yaml.
+#   t     - Japanese text, written normally (no spaces), as in grammar.yaml
+#   r     - kana reading with spaces between words, written as pronounced:
+#           topic は → わ, へ → え, を → お (same rule as grammar.yaml)
+#   h     - the part that shows the lesson's grammar (text or list, must appear in t)
+#   e     - English meaning
+#   mr    - Marathi meaning (male speaker's verb forms; see speaker below)
+#   words - KG Chart words used, by the keys in the words list below
+#   dev   - optional Devanagari override; otherwise it is made from r
+#           (used for ぎゅう: the converter writes ग्युउ, the long vowel is ग्यू)
+# Concept ids are the ids in data/grammar.yaml.
+
+language: ja
+speaker: male   # Japanese 私 is the same for everyone; only the Marathi verbs are male (-तो). A woman says -ते.
+source: "KG Chart Japanese words (kg_chart_vocabulary_translations), read 2026-12-13"
+
+# KG Chart words used in this batch: Japanese and Marathi exactly as KG Chart has them.
+# kana is the word's reading; it must appear in each sentence's r.
+# Family words are the polite KG forms (お父さん…), used here as when talking within the family.
+words:
+  fish:            {ja: 魚, kana: さかな, mr: मासा, topic: food}
+  chicken:         {ja: 鶏肉, kana: とりにく, mr: चिकन, topic: food}
+  beef:            {ja: 牛肉, kana: ぎゅうにく, mr: गोमांस, topic: food}
+  egg:             {ja: 卵, kana: たまご, mr: अंडे, topic: food}
+  bread:           {ja: パン, kana: ぱん, mr: ब्रेड, topic: food}
+  pizza:           {ja: ピザ, kana: ぴざ, mr: पिझ्झा, topic: food}
+  hamburger:       {ja: ハンバーガー, kana: はんばーがー, mr: हॅम्बर्गर, topic: food}
+  apple:           {ja: りんご, kana: りんご, mr: सफरचंद, topic: fruits}
+  water:           {ja: 水, kana: みず, mr: पाणी, topic: drink}
+  tea:             {ja: お茶, kana: おちゃ, mr: चहा, topic: drink}
+  coffee:          {ja: コーヒー, kana: こーひー, mr: कॉफी, topic: drink}
+  orange_juice:    {ja: オレンジジュース, kana: おれんじじゅーす, mr: संत्र्याचा रस, topic: drink}
+  beer:            {ja: ビール, kana: びーる, mr: बिअर, topic: drink}
+  wine:            {ja: ワイン, kana: わいん, mr: वाइन, topic: drink}
+  butter:          {ja: バター, kana: ばたー, mr: लोणी, topic: seasoning}
+  dog:             {ja: 犬, kana: いぬ, mr: कुत्रा, topic: animals}
+  cat:             {ja: 猫, kana: ねこ, mr: मांजर, topic: animals}
+  horse:           {ja: 馬, kana: うま, mr: घोडा, topic: animals}
+  elephant:        {ja: 象, kana: ぞう, mr: हत्ती, topic: animals}
+  father:          {ja: お父さん, kana: おとうさん, mr: वडील, topic: family}
+  mother:          {ja: お母さん, kana: おかあさん, mr: आई, topic: family}
+  elder_brother:   {ja: お兄さん, kana: おにいさん, mr: दादा, topic: family}
+  younger_brother: {ja: 弟, kana: おとうと, mr: लहान भाऊ, topic: family}
+  younger_sister:  {ja: 妹, kana: いもうと, mr: लहान बहीण, topic: family}
+  dish:            {ja: 皿, kana: さら, mr: ताट, topic: tableware}
+  bus:             {ja: バス, kana: ばす, mr: बस, topic: transportation}
+  train:           {ja: 電車, kana: でんしゃ, mr: रेल्वे, topic: transportation}
+  car:             {ja: 車, kana: くるま, mr: कार, topic: transportation}
+  airplane:        {ja: 飛行機, kana: ひこうき, mr: विमान, topic: transportation}
+  bicycle:         {ja: 自転車, kana: じてんしゃ, mr: सायकल, topic: transportation}
+  taxi:            {ja: タクシー, kana: たくしー, mr: टॅक्सी, topic: transportation}
+  soccer:          {ja: サッカー, kana: さっかー, mr: फुटबॉल, topic: sport}
+  tennis:          {ja: テニス, kana: てにす, mr: टेनिस, topic: sport}
+  room_key:        {ja: ルームキー, kana: るーむきー, mr: खोलीची चावी, topic: hotel}
+  right:           {ja: 右, kana: みぎ, mr: उजवीकडे, topic: directions}
+  day:             {ja: 日, kana: にち, mr: दिवस, topic: date}
+  today:           {ja: 今日, kana: きょう, mr: आज, topic: date}
+  yesterday:       {ja: 昨日, kana: きのう, mr: काल, topic: date}
+  tomorrow:        {ja: 明日, kana: あした, mr: उद्या, topic: date}
+  day_after_tomorrow: {ja: 明後日, kana: あさって, mr: परवा, topic: date}
+  monday:          {ja: 月曜日, kana: げつようび, mr: सोमवार, topic: days_of_week}
+  friday:          {ja: 金曜日, kana: きんようび, mr: शुक्रवार, topic: days_of_week}
+  saturday:        {ja: 土曜日, kana: どようび, mr: शनिवार, topic: days_of_week}
+  january:         {ja: 一月, kana: いちがつ, mr: जानेवारी, topic: months}
+  march:           {ja: 三月, kana: さんがつ, mr: मार्च, topic: months}
+  rain:            {ja: 雨, kana: あめ, mr: पाऊस, topic: weather}
+  hot:             {ja: 暑い, kana: あつい, mr: गरम, topic: weather}
+  cold:            {ja: 寒い, kana: さむい, mr: थंड, topic: weather}
+
+sentences:
+  verb_final:
+    - {t: "私は魚を食べます。", r: "わたし わ さかな お たべます", h: "食べます", e: "I eat fish.", mr: "मी मासा खातो.", words: [fish]}
+    - {t: "お父さんはコーヒーを飲みます。", r: "おとうさん わ こーひー お のみます", h: "飲みます", e: "Dad drinks coffee.", mr: "बाबा कॉफी पितात.", words: [father, coffee]}
+    - {t: "私はバスに乗ります。", r: "わたし わ ばす に のります", h: "乗ります", e: "I take the bus.", mr: "मी बसने जातो.", words: [bus]}
+  modifier_before_noun:
+    - {t: "昨日食べたピザ", r: "きのう たべた ぴざ", h: "食べた", e: "the pizza I ate yesterday", mr: "काल खाल्लेला पिझ्झा", words: [yesterday, pizza]}
+    - {t: "コーヒーを飲む人", r: "こーひー お のむ ひと", h: "飲む", e: "a person who drinks coffee", mr: "कॉफी पिणारा माणूस", words: [coffee]}
+    - {t: "妹が買ったパン", r: "いもうと が かった ぱん", h: "買った", e: "the bread my younger sister bought", mr: "लहान बहिणीने विकत घेतलेला ब्रेड", words: [younger_sister, bread]}
+  topic_wa:
+    - {t: "私はコーヒーにします。", r: "わたし わ こーひー に します", h: "は", e: "As for me, I'll have coffee.", mr: "मी तर कॉफी घेणार.", words: [coffee]}
+    - {t: "馬は速いです。", r: "うま わ はやい です", h: "は", e: "Horses are fast.", mr: "घोडा वेगवान असतो.", words: [horse]}
+    - {t: "今日はバスで行きます。", r: "きょう わ ばす で いきます", h: "は", e: "Today, I'll go by bus.", mr: "आज मी बसने जाणार.", words: [today, bus]}
+  subject_ga:
+    - {t: "弟がご飯を作ります。", r: "おとうと が ごはん お つくります", h: "が", e: "My younger brother is the one who makes the meal.", mr: "लहान भाऊ जेवण बनवतो.", words: [younger_brother]}
+    - {t: "誰がコーヒーを飲みますか。", r: "だれ が こーひー お のみます か", h: "が", e: "Who will have coffee?", mr: "कॉफी कोण पिणार?", words: [coffee]}
+    - {t: "猫が魚を食べています。", r: "ねこ が さかな お たべて います", h: "が", e: "The cat is eating fish.", mr: "मांजर मासा खात आहे.", words: [cat, fish]}
+  object_o:
+    - {t: "毎朝お茶を飲みます。", r: "まいあさ おちゃ お のみます", h: "を", e: "I drink tea every morning.", mr: "मी रोज सकाळी चहा पितो.", words: [tea]}
+    - {t: "パンを食べます。", r: "ぱん お たべます", h: "を", e: "I eat bread.", mr: "मी ब्रेड खातो.", words: [bread]}
+    - {t: "この皿を洗ってください。", r: "この さら お あらって ください", h: "を", e: "Please wash this dish.", mr: "हे ताट धुवा.", words: [dish]}
+  place_de_ni:
+    - {t: "ホテルでコーヒーを飲みます。", r: "ほてる で こーひー お のみます", h: "で", e: "I drink coffee at the hotel. (で: where you do something)", mr: "मी हॉटेलमध्ये कॉफी पितो.", words: [coffee]}
+    - {t: "皿に卵があります。", r: "さら に たまご が あります", h: "に", e: "There is an egg on the plate. (に: where something is)", mr: "ताटात अंडे आहे.", words: [dish, egg]}
+    - {t: "車の中に犬がいます。", r: "くるま の なか に いぬ が います", h: "に", e: "There is a dog in the car.", mr: "गाडीत कुत्रा आहे.", words: [car, dog]}
+  direction_ni_e:
+    - {t: "妹にりんごをあげます。", r: "いもうと に りんご お あげます", h: "に", e: "I give an apple to my younger sister.", mr: "मी लहान बहिणीला सफरचंद देतो.", words: [younger_sister, apple]}
+    - {t: "明日お父さんに電話します。", r: "あした おとうさん に でんわ します", h: "に", e: "I'll call Dad tomorrow.", mr: "मी उद्या बाबांना फोन करणार.", words: [tomorrow, father]}
+    - {t: "右へ曲がってください。", r: "みぎ え まがって ください", h: "へ", e: "Please turn to the right.", mr: "उजवीकडे वळा.", words: [right]}
+  also_mo:
+    - {t: "私もお茶を飲みます。", r: "わたし も おちゃ お のみます", h: "も", e: "I'll have tea too.", mr: "मीपण चहा पिणार.", words: [tea]}
+    - {t: "鶏肉も牛肉も食べます。", r: "とりにく も ぎゅうにく も たべます", h: "も", e: "I eat both chicken and beef.", mr: "मी चिकनपण खातो, गोमांसपण खातो.", words: [chicken, beef], dev: "तोरिनिकु मो ग्यूनिकु मो ताबेमासु"}
+    - {t: "明日も雨が降ります。", r: "あした も あめ が ふります", h: "も", e: "It will rain tomorrow too.", mr: "उद्यापण पाऊस पडेल.", words: [tomorrow, rain]}
+  from_until:
+    - {t: "月曜日から金曜日まで働きます。", r: "げつようび から きんようび まで はたらきます", h: [から, まで], e: "I work from Monday to Friday.", mr: "मी सोमवारपासून शुक्रवारपर्यंत काम करतो.", words: [monday, friday]}
+    - {t: "一月から三月まで寒いです。", r: "いちがつ から さんがつ まで さむい です", h: [から, まで], e: "It's cold from January to March.", mr: "जानेवारीपासून मार्चपर्यंत थंडी असते.", words: [january, march, cold]}
+    - {t: "駅からバスで来ました。", r: "えき から ばす で きました", h: から, e: "I came from the station by bus.", mr: "मी स्टेशनवरून बसने आलो.", words: [bus]}
+  possessive_no:
+    - {t: "お兄さんの車", r: "おにいさん の くるま", h: "の", e: "my elder brother's car", mr: "दादाची गाडी", words: [elder_brother, car]}
+    - {t: "私の犬", r: "わたし の いぬ", h: "の", e: "my dog", mr: "माझा कुत्रा", words: [dog]}
+    - {t: "お母さんの料理", r: "おかあさん の りょうり", h: "の", e: "Mum's cooking", mr: "आईचा स्वयंपाक", words: [mother]}
+  with_to:
+    - {t: "パンとバターを食べます。", r: "ぱん と ばたー お たべます", h: "と", e: "I eat bread and butter.", mr: "मी ब्रेड आणि लोणी खातो.", words: [bread, butter]}
+    - {t: "弟とテニスをします。", r: "おとうと と てにす お します", h: "と", e: "I play tennis with my younger brother.", mr: "मी लहान भावाबरोबर टेनिस खेळतो.", words: [younger_brother, tennis]}
+    - {t: "お父さんとサッカーを見ました。", r: "おとうさん と さっかー お みました", h: "と", e: "I watched football with Dad.", mr: "मी बाबांबरोबर फुटबॉल पाहिला.", words: [father, soccer]}
+  yes_no_ka:
+    - {t: "お茶を飲みますか。", r: "おちゃ お のみます か", h: "か", e: "Will you have tea?", mr: "चहा घेणार का?", words: [tea]}
+    - {t: "これは魚ですか。", r: "これ わ さかな です か", h: "か", e: "Is this fish?", mr: "हा मासा आहे का?", words: [fish]}
+    - {t: "猫がいますか。", r: "ねこ が います か", h: "か", e: "Do you have a cat?", mr: "तुमच्याकडे मांजर आहे का?", words: [cat]}
+  wh_question:
+    - {t: "何を飲みますか。", r: "なに お のみます か", h: [何, か], e: "What will you drink?", mr: "काय पिणार?", words: []}
+    - {t: "どこでバスに乗りますか。", r: "どこ で ばす に のります か", h: [どこ, か], e: "Where do I catch the bus?", mr: "बस कुठे पकडायची?", words: [bus]}
+    - {t: "何日に行きますか。", r: "なんにち に いきます か", h: [何, か], e: "On which date will you go?", mr: "कोणत्या दिवशी जाणार?", words: [day]}
+  tag_ne:
+    - {t: "今日は寒いですね。", r: "きょう わ さむい です ね", h: "ね", e: "It's cold today, isn't it?", mr: "आज थंडी आहे ना?", words: [today, cold]}
+    - {t: "このピザ、おいしいですね。", r: "この ぴざ おいしい です ね", h: "ね", e: "This pizza is good, isn't it?", mr: "हा पिझ्झा छान आहे ना?", words: [pizza]}
+    - {t: "明日は雨ですよ。", r: "あした わ あめ です よ", h: "よ", e: "It's going to rain tomorrow, you know. (よ: telling them something new)", mr: "उद्या पाऊस आहे बरं का.", words: [tomorrow, rain]}
+  past:
+    - {t: "昨日鶏肉を食べました。", r: "きのう とりにく お たべました", h: "ました", e: "I ate chicken yesterday.", mr: "मी काल चिकन खाल्लं.", words: [yesterday, chicken]}
+    - {t: "もうコーヒーを飲んだ。", r: "もう こーひー お のんだ", h: "飲んだ", e: "I've already had coffee. (plain past)", mr: "माझी कॉफी पिऊन झाली.", words: [coffee]}
+    - {t: "昨日電車で行きました。", r: "きのう でんしゃ で いきました", h: "ました", e: "I went by train yesterday.", mr: "मी काल रेल्वेने गेलो.", words: [yesterday, train]}
+  progressive:
+    - {t: "今ご飯を食べている。", r: "いま ごはん お たべて いる", h: "ている", e: "I'm having a meal now.", mr: "मी आता जेवतोय.", words: []}
+    - {t: "猫が寝ています。", r: "ねこ が ねて います", h: "ています", e: "The cat is sleeping.", mr: "मांजर झोपली आहे.", words: [cat]}
+    - {t: "ルームキーを持っています。", r: "るーむきー お もって います", h: "ています", e: "I have the room key with me. (a state, not an action)", mr: "माझ्याकडे खोलीची चावी आहे.", words: [room_key]}
+  future:
+    - {t: "明日魚を買います。", r: "あした さかな お かいます", h: "明日", e: "I'll buy fish tomorrow. (the same verb form; the time word shows the future)", mr: "मी उद्या मासा विकत घेणार.", words: [tomorrow, fish]}
+    - {t: "明後日電車に乗ります。", r: "あさって でんしゃ に のります", h: "明後日", e: "I'll take the train the day after tomorrow.", mr: "मी परवा रेल्वेने जाणार.", words: [day_after_tomorrow, train]}
+    - {t: "土曜日にサッカーをするつもりです。", r: "どようび に さっかー お する つもり です", h: "つもり", e: "I plan to play football on Saturday.", mr: "मी शनिवारी फुटबॉल खेळणार आहे.", words: [saturday, soccer]}
+  experience:
+    - {t: "象に乗ったことがあります。", r: "ぞう に のった こと が あります", h: "ことがあります", e: "I have ridden an elephant.", mr: "मी हत्तीवर बसलो आहे.", words: [elephant]}
+    - {t: "ワインを飲んだことがありません。", r: "わいん お のんだ こと が ありません", h: "ことがありません", e: "I have never drunk wine.", mr: "मी कधीच वाइन प्यायलो नाही.", words: [wine]}
+    - {t: "飛行機に乗ったことがありますか。", r: "ひこうき に のった こと が あります か", h: "ことがあります", e: "Have you ever been on a plane?", mr: "तुम्ही कधी विमानात बसला आहात का?", words: [airplane]}
+  want_tai:
+    - {t: "ピザが食べたいです。", r: "ぴざ が たべたい です", h: "たい", e: "I want to eat pizza.", mr: "मला पिझ्झा खायचा आहे.", words: [pizza]}
+    - {t: "オレンジジュースが飲みたい。", r: "おれんじじゅーす が のみたい", h: "たい", e: "I want to drink orange juice.", mr: "मला संत्र्याचा रस प्यायचा आहे.", words: [orange_juice]}
+    - {t: "電車で行きたいです。", r: "でんしゃ で いきたい です", h: "たい", e: "I want to go by train.", mr: "मला रेल्वेने जायचं आहे.", words: [train]}
+  ability:
+    - {t: "自転車に乗れます。", r: "じてんしゃ に のれます", h: "乗れます", e: "I can ride a bicycle.", mr: "मला सायकल चालवता येते.", words: [bicycle]}
+    - {t: "テニスができます。", r: "てにす が できます", h: "できます", e: "I can play tennis.", mr: "मला टेनिस खेळता येते.", words: [tennis]}
+    - {t: "今日は行けません。", r: "きょう わ いけません", h: "行けません", e: "I can't go today.", mr: "मी आज जाऊ शकत नाही.", words: [today]}
+  because:
+    - {t: "暑いから水を飲みます。", r: "あつい から みず お のみます", h: "から", e: "It's hot, so I drink water.", mr: "गरम आहे म्हणून मी पाणी पितो.", words: [hot, water]}
+    - {t: "雨が降っているのでタクシーに乗ります。", r: "あめ が ふって いる ので たくしー に のります", h: "ので", e: "It's raining, so I take a taxi.", mr: "पाऊस पडतोय म्हणून मी टॅक्सी घेतो.", words: [rain, taxi]}
+    - {t: "おなかがすいたのでハンバーガーを食べます。", r: "おなか が すいた ので はんばーがー お たべます", h: "ので", e: "I'm hungry, so I eat a hamburger.", mr: "भूक लागली म्हणून मी हॅम्बर्गर खातो.", words: [hamburger]}
+  politeness:
+    - {t: "毎日コーヒーを飲みます。", r: "まいにち こーひー お のみます", h: "ます", e: "I drink coffee every day. (polite)", mr: "मी रोज कॉफी पितो.", words: [coffee]}
+    - {t: "毎日コーヒーを飲む。", r: "まいにち こーひー お のむ", h: "飲む", e: "I drink coffee every day. (plain, with friends)", mr: "मी रोज कॉफी पितो.", words: [coffee]}
+    - {t: "水をください。", r: "みず お ください", h: "ください", e: "Water, please.", mr: "पाणी द्या.", words: [water]}
+  negation:
+    - {t: "牛肉は食べません。", r: "ぎゅうにく わ たべません", h: "ません", e: "I don't eat beef.", mr: "मी गोमांस खात नाही.", words: [beef], dev: "ग्यूनिकु वा ताबेमासें"}
+    - {t: "ビールは飲まない。", r: "びーる わ のまない", h: "ない", e: "I don't drink beer. (plain)", mr: "मी बिअर पीत नाही.", words: [beer]}
+    - {t: "今日は車を運転しません。", r: "きょう わ くるま お うんてん しません", h: "ません", e: "I'm not driving today.", mr: "आज मी गाडी चालवत नाही.", words: [today, car]}
+  counters:
+    - {t: "卵を二つください。", r: "たまご お ふたつ ください", h: "二つ", e: "Two eggs, please.", mr: "दोन अंडी द्या.", words: [egg]}
+    - {t: "犬が三匹います。", r: "いぬ が さんびき います", h: "三匹", e: "There are three dogs.", mr: "तीन कुत्रे आहेत.", words: [dog]}
+    - {t: "コーヒーを一杯飲みます。", r: "こーひー お いっぱい のみます", h: "一杯", e: "I drink a cup of coffee.", mr: "मी एक कप कॉफी पितो.", words: [coffee]}

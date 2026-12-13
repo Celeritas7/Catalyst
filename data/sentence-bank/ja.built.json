@@ -1,0 +1,1553 @@
+{
+ "language": "ja",
+ "speaker": "male",
+ "source": "KG Chart Japanese words (kg_chart_vocabulary_translations), read 2026-12-13",
+ "status": "draft: awaiting native-speaker review",
+ "words": {
+  "fish": {
+   "ja": "魚",
+   "kana": "さかな",
+   "mr": "मासा",
+   "topic": "food"
+  },
+  "chicken": {
+   "ja": "鶏肉",
+   "kana": "とりにく",
+   "mr": "चिकन",
+   "topic": "food"
+  },
+  "beef": {
+   "ja": "牛肉",
+   "kana": "ぎゅうにく",
+   "mr": "गोमांस",
+   "topic": "food"
+  },
+  "egg": {
+   "ja": "卵",
+   "kana": "たまご",
+   "mr": "अंडे",
+   "topic": "food"
+  },
+  "bread": {
+   "ja": "パン",
+   "kana": "ぱん",
+   "mr": "ब्रेड",
+   "topic": "food"
+  },
+  "pizza": {
+   "ja": "ピザ",
+   "kana": "ぴざ",
+   "mr": "पिझ्झा",
+   "topic": "food"
+  },
+  "hamburger": {
+   "ja": "ハンバーガー",
+   "kana": "はんばーがー",
+   "mr": "हॅम्बर्गर",
+   "topic": "food"
+  },
+  "apple": {
+   "ja": "りんご",
+   "kana": "りんご",
+   "mr": "सफरचंद",
+   "topic": "fruits"
+  },
+  "water": {
+   "ja": "水",
+   "kana": "みず",
+   "mr": "पाणी",
+   "topic": "drink"
+  },
+  "tea": {
+   "ja": "お茶",
+   "kana": "おちゃ",
+   "mr": "चहा",
+   "topic": "drink"
+  },
+  "coffee": {
+   "ja": "コーヒー",
+   "kana": "こーひー",
+   "mr": "कॉफी",
+   "topic": "drink"
+  },
+  "orange_juice": {
+   "ja": "オレンジジュース",
+   "kana": "おれんじじゅーす",
+   "mr": "संत्र्याचा रस",
+   "topic": "drink"
+  },
+  "beer": {
+   "ja": "ビール",
+   "kana": "びーる",
+   "mr": "बिअर",
+   "topic": "drink"
+  },
+  "wine": {
+   "ja": "ワイン",
+   "kana": "わいん",
+   "mr": "वाइन",
+   "topic": "drink"
+  },
+  "butter": {
+   "ja": "バター",
+   "kana": "ばたー",
+   "mr": "लोणी",
+   "topic": "seasoning"
+  },
+  "dog": {
+   "ja": "犬",
+   "kana": "いぬ",
+   "mr": "कुत्रा",
+   "topic": "animals"
+  },
+  "cat": {
+   "ja": "猫",
+   "kana": "ねこ",
+   "mr": "मांजर",
+   "topic": "animals"
+  },
+  "horse": {
+   "ja": "馬",
+   "kana": "うま",
+   "mr": "घोडा",
+   "topic": "animals"
+  },
+  "elephant": {
+   "ja": "象",
+   "kana": "ぞう",
+   "mr": "हत्ती",
+   "topic": "animals"
+  },
+  "father": {
+   "ja": "お父さん",
+   "kana": "おとうさん",
+   "mr": "वडील",
+   "topic": "family"
+  },
+  "mother": {
+   "ja": "お母さん",
+   "kana": "おかあさん",
+   "mr": "आई",
+   "topic": "family"
+  },
+  "elder_brother": {
+   "ja": "お兄さん",
+   "kana": "おにいさん",
+   "mr": "दादा",
+   "topic": "family"
+  },
+  "younger_brother": {
+   "ja": "弟",
+   "kana": "おとうと",
+   "mr": "लहान भाऊ",
+   "topic": "family"
+  },
+  "younger_sister": {
+   "ja": "妹",
+   "kana": "いもうと",
+   "mr": "लहान बहीण",
+   "topic": "family"
+  },
+  "dish": {
+   "ja": "皿",
+   "kana": "さら",
+   "mr": "ताट",
+   "topic": "tableware"
+  },
+  "bus": {
+   "ja": "バス",
+   "kana": "ばす",
+   "mr": "बस",
+   "topic": "transportation"
+  },
+  "train": {
+   "ja": "電車",
+   "kana": "でんしゃ",
+   "mr": "रेल्वे",
+   "topic": "transportation"
+  },
+  "car": {
+   "ja": "車",
+   "kana": "くるま",
+   "mr": "कार",
+   "topic": "transportation"
+  },
+  "airplane": {
+   "ja": "飛行機",
+   "kana": "ひこうき",
+   "mr": "विमान",
+   "topic": "transportation"
+  },
+  "bicycle": {
+   "ja": "自転車",
+   "kana": "じてんしゃ",
+   "mr": "सायकल",
+   "topic": "transportation"
+  },
+  "taxi": {
+   "ja": "タクシー",
+   "kana": "たくしー",
+   "mr": "टॅक्सी",
+   "topic": "transportation"
+  },
+  "soccer": {
+   "ja": "サッカー",
+   "kana": "さっかー",
+   "mr": "फुटबॉल",
+   "topic": "sport"
+  },
+  "tennis": {
+   "ja": "テニス",
+   "kana": "てにす",
+   "mr": "टेनिस",
+   "topic": "sport"
+  },
+  "room_key": {
+   "ja": "ルームキー",
+   "kana": "るーむきー",
+   "mr": "खोलीची चावी",
+   "topic": "hotel"
+  },
+  "right": {
+   "ja": "右",
+   "kana": "みぎ",
+   "mr": "उजवीकडे",
+   "topic": "directions"
+  },
+  "day": {
+   "ja": "日",
+   "kana": "にち",
+   "mr": "दिवस",
+   "topic": "date"
+  },
+  "today": {
+   "ja": "今日",
+   "kana": "きょう",
+   "mr": "आज",
+   "topic": "date"
+  },
+  "yesterday": {
+   "ja": "昨日",
+   "kana": "きのう",
+   "mr": "काल",
+   "topic": "date"
+  },
+  "tomorrow": {
+   "ja": "明日",
+   "kana": "あした",
+   "mr": "उद्या",
+   "topic": "date"
+  },
+  "day_after_tomorrow": {
+   "ja": "明後日",
+   "kana": "あさって",
+   "mr": "परवा",
+   "topic": "date"
+  },
+  "monday": {
+   "ja": "月曜日",
+   "kana": "げつようび",
+   "mr": "सोमवार",
+   "topic": "days_of_week"
+  },
+  "friday": {
+   "ja": "金曜日",
+   "kana": "きんようび",
+   "mr": "शुक्रवार",
+   "topic": "days_of_week"
+  },
+  "saturday": {
+   "ja": "土曜日",
+   "kana": "どようび",
+   "mr": "शनिवार",
+   "topic": "days_of_week"
+  },
+  "january": {
+   "ja": "一月",
+   "kana": "いちがつ",
+   "mr": "जानेवारी",
+   "topic": "months"
+  },
+  "march": {
+   "ja": "三月",
+   "kana": "さんがつ",
+   "mr": "मार्च",
+   "topic": "months"
+  },
+  "rain": {
+   "ja": "雨",
+   "kana": "あめ",
+   "mr": "पाऊस",
+   "topic": "weather"
+  },
+  "hot": {
+   "ja": "暑い",
+   "kana": "あつい",
+   "mr": "गरम",
+   "topic": "weather"
+  },
+  "cold": {
+   "ja": "寒い",
+   "kana": "さむい",
+   "mr": "थंड",
+   "topic": "weather"
+  }
+ },
+ "sentences": [
+  {
+   "id": "bank:ja:verb_final:1",
+   "concept": "verb_final",
+   "sort": 1,
+   "t": "私は魚を食べます。",
+   "h": [
+    "食べます"
+   ],
+   "e": "I eat fish.",
+   "mr": "मी मासा खातो.",
+   "words": [
+    "fish"
+   ],
+   "checked": false,
+   "r": "わたし わ さかな お たべます",
+   "dev": "वाताशि वा साकाना ओ ताबेमासु"
+  },
+  {
+   "id": "bank:ja:verb_final:2",
+   "concept": "verb_final",
+   "sort": 2,
+   "t": "お父さんはコーヒーを飲みます。",
+   "h": [
+    "飲みます"
+   ],
+   "e": "Dad drinks coffee.",
+   "mr": "बाबा कॉफी पितात.",
+   "words": [
+    "father",
+    "coffee"
+   ],
+   "checked": false,
+   "r": "おとうさん わ こーひー お のみます",
+   "dev": "ओतोसां वा कोही ओ नोमिमासु"
+  },
+  {
+   "id": "bank:ja:verb_final:3",
+   "concept": "verb_final",
+   "sort": 3,
+   "t": "私はバスに乗ります。",
+   "h": [
+    "乗ります"
+   ],
+   "e": "I take the bus.",
+   "mr": "मी बसने जातो.",
+   "words": [
+    "bus"
+   ],
+   "checked": false,
+   "r": "わたし わ ばす に のります",
+   "dev": "वाताशि वा बासु नि नोरिमासु"
+  },
+  {
+   "id": "bank:ja:modifier_before_noun:1",
+   "concept": "modifier_before_noun",
+   "sort": 1,
+   "t": "昨日食べたピザ",
+   "h": [
+    "食べた"
+   ],
+   "e": "the pizza I ate yesterday",
+   "mr": "काल खाल्लेला पिझ्झा",
+   "words": [
+    "yesterday",
+    "pizza"
+   ],
+   "checked": false,
+   "r": "きのう たべた ぴざ",
+   "dev": "किनो ताबेता पिज़ा"
+  },
+  {
+   "id": "bank:ja:modifier_before_noun:2",
+   "concept": "modifier_before_noun",
+   "sort": 2,
+   "t": "コーヒーを飲む人",
+   "h": [
+    "飲む"
+   ],
+   "e": "a person who drinks coffee",
+   "mr": "कॉफी पिणारा माणूस",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "こーひー お のむ ひと",
+   "dev": "कोही ओ नोमु हितो"
+  },
+  {
+   "id": "bank:ja:modifier_before_noun:3",
+   "concept": "modifier_before_noun",
+   "sort": 3,
+   "t": "妹が買ったパン",
+   "h": [
+    "買った"
+   ],
+   "e": "the bread my younger sister bought",
+   "mr": "लहान बहिणीने विकत घेतलेला ब्रेड",
+   "words": [
+    "younger_sister",
+    "bread"
+   ],
+   "checked": false,
+   "r": "いもうと が かった ぱん",
+   "dev": "इमोतो गा कात्ता पां"
+  },
+  {
+   "id": "bank:ja:topic_wa:1",
+   "concept": "topic_wa",
+   "sort": 1,
+   "t": "私はコーヒーにします。",
+   "h": [
+    "は"
+   ],
+   "e": "As for me, I'll have coffee.",
+   "mr": "मी तर कॉफी घेणार.",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "わたし わ こーひー に します",
+   "dev": "वाताशि वा कोही नि शिमासु"
+  },
+  {
+   "id": "bank:ja:topic_wa:2",
+   "concept": "topic_wa",
+   "sort": 2,
+   "t": "馬は速いです。",
+   "h": [
+    "は"
+   ],
+   "e": "Horses are fast.",
+   "mr": "घोडा वेगवान असतो.",
+   "words": [
+    "horse"
+   ],
+   "checked": false,
+   "r": "うま わ はやい です",
+   "dev": "उमा वा हायाइ देसु"
+  },
+  {
+   "id": "bank:ja:topic_wa:3",
+   "concept": "topic_wa",
+   "sort": 3,
+   "t": "今日はバスで行きます。",
+   "h": [
+    "は"
+   ],
+   "e": "Today, I'll go by bus.",
+   "mr": "आज मी बसने जाणार.",
+   "words": [
+    "today",
+    "bus"
+   ],
+   "checked": false,
+   "r": "きょう わ ばす で いきます",
+   "dev": "क्यो वा बासु दे इकिमासु"
+  },
+  {
+   "id": "bank:ja:subject_ga:1",
+   "concept": "subject_ga",
+   "sort": 1,
+   "t": "弟がご飯を作ります。",
+   "h": [
+    "が"
+   ],
+   "e": "My younger brother is the one who makes the meal.",
+   "mr": "लहान भाऊ जेवण बनवतो.",
+   "words": [
+    "younger_brother"
+   ],
+   "checked": false,
+   "r": "おとうと が ごはん お つくります",
+   "dev": "ओतोतो गा गोहां ओ त्सुकुरिमासु"
+  },
+  {
+   "id": "bank:ja:subject_ga:2",
+   "concept": "subject_ga",
+   "sort": 2,
+   "t": "誰がコーヒーを飲みますか。",
+   "h": [
+    "が"
+   ],
+   "e": "Who will have coffee?",
+   "mr": "कॉफी कोण पिणार?",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "だれ が こーひー お のみます か",
+   "dev": "दारे गा कोही ओ नोमिमासु का"
+  },
+  {
+   "id": "bank:ja:subject_ga:3",
+   "concept": "subject_ga",
+   "sort": 3,
+   "t": "猫が魚を食べています。",
+   "h": [
+    "が"
+   ],
+   "e": "The cat is eating fish.",
+   "mr": "मांजर मासा खात आहे.",
+   "words": [
+    "cat",
+    "fish"
+   ],
+   "checked": false,
+   "r": "ねこ が さかな お たべて います",
+   "dev": "नेको गा साकाना ओ ताबेते इमासु"
+  },
+  {
+   "id": "bank:ja:object_o:1",
+   "concept": "object_o",
+   "sort": 1,
+   "t": "毎朝お茶を飲みます。",
+   "h": [
+    "を"
+   ],
+   "e": "I drink tea every morning.",
+   "mr": "मी रोज सकाळी चहा पितो.",
+   "words": [
+    "tea"
+   ],
+   "checked": false,
+   "r": "まいあさ おちゃ お のみます",
+   "dev": "माइआसा ओचा ओ नोमिमासु"
+  },
+  {
+   "id": "bank:ja:object_o:2",
+   "concept": "object_o",
+   "sort": 2,
+   "t": "パンを食べます。",
+   "h": [
+    "を"
+   ],
+   "e": "I eat bread.",
+   "mr": "मी ब्रेड खातो.",
+   "words": [
+    "bread"
+   ],
+   "checked": false,
+   "r": "ぱん お たべます",
+   "dev": "पां ओ ताबेमासु"
+  },
+  {
+   "id": "bank:ja:object_o:3",
+   "concept": "object_o",
+   "sort": 3,
+   "t": "この皿を洗ってください。",
+   "h": [
+    "を"
+   ],
+   "e": "Please wash this dish.",
+   "mr": "हे ताट धुवा.",
+   "words": [
+    "dish"
+   ],
+   "checked": false,
+   "r": "この さら お あらって ください",
+   "dev": "कोनो सारा ओ आरात्ते कुदासाइ"
+  },
+  {
+   "id": "bank:ja:place_de_ni:1",
+   "concept": "place_de_ni",
+   "sort": 1,
+   "t": "ホテルでコーヒーを飲みます。",
+   "h": [
+    "で"
+   ],
+   "e": "I drink coffee at the hotel. (で: where you do something)",
+   "mr": "मी हॉटेलमध्ये कॉफी पितो.",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "ほてる で こーひー お のみます",
+   "dev": "होतेरु दे कोही ओ नोमिमासु"
+  },
+  {
+   "id": "bank:ja:place_de_ni:2",
+   "concept": "place_de_ni",
+   "sort": 2,
+   "t": "皿に卵があります。",
+   "h": [
+    "に"
+   ],
+   "e": "There is an egg on the plate. (に: where something is)",
+   "mr": "ताटात अंडे आहे.",
+   "words": [
+    "dish",
+    "egg"
+   ],
+   "checked": false,
+   "r": "さら に たまご が あります",
+   "dev": "सारा नि तामागो गा आरिमासु"
+  },
+  {
+   "id": "bank:ja:place_de_ni:3",
+   "concept": "place_de_ni",
+   "sort": 3,
+   "t": "車の中に犬がいます。",
+   "h": [
+    "に"
+   ],
+   "e": "There is a dog in the car.",
+   "mr": "गाडीत कुत्रा आहे.",
+   "words": [
+    "car",
+    "dog"
+   ],
+   "checked": false,
+   "r": "くるま の なか に いぬ が います",
+   "dev": "कुरुमा नो नाका नि इनु गा इमासु"
+  },
+  {
+   "id": "bank:ja:direction_ni_e:1",
+   "concept": "direction_ni_e",
+   "sort": 1,
+   "t": "妹にりんごをあげます。",
+   "h": [
+    "に"
+   ],
+   "e": "I give an apple to my younger sister.",
+   "mr": "मी लहान बहिणीला सफरचंद देतो.",
+   "words": [
+    "younger_sister",
+    "apple"
+   ],
+   "checked": false,
+   "r": "いもうと に りんご お あげます",
+   "dev": "इमोतो नि रिंगो ओ आगेमासु"
+  },
+  {
+   "id": "bank:ja:direction_ni_e:2",
+   "concept": "direction_ni_e",
+   "sort": 2,
+   "t": "明日お父さんに電話します。",
+   "h": [
+    "に"
+   ],
+   "e": "I'll call Dad tomorrow.",
+   "mr": "मी उद्या बाबांना फोन करणार.",
+   "words": [
+    "tomorrow",
+    "father"
+   ],
+   "checked": false,
+   "r": "あした おとうさん に でんわ します",
+   "dev": "आशिता ओतोसां नि देंवा शिमासु"
+  },
+  {
+   "id": "bank:ja:direction_ni_e:3",
+   "concept": "direction_ni_e",
+   "sort": 3,
+   "t": "右へ曲がってください。",
+   "h": [
+    "へ"
+   ],
+   "e": "Please turn to the right.",
+   "mr": "उजवीकडे वळा.",
+   "words": [
+    "right"
+   ],
+   "checked": false,
+   "r": "みぎ え まがって ください",
+   "dev": "मिगि ए मागात्ते कुदासाइ"
+  },
+  {
+   "id": "bank:ja:also_mo:1",
+   "concept": "also_mo",
+   "sort": 1,
+   "t": "私もお茶を飲みます。",
+   "h": [
+    "も"
+   ],
+   "e": "I'll have tea too.",
+   "mr": "मीपण चहा पिणार.",
+   "words": [
+    "tea"
+   ],
+   "checked": false,
+   "r": "わたし も おちゃ お のみます",
+   "dev": "वाताशि मो ओचा ओ नोमिमासु"
+  },
+  {
+   "id": "bank:ja:also_mo:2",
+   "concept": "also_mo",
+   "sort": 2,
+   "t": "鶏肉も牛肉も食べます。",
+   "h": [
+    "も"
+   ],
+   "e": "I eat both chicken and beef.",
+   "mr": "मी चिकनपण खातो, गोमांसपण खातो.",
+   "words": [
+    "chicken",
+    "beef"
+   ],
+   "checked": false,
+   "r": "とりにく も ぎゅうにく も たべます",
+   "devOverride": "तोरिनिकु मो ग्यूनिकु मो ताबेमासु",
+   "dev": "तोरिनिकु मो ग्यूनिकु मो ताबेमासु"
+  },
+  {
+   "id": "bank:ja:also_mo:3",
+   "concept": "also_mo",
+   "sort": 3,
+   "t": "明日も雨が降ります。",
+   "h": [
+    "も"
+   ],
+   "e": "It will rain tomorrow too.",
+   "mr": "उद्यापण पाऊस पडेल.",
+   "words": [
+    "tomorrow",
+    "rain"
+   ],
+   "checked": false,
+   "r": "あした も あめ が ふります",
+   "dev": "आशिता मो आमे गा फुरिमासु"
+  },
+  {
+   "id": "bank:ja:from_until:1",
+   "concept": "from_until",
+   "sort": 1,
+   "t": "月曜日から金曜日まで働きます。",
+   "h": [
+    "から",
+    "まで"
+   ],
+   "e": "I work from Monday to Friday.",
+   "mr": "मी सोमवारपासून शुक्रवारपर्यंत काम करतो.",
+   "words": [
+    "monday",
+    "friday"
+   ],
+   "checked": false,
+   "r": "げつようび から きんようび まで はたらきます",
+   "dev": "गेत्सुयोबि कारा किंयोबि मादे हाताराकिमासु"
+  },
+  {
+   "id": "bank:ja:from_until:2",
+   "concept": "from_until",
+   "sort": 2,
+   "t": "一月から三月まで寒いです。",
+   "h": [
+    "から",
+    "まで"
+   ],
+   "e": "It's cold from January to March.",
+   "mr": "जानेवारीपासून मार्चपर्यंत थंडी असते.",
+   "words": [
+    "january",
+    "march",
+    "cold"
+   ],
+   "checked": false,
+   "r": "いちがつ から さんがつ まで さむい です",
+   "dev": "इचिगात्सु कारा सांगात्सु मादे सामुइ देसु"
+  },
+  {
+   "id": "bank:ja:from_until:3",
+   "concept": "from_until",
+   "sort": 3,
+   "t": "駅からバスで来ました。",
+   "h": [
+    "から"
+   ],
+   "e": "I came from the station by bus.",
+   "mr": "मी स्टेशनवरून बसने आलो.",
+   "words": [
+    "bus"
+   ],
+   "checked": false,
+   "r": "えき から ばす で きました",
+   "dev": "एकि कारा बासु दे किमाशिता"
+  },
+  {
+   "id": "bank:ja:possessive_no:1",
+   "concept": "possessive_no",
+   "sort": 1,
+   "t": "お兄さんの車",
+   "h": [
+    "の"
+   ],
+   "e": "my elder brother's car",
+   "mr": "दादाची गाडी",
+   "words": [
+    "elder_brother",
+    "car"
+   ],
+   "checked": false,
+   "r": "おにいさん の くるま",
+   "dev": "ओनिइसां नो कुरुमा"
+  },
+  {
+   "id": "bank:ja:possessive_no:2",
+   "concept": "possessive_no",
+   "sort": 2,
+   "t": "私の犬",
+   "h": [
+    "の"
+   ],
+   "e": "my dog",
+   "mr": "माझा कुत्रा",
+   "words": [
+    "dog"
+   ],
+   "checked": false,
+   "r": "わたし の いぬ",
+   "dev": "वाताशि नो इनु"
+  },
+  {
+   "id": "bank:ja:possessive_no:3",
+   "concept": "possessive_no",
+   "sort": 3,
+   "t": "お母さんの料理",
+   "h": [
+    "の"
+   ],
+   "e": "Mum's cooking",
+   "mr": "आईचा स्वयंपाक",
+   "words": [
+    "mother"
+   ],
+   "checked": false,
+   "r": "おかあさん の りょうり",
+   "dev": "ओकाआसां नो र्योरि"
+  },
+  {
+   "id": "bank:ja:with_to:1",
+   "concept": "with_to",
+   "sort": 1,
+   "t": "パンとバターを食べます。",
+   "h": [
+    "と"
+   ],
+   "e": "I eat bread and butter.",
+   "mr": "मी ब्रेड आणि लोणी खातो.",
+   "words": [
+    "bread",
+    "butter"
+   ],
+   "checked": false,
+   "r": "ぱん と ばたー お たべます",
+   "dev": "पां तो बाता ओ ताबेमासु"
+  },
+  {
+   "id": "bank:ja:with_to:2",
+   "concept": "with_to",
+   "sort": 2,
+   "t": "弟とテニスをします。",
+   "h": [
+    "と"
+   ],
+   "e": "I play tennis with my younger brother.",
+   "mr": "मी लहान भावाबरोबर टेनिस खेळतो.",
+   "words": [
+    "younger_brother",
+    "tennis"
+   ],
+   "checked": false,
+   "r": "おとうと と てにす お します",
+   "dev": "ओतोतो तो तेनिसु ओ शिमासु"
+  },
+  {
+   "id": "bank:ja:with_to:3",
+   "concept": "with_to",
+   "sort": 3,
+   "t": "お父さんとサッカーを見ました。",
+   "h": [
+    "と"
+   ],
+   "e": "I watched football with Dad.",
+   "mr": "मी बाबांबरोबर फुटबॉल पाहिला.",
+   "words": [
+    "father",
+    "soccer"
+   ],
+   "checked": false,
+   "r": "おとうさん と さっかー お みました",
+   "dev": "ओतोसां तो साक्का ओ मिमाशिता"
+  },
+  {
+   "id": "bank:ja:yes_no_ka:1",
+   "concept": "yes_no_ka",
+   "sort": 1,
+   "t": "お茶を飲みますか。",
+   "h": [
+    "か"
+   ],
+   "e": "Will you have tea?",
+   "mr": "चहा घेणार का?",
+   "words": [
+    "tea"
+   ],
+   "checked": false,
+   "r": "おちゃ お のみます か",
+   "dev": "ओचा ओ नोमिमासु का"
+  },
+  {
+   "id": "bank:ja:yes_no_ka:2",
+   "concept": "yes_no_ka",
+   "sort": 2,
+   "t": "これは魚ですか。",
+   "h": [
+    "か"
+   ],
+   "e": "Is this fish?",
+   "mr": "हा मासा आहे का?",
+   "words": [
+    "fish"
+   ],
+   "checked": false,
+   "r": "これ わ さかな です か",
+   "dev": "कोरे वा साकाना देसु का"
+  },
+  {
+   "id": "bank:ja:yes_no_ka:3",
+   "concept": "yes_no_ka",
+   "sort": 3,
+   "t": "猫がいますか。",
+   "h": [
+    "か"
+   ],
+   "e": "Do you have a cat?",
+   "mr": "तुमच्याकडे मांजर आहे का?",
+   "words": [
+    "cat"
+   ],
+   "checked": false,
+   "r": "ねこ が います か",
+   "dev": "नेको गा इमासु का"
+  },
+  {
+   "id": "bank:ja:wh_question:1",
+   "concept": "wh_question",
+   "sort": 1,
+   "t": "何を飲みますか。",
+   "h": [
+    "何",
+    "か"
+   ],
+   "e": "What will you drink?",
+   "mr": "काय पिणार?",
+   "words": [],
+   "checked": false,
+   "r": "なに お のみます か",
+   "dev": "नानि ओ नोमिमासु का"
+  },
+  {
+   "id": "bank:ja:wh_question:2",
+   "concept": "wh_question",
+   "sort": 2,
+   "t": "どこでバスに乗りますか。",
+   "h": [
+    "どこ",
+    "か"
+   ],
+   "e": "Where do I catch the bus?",
+   "mr": "बस कुठे पकडायची?",
+   "words": [
+    "bus"
+   ],
+   "checked": false,
+   "r": "どこ で ばす に のります か",
+   "dev": "दोको दे बासु नि नोरिमासु का"
+  },
+  {
+   "id": "bank:ja:wh_question:3",
+   "concept": "wh_question",
+   "sort": 3,
+   "t": "何日に行きますか。",
+   "h": [
+    "何",
+    "か"
+   ],
+   "e": "On which date will you go?",
+   "mr": "कोणत्या दिवशी जाणार?",
+   "words": [
+    "day"
+   ],
+   "checked": false,
+   "r": "なんにち に いきます か",
+   "dev": "नांनिचि नि इकिमासु का"
+  },
+  {
+   "id": "bank:ja:tag_ne:1",
+   "concept": "tag_ne",
+   "sort": 1,
+   "t": "今日は寒いですね。",
+   "h": [
+    "ね"
+   ],
+   "e": "It's cold today, isn't it?",
+   "mr": "आज थंडी आहे ना?",
+   "words": [
+    "today",
+    "cold"
+   ],
+   "checked": false,
+   "r": "きょう わ さむい です ね",
+   "dev": "क्यो वा सामुइ देसु ने"
+  },
+  {
+   "id": "bank:ja:tag_ne:2",
+   "concept": "tag_ne",
+   "sort": 2,
+   "t": "このピザ、おいしいですね。",
+   "h": [
+    "ね"
+   ],
+   "e": "This pizza is good, isn't it?",
+   "mr": "हा पिझ्झा छान आहे ना?",
+   "words": [
+    "pizza"
+   ],
+   "checked": false,
+   "r": "この ぴざ おいしい です ね",
+   "dev": "कोनो पिज़ा ओइशिइ देसु ने"
+  },
+  {
+   "id": "bank:ja:tag_ne:3",
+   "concept": "tag_ne",
+   "sort": 3,
+   "t": "明日は雨ですよ。",
+   "h": [
+    "よ"
+   ],
+   "e": "It's going to rain tomorrow, you know. (よ: telling them something new)",
+   "mr": "उद्या पाऊस आहे बरं का.",
+   "words": [
+    "tomorrow",
+    "rain"
+   ],
+   "checked": false,
+   "r": "あした わ あめ です よ",
+   "dev": "आशिता वा आमे देसु यो"
+  },
+  {
+   "id": "bank:ja:past:1",
+   "concept": "past",
+   "sort": 1,
+   "t": "昨日鶏肉を食べました。",
+   "h": [
+    "ました"
+   ],
+   "e": "I ate chicken yesterday.",
+   "mr": "मी काल चिकन खाल्लं.",
+   "words": [
+    "yesterday",
+    "chicken"
+   ],
+   "checked": false,
+   "r": "きのう とりにく お たべました",
+   "dev": "किनो तोरिनिकु ओ ताबेमाशिता"
+  },
+  {
+   "id": "bank:ja:past:2",
+   "concept": "past",
+   "sort": 2,
+   "t": "もうコーヒーを飲んだ。",
+   "h": [
+    "飲んだ"
+   ],
+   "e": "I've already had coffee. (plain past)",
+   "mr": "माझी कॉफी पिऊन झाली.",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "もう こーひー お のんだ",
+   "dev": "मो कोही ओ नोंदा"
+  },
+  {
+   "id": "bank:ja:past:3",
+   "concept": "past",
+   "sort": 3,
+   "t": "昨日電車で行きました。",
+   "h": [
+    "ました"
+   ],
+   "e": "I went by train yesterday.",
+   "mr": "मी काल रेल्वेने गेलो.",
+   "words": [
+    "yesterday",
+    "train"
+   ],
+   "checked": false,
+   "r": "きのう でんしゃ で いきました",
+   "dev": "किनो देंशा दे इकिमाशिता"
+  },
+  {
+   "id": "bank:ja:progressive:1",
+   "concept": "progressive",
+   "sort": 1,
+   "t": "今ご飯を食べている。",
+   "h": [
+    "ている"
+   ],
+   "e": "I'm having a meal now.",
+   "mr": "मी आता जेवतोय.",
+   "words": [],
+   "checked": false,
+   "r": "いま ごはん お たべて いる",
+   "dev": "इमा गोहां ओ ताबेते इरु"
+  },
+  {
+   "id": "bank:ja:progressive:2",
+   "concept": "progressive",
+   "sort": 2,
+   "t": "猫が寝ています。",
+   "h": [
+    "ています"
+   ],
+   "e": "The cat is sleeping.",
+   "mr": "मांजर झोपली आहे.",
+   "words": [
+    "cat"
+   ],
+   "checked": false,
+   "r": "ねこ が ねて います",
+   "dev": "नेको गा नेते इमासु"
+  },
+  {
+   "id": "bank:ja:progressive:3",
+   "concept": "progressive",
+   "sort": 3,
+   "t": "ルームキーを持っています。",
+   "h": [
+    "ています"
+   ],
+   "e": "I have the room key with me. (a state, not an action)",
+   "mr": "माझ्याकडे खोलीची चावी आहे.",
+   "words": [
+    "room_key"
+   ],
+   "checked": false,
+   "r": "るーむきー お もって います",
+   "dev": "रूमुकी ओ मोत्ते इमासु"
+  },
+  {
+   "id": "bank:ja:future:1",
+   "concept": "future",
+   "sort": 1,
+   "t": "明日魚を買います。",
+   "h": [
+    "明日"
+   ],
+   "e": "I'll buy fish tomorrow. (the same verb form; the time word shows the future)",
+   "mr": "मी उद्या मासा विकत घेणार.",
+   "words": [
+    "tomorrow",
+    "fish"
+   ],
+   "checked": false,
+   "r": "あした さかな お かいます",
+   "dev": "आशिता साकाना ओ काइमासु"
+  },
+  {
+   "id": "bank:ja:future:2",
+   "concept": "future",
+   "sort": 2,
+   "t": "明後日電車に乗ります。",
+   "h": [
+    "明後日"
+   ],
+   "e": "I'll take the train the day after tomorrow.",
+   "mr": "मी परवा रेल्वेने जाणार.",
+   "words": [
+    "day_after_tomorrow",
+    "train"
+   ],
+   "checked": false,
+   "r": "あさって でんしゃ に のります",
+   "dev": "आसात्ते देंशा नि नोरिमासु"
+  },
+  {
+   "id": "bank:ja:future:3",
+   "concept": "future",
+   "sort": 3,
+   "t": "土曜日にサッカーをするつもりです。",
+   "h": [
+    "つもり"
+   ],
+   "e": "I plan to play football on Saturday.",
+   "mr": "मी शनिवारी फुटबॉल खेळणार आहे.",
+   "words": [
+    "saturday",
+    "soccer"
+   ],
+   "checked": false,
+   "r": "どようび に さっかー お する つもり です",
+   "dev": "दोयोबि नि साक्का ओ सुरु त्सुमोरि देसु"
+  },
+  {
+   "id": "bank:ja:experience:1",
+   "concept": "experience",
+   "sort": 1,
+   "t": "象に乗ったことがあります。",
+   "h": [
+    "ことがあります"
+   ],
+   "e": "I have ridden an elephant.",
+   "mr": "मी हत्तीवर बसलो आहे.",
+   "words": [
+    "elephant"
+   ],
+   "checked": false,
+   "r": "ぞう に のった こと が あります",
+   "dev": "ज़ो नि नोत्ता कोतो गा आरिमासु"
+  },
+  {
+   "id": "bank:ja:experience:2",
+   "concept": "experience",
+   "sort": 2,
+   "t": "ワインを飲んだことがありません。",
+   "h": [
+    "ことがありません"
+   ],
+   "e": "I have never drunk wine.",
+   "mr": "मी कधीच वाइन प्यायलो नाही.",
+   "words": [
+    "wine"
+   ],
+   "checked": false,
+   "r": "わいん お のんだ こと が ありません",
+   "dev": "वाइं ओ नोंदा कोतो गा आरिमासें"
+  },
+  {
+   "id": "bank:ja:experience:3",
+   "concept": "experience",
+   "sort": 3,
+   "t": "飛行機に乗ったことがありますか。",
+   "h": [
+    "ことがあります"
+   ],
+   "e": "Have you ever been on a plane?",
+   "mr": "तुम्ही कधी विमानात बसला आहात का?",
+   "words": [
+    "airplane"
+   ],
+   "checked": false,
+   "r": "ひこうき に のった こと が あります か",
+   "dev": "हिकोकि नि नोत्ता कोतो गा आरिमासु का"
+  },
+  {
+   "id": "bank:ja:want_tai:1",
+   "concept": "want_tai",
+   "sort": 1,
+   "t": "ピザが食べたいです。",
+   "h": [
+    "たい"
+   ],
+   "e": "I want to eat pizza.",
+   "mr": "मला पिझ्झा खायचा आहे.",
+   "words": [
+    "pizza"
+   ],
+   "checked": false,
+   "r": "ぴざ が たべたい です",
+   "dev": "पिज़ा गा ताबेताइ देसु"
+  },
+  {
+   "id": "bank:ja:want_tai:2",
+   "concept": "want_tai",
+   "sort": 2,
+   "t": "オレンジジュースが飲みたい。",
+   "h": [
+    "たい"
+   ],
+   "e": "I want to drink orange juice.",
+   "mr": "मला संत्र्याचा रस प्यायचा आहे.",
+   "words": [
+    "orange_juice"
+   ],
+   "checked": false,
+   "r": "おれんじじゅーす が のみたい",
+   "dev": "ओरेंजिजूसु गा नोमिताइ"
+  },
+  {
+   "id": "bank:ja:want_tai:3",
+   "concept": "want_tai",
+   "sort": 3,
+   "t": "電車で行きたいです。",
+   "h": [
+    "たい"
+   ],
+   "e": "I want to go by train.",
+   "mr": "मला रेल्वेने जायचं आहे.",
+   "words": [
+    "train"
+   ],
+   "checked": false,
+   "r": "でんしゃ で いきたい です",
+   "dev": "देंशा दे इकिताइ देसु"
+  },
+  {
+   "id": "bank:ja:ability:1",
+   "concept": "ability",
+   "sort": 1,
+   "t": "自転車に乗れます。",
+   "h": [
+    "乗れます"
+   ],
+   "e": "I can ride a bicycle.",
+   "mr": "मला सायकल चालवता येते.",
+   "words": [
+    "bicycle"
+   ],
+   "checked": false,
+   "r": "じてんしゃ に のれます",
+   "dev": "जितेंशा नि नोरेमासु"
+  },
+  {
+   "id": "bank:ja:ability:2",
+   "concept": "ability",
+   "sort": 2,
+   "t": "テニスができます。",
+   "h": [
+    "できます"
+   ],
+   "e": "I can play tennis.",
+   "mr": "मला टेनिस खेळता येते.",
+   "words": [
+    "tennis"
+   ],
+   "checked": false,
+   "r": "てにす が できます",
+   "dev": "तेनिसु गा देकिमासु"
+  },
+  {
+   "id": "bank:ja:ability:3",
+   "concept": "ability",
+   "sort": 3,
+   "t": "今日は行けません。",
+   "h": [
+    "行けません"
+   ],
+   "e": "I can't go today.",
+   "mr": "मी आज जाऊ शकत नाही.",
+   "words": [
+    "today"
+   ],
+   "checked": false,
+   "r": "きょう わ いけません",
+   "dev": "क्यो वा इकेमासें"
+  },
+  {
+   "id": "bank:ja:because:1",
+   "concept": "because",
+   "sort": 1,
+   "t": "暑いから水を飲みます。",
+   "h": [
+    "から"
+   ],
+   "e": "It's hot, so I drink water.",
+   "mr": "गरम आहे म्हणून मी पाणी पितो.",
+   "words": [
+    "hot",
+    "water"
+   ],
+   "checked": false,
+   "r": "あつい から みず お のみます",
+   "dev": "आत्सुइ कारा मिज़ु ओ नोमिमासु"
+  },
+  {
+   "id": "bank:ja:because:2",
+   "concept": "because",
+   "sort": 2,
+   "t": "雨が降っているのでタクシーに乗ります。",
+   "h": [
+    "ので"
+   ],
+   "e": "It's raining, so I take a taxi.",
+   "mr": "पाऊस पडतोय म्हणून मी टॅक्सी घेतो.",
+   "words": [
+    "rain",
+    "taxi"
+   ],
+   "checked": false,
+   "r": "あめ が ふって いる ので たくしー に のります",
+   "dev": "आमे गा फुत्ते इरु नोदे ताकुशी नि नोरिमासु"
+  },
+  {
+   "id": "bank:ja:because:3",
+   "concept": "because",
+   "sort": 3,
+   "t": "おなかがすいたのでハンバーガーを食べます。",
+   "h": [
+    "ので"
+   ],
+   "e": "I'm hungry, so I eat a hamburger.",
+   "mr": "भूक लागली म्हणून मी हॅम्बर्गर खातो.",
+   "words": [
+    "hamburger"
+   ],
+   "checked": false,
+   "r": "おなか が すいた ので はんばーがー お たべます",
+   "dev": "ओनाका गा सुइता नोदे हांबागा ओ ताबेमासु"
+  },
+  {
+   "id": "bank:ja:politeness:1",
+   "concept": "politeness",
+   "sort": 1,
+   "t": "毎日コーヒーを飲みます。",
+   "h": [
+    "ます"
+   ],
+   "e": "I drink coffee every day. (polite)",
+   "mr": "मी रोज कॉफी पितो.",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "まいにち こーひー お のみます",
+   "dev": "माइनिचि कोही ओ नोमिमासु"
+  },
+  {
+   "id": "bank:ja:politeness:2",
+   "concept": "politeness",
+   "sort": 2,
+   "t": "毎日コーヒーを飲む。",
+   "h": [
+    "飲む"
+   ],
+   "e": "I drink coffee every day. (plain, with friends)",
+   "mr": "मी रोज कॉफी पितो.",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "まいにち こーひー お のむ",
+   "dev": "माइनिचि कोही ओ नोमु"
+  },
+  {
+   "id": "bank:ja:politeness:3",
+   "concept": "politeness",
+   "sort": 3,
+   "t": "水をください。",
+   "h": [
+    "ください"
+   ],
+   "e": "Water, please.",
+   "mr": "पाणी द्या.",
+   "words": [
+    "water"
+   ],
+   "checked": false,
+   "r": "みず お ください",
+   "dev": "मिज़ु ओ कुदासाइ"
+  },
+  {
+   "id": "bank:ja:negation:1",
+   "concept": "negation",
+   "sort": 1,
+   "t": "牛肉は食べません。",
+   "h": [
+    "ません"
+   ],
+   "e": "I don't eat beef.",
+   "mr": "मी गोमांस खात नाही.",
+   "words": [
+    "beef"
+   ],
+   "checked": false,
+   "r": "ぎゅうにく わ たべません",
+   "devOverride": "ग्यूनिकु वा ताबेमासें",
+   "dev": "ग्यूनिकु वा ताबेमासें"
+  },
+  {
+   "id": "bank:ja:negation:2",
+   "concept": "negation",
+   "sort": 2,
+   "t": "ビールは飲まない。",
+   "h": [
+    "ない"
+   ],
+   "e": "I don't drink beer. (plain)",
+   "mr": "मी बिअर पीत नाही.",
+   "words": [
+    "beer"
+   ],
+   "checked": false,
+   "r": "びーる わ のまない",
+   "dev": "बीरु वा नोमानाइ"
+  },
+  {
+   "id": "bank:ja:negation:3",
+   "concept": "negation",
+   "sort": 3,
+   "t": "今日は車を運転しません。",
+   "h": [
+    "ません"
+   ],
+   "e": "I'm not driving today.",
+   "mr": "आज मी गाडी चालवत नाही.",
+   "words": [
+    "today",
+    "car"
+   ],
+   "checked": false,
+   "r": "きょう わ くるま お うんてん しません",
+   "dev": "क्यो वा कुरुमा ओ उंतें शिमासें"
+  },
+  {
+   "id": "bank:ja:counters:1",
+   "concept": "counters",
+   "sort": 1,
+   "t": "卵を二つください。",
+   "h": [
+    "二つ"
+   ],
+   "e": "Two eggs, please.",
+   "mr": "दोन अंडी द्या.",
+   "words": [
+    "egg"
+   ],
+   "checked": false,
+   "r": "たまご お ふたつ ください",
+   "dev": "तामागो ओ फुतात्सु कुदासाइ"
+  },
+  {
+   "id": "bank:ja:counters:2",
+   "concept": "counters",
+   "sort": 2,
+   "t": "犬が三匹います。",
+   "h": [
+    "三匹"
+   ],
+   "e": "There are three dogs.",
+   "mr": "तीन कुत्रे आहेत.",
+   "words": [
+    "dog"
+   ],
+   "checked": false,
+   "r": "いぬ が さんびき います",
+   "dev": "इनु गा सांबिकि इमासु"
+  },
+  {
+   "id": "bank:ja:counters:3",
+   "concept": "counters",
+   "sort": 3,
+   "t": "コーヒーを一杯飲みます。",
+   "h": [
+    "一杯"
+   ],
+   "e": "I drink a cup of coffee.",
+   "mr": "मी एक कप कॉफी पितो.",
+   "words": [
+    "coffee"
+   ],
+   "checked": false,
+   "r": "こーひー お いっぱい のみます",
+   "dev": "कोही ओ इप्पाइ नोमिमासु"
+  }
+ ]
+}
