@@ -809,11 +809,15 @@
       </section>;
     }
 
-    // Always-visible choice of learning language (also in Settings).
+    // Compact choice of learning language: one chip, tap for a short list (scales to more languages).
     function LanguageSwitch({concepts,settings,update,openSettings}) {
+      const [open,setOpen]=useState(false);
       const targets=window.CatalystPreferences.availableTargets(concepts);
       const shown=targets.filter(l=>STUDY.includes(l)||l===settings.targetLanguage);
-      return <section className="language-switch" aria-label="Choose the language you are learning"><span className="language-switch-label">I am learning</span><div className="flex flex-wrap gap-2">{shown.map(l=><button key={l} className={`language-pill ${settings.targetLanguage===l?'selected':''}`} aria-pressed={settings.targetLanguage===l} onClick={()=>update({targetLanguage:l})}>{LANG[l].name} · {LANG[l].native}</button>)}{openSettings&&<button className="language-pill" onClick={openSettings}>More options ⚙︎</button>}</div></section>;
+      const cur=LANG[settings.targetLanguage];
+      return <section className="lang-chip-wrap"><span className="language-switch-label">I am learning</span><button className="lang-chip" aria-haspopup="listbox" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{cur.name} · {cur.native} <span aria-hidden="true">{open?'▴':'▾'}</span></button>
+        {open&&<div className="lang-menu" role="listbox" aria-label="Languages">{shown.map(l=><button key={l} role="option" aria-selected={settings.targetLanguage===l} onClick={()=>{setOpen(false);update({targetLanguage:l});}}><span>{LANG[l].name} · {LANG[l].native}</span>{settings.targetLanguage===l&&<span aria-hidden="true">✓</span>}</button>)}{openSettings&&<button className="lang-more" onClick={()=>{setOpen(false);openSettings();}}>More options ⚙︎</button>}</div>}
+      </section>;
     }
     function Home({concepts,settings,update,screen,source,openSettings}) {
       const [q,setQ]=useState('');
