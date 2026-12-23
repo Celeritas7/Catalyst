@@ -167,6 +167,24 @@ Continue source review and deduplication; keep provenance, actual language, scri
 
 Acceptance: downloaded lessons reopen without network; updates preserve progress; missing audio and unreviewed content are clearly identified; validate phone/tablet layouts, fonts, keyboard navigation and assistive labels.
 
+## 7. Work Japanese from your corrections
+
+Status: plan written; 7A implemented. See [Phase 7](PHASE7_WORK_JAPANESE.md).
+
+The learner's corrected work messages arrive as a device-local notebook import
+(phrase fixes and whole messages). Phase 7 adds practice on top of the unchanged
+originals and notes: a file checker (7A), a filtered notebook view (7B), a recall
+drill in Practice with self-marking and an optional typed answer (7C), message
+rewrite practice saved only as drill records (7D), links to grammar lessons (7E),
+new business-Japanese guided activities (7F) and physical iPad acceptance (7G).
+Everything stays on the device and offline; no Supabase schema changes, no server
+or AI calls, and no personal phrase data in the repository.
+
+[7A](PHASE7_WORK_JAPANESE.md#7a--file-checker--implemented): `tools/check_notebook.cjs`
+names the entry, id, field and reason for anything that would make an import
+fail, warns about the agreed file rules, and confirms the app's own `parseImport`
+and `merge` accept the file. Tests use made-up data.
+
 ## Source review boundaries
 
 The Language_package inventory covered approximately 3,956 files outside quarantine. Fifteen core files were examined; larger files were sampled. The full archive has not been read or linguistically validated. It is private source material, not an authorization to publish those files. Relevant findings: Marathi-supported Japanese comparisons, supporting-word sentence chunks, separate reading/recall directions, and guidance to test sample layouts before expanding. The new conjunction list includes ところで. Chinese-labelled files contain Japanese template material, so filename alone cannot identify content language.
