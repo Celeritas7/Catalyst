@@ -23,6 +23,21 @@ Invalid fields or unsupported formats are rejected as a whole. Keep the original
 export if you see an error. A failed save leaves the preview available for retry;
 no successful import is reported until storage accepts the complete notebook.
 
+## Check a file before importing
+
+A single invalid entry makes the app reject the whole file, and its message does
+not say which entry. Before importing a generated file, run:
+
+```
+node tools/check_notebook.cjs catalyst-notebook-ja.json --language ja
+```
+
+It lists each problem with the entry number, id and field, and confirms that
+Catalyst's own import accepts the file and that importing it twice adds nothing.
+Add `--strict` to also fail on the generated-file rules in
+[Phase 7](PHASE7_WORK_JAPANESE.md) (fixed dates, note labels). It prints ids and
+lengths, never your writing, and reads the file locally.
+
 ## Save guided writing
 
 Open a guided activity's **Use it yourself** step. Write your sentence and,

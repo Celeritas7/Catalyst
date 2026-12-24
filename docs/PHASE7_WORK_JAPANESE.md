@@ -1,0 +1,137 @@
+# Phase 7 — Work Japanese from your corrections
+
+The learner writes work messages in Japanese (chat and email) and has them corrected.
+A separate extraction session turns the correction notes into a notebook import file,
+`catalyst-notebook-ja.json`, containing two kinds of entry:
+
+- **Phrase fixes:** what the learner wrote → the natural business form, with
+  alternatives and one example sentence (for example 手が空いているとき → お手すきの際に).
+- **Whole messages:** the learner's original message and the natural rewrite.
+
+Names, companies and part numbers are anonymised (〇〇さん, 〇〇社, 〇〇) before the file
+is built. The learner imports it through My Learning → My sentence notebook →
+Import / restore notebook with Japanese as the learning language. Phase 7 helps the
+learner **practise** this material, not just store it.
+
+## Boundaries (every step)
+
+- Originals and correction notes are never changed. Practice progress is kept in
+  separate records.
+- Everything stays in this device's browser storage and works offline, as the
+  notebook does today ([Notebook](NOTEBOOK.md)). Nothing is sent to a server or an
+  AI service. No Supabase schema changes.
+- The learner's phrase data is never committed. Tests and documentation use
+  made-up examples only.
+- One small PR per step.
+
+## Import file rules (agreed with the extraction session)
+
+The notebook format is version 1 of `js/catalyst-notebook.js`. The app recognises an
+entry by its original, lesson, meaning, meaning language, date and activity, **not by
+its id**, and it rejects the whole file for one bad entry. So:
+
+1. **Fixed, unique dates.** The entry's `createdAt` is the correction date plus N
+   seconds, where N is the number in the entry's id (`jcorr-phr-0042` → +42 s), as an
+   ISO time such as `2026-12-01T00:00:42Z`. Its note has the same `createdAt`. Never
+   the current time; never N from row order (inserting a row would move later dates
+   and re-importing would add copies).
+2. **Build only from the final review sheet.** After import, an edited original
+   becomes a second entry and a revised note becomes a second note; neither
+   replaces the old one.
+3. **Exact shape, nothing extra.**
+   - Top level: `{ "language": "ja", "version": 1, "entries": [...] }`
+   - Entry: `{ id, original, lesson: "", meaning: "", meaningLanguage: "en", createdAt, corrections: [ note ] }`
+   - Note: `{ text, createdAt, source: "user-entered" }`
+   - No other fields at any level; `lesson` and `meaning` must be present even when empty.
+4. **Limits.** Originals and notes up to 5,000 characters, no blank notes, no
+   duplicate ids, at most 10,000 entries and 5 MB per file.
+5. **Note format.** Phrase fix: `自然な形: …` / `言い換え: A / B` / `例文: …`, one per
+   line (leave out 言い換え when there are no alternatives; a full-width colon `：` is
+   also accepted). Whole message: the natural rewrite only, without labels.
+6. **`lesson` stays empty** unless the learner decides otherwise. It cannot be changed
+   after import without creating copies.
+
+Ids are `jcorr-phr-NNNN` (phrase fixes) and `jcorr-msg-NNNN` (messages). Later steps
+use these prefixes to tell the two kinds apart; no extra field is needed.
+
+## Steps
+
+### 7-0 — First import (learner, no code)
+
+Export a notebook backup, then import the file on desktop with Japanese selected.
+Pass: the preview shows as many new sentences as the file has entries and no
+conflicting copies; importing the same file again adds nothing.
+
+### 7A — File checker — implemented
+
+`node tools/check_notebook.cjs <file.json> [--language ja] [--strict] [--json]`
+
+- **Errors** (the app would reject the file) name the entry number, id, field and
+  reason, for example `entry 4 (jcorr-msg-0001) note 1: text is 5,001 characters
+  (limit 5,000)`. Covered: unsupported fields, note source, lengths, blank text,
+  lesson characters, missing meaning/meaningLanguage, dates, duplicate ids, wrong
+  language, size and entry limits.
+- After its own checks it runs the app's `parseImport` and `merge`, and confirms a
+  second import adds nothing. If the app rejects a file the checker passed, that is
+  reported as an error, so a passing file is one the app accepts.
+- **Warnings** (importable, but against the rules above): `createdAt` not equal to
+  correction date + id number, note date different from the entry's, entries the app
+  would merge into one, phrase-fix notes without `自然な形:` or `例文:`, message notes
+  with labels, more than one note, a non-empty lesson. Generated-file warnings apply
+  only to `jcorr-` ids. `--strict` fails on warnings; the extraction session should
+  run with `--strict` before every export.
+- Exit codes: 0 importable, 1 errors (or warnings with `--strict`), 2 unreadable file
+  or wrong arguments. `--json` prints `{ ok, importable, errors, warnings, summary }`.
+- Prints only entry numbers, ids, field names and lengths, never the writing.
+
+Tests: `tests/notebook-check.test.cjs` (made-up data). One test applies more than 30
+single-field changes and requires the checker to pass exactly the files that
+`parseImport` accepts, so the two stay in step if the notebook rules change.
+
+### 7B — Work Japanese view in My sentence notebook
+
+Filter chips All / Phrase fixes / Messages / Other (by id prefix), a search box over
+originals and notes, and paged rendering so a few hundred entries stay quick on an
+iPad. Read-only; no data changes. Starts after the learner's 7-0 import.
+
+### 7C — "Say it naturally" drill (Practice)
+
+Decided: lives in **Practice**; **self-marking plus an optional typed answer**.
+
+- Shows what the learner wrote; they recall the business form, optionally typing it.
+- Reveal shows the 自然な形 / 言い換え / 例文 lines (the whole note if the labels are
+  missing). A typed answer is compared, after trimming spaces and punctuation, with
+  自然な形 and each 言い換え and shown as "matches" or "differs"; it is not a grade.
+- The learner marks Again or Good. Sets of 10, due phrases first; reuse the Phase 4
+  review scheduling if its interface fits.
+- Progress is a separate record per study account (or guest) and target language,
+  included in the existing backup/recovery export, and works offline.
+
+### 7D — Message rewrite practice
+
+Shows the original message; the learner writes their own rewrite, then sees it next
+to the natural version, with the phrase fixes whose 自然な形 appears in that rewrite
+listed underneath. Decided: rewrites are **never saved to the notebook**, only as
+drill records (same ownership, export and offline rules as 7C).
+
+### 7E — Links to existing grammar lessons
+
+A small committed pattern list (general grammar, no personal data), for example
+でしょうか → `politeness`, ので → `because`, ません → `negation`. Matching concept pages
+get a "From your work messages (on this device)" section read only from the local
+notebook.
+
+### 7F — New business-Japanese lessons (content)
+
+Japanese-only guided activities in the Phase 6P style: reported speech 〜とのことです,
+requests 〜ていただけますか / 〜いただけますと幸いです, humble and respectful verbs
+(拝見する, いたす, ご確認ください), softening phrases (恐れ入りますが). Newly written,
+anonymised examples, marked as drafts awaiting review.
+
+### 7G — Device acceptance
+
+Physical iPad: import, drill, Airplane mode, and a backup round trip that restores
+drill progress. Once after 7C and again at the end.
+
+Order: 7A → (learner 7-0) → 7B → 7C → 7G → 7D → 7E → 7F → 7G. Phase 6Q and the
+pending physical 6F and native-speaker checks are independent and can interleave.
