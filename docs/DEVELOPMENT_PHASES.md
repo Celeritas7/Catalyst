@@ -185,6 +185,17 @@ names the entry, id, field and reason for anything that would make an import
 fail, warns about the agreed file rules, and confirms the app's own `parseImport`
 and `merge` accept the file. Tests use made-up data.
 
+## 8. Sentence notebook in your account
+
+Status: plan written; 8A implemented. See [Phase 8](PHASE8_NOTEBOOK_SYNC.md).
+
+An opt-in copy of the notebook in the learner's own Supabase account, so one
+import reaches every signed-in device. Own-row security, originals unchangeable
+and notes append-only (enforced by the database), the device copy primary and
+offline-capable. 8A adds the table, a read-only check and isolated database
+tests; nothing uploads until 8C. This lifts Phase 7's no-schema/no-server rule
+for the notebook only.
+
 ## Source review boundaries
 
 The Language_package inventory covered approximately 3,956 files outside quarantine. Fifteen core files were examined; larger files were sampled. The full archive has not been read or linguistically validated. It is private source material, not an authorization to publish those files. Relevant findings: Marathi-supported Japanese comparisons, supporting-word sentence chunks, separate reading/recall directions, and guidance to test sample layouts before expanding. The new conjunction list includes ところで. Chinese-labelled files contain Japanese template material, so filename alone cannot identify content language.

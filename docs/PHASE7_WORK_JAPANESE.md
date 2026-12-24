@@ -24,6 +24,10 @@ learner **practise** this material, not just store it.
   made-up examples only.
 - One small PR per step.
 
+Exception (learner's decision, 2026-12-24): [Phase 8](PHASE8_NOTEBOOK_SYNC.md)
+adds an opt-in copy of the notebook in the learner's own account. Drill records
+stay on the device.
+
 ## Import file rules (agreed with the extraction session)
 
 The notebook format is version 1 of `js/catalyst-notebook.js`. The app recognises an

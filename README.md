@@ -104,6 +104,8 @@ sql/catalyst-seed.sql       generated content for Supabase (safe to run twice)
 sql/catalyst-generated.sql  table for Claude's sentences (run once)
 sql/catalyst-generation-v2.sql  selected-language metadata and atomic request quota
 sql/catalyst-preflight.sql  read-only backend prerequisite inspection
+sql/catalyst-notebook.sql   own-account notebook table (Phase 8A; run once)
+sql/catalyst-notebook-verify.sql  read-only check for the notebook table
 sql/catalyst-initial-install.sql  guarded atomic first install; generation paused
 supabase/functions/catalyst-sentence/   Edge Function: core.ts (logic), index.ts (wiring)
 tests/sentence.test.ts     tests for core.ts
@@ -134,6 +136,7 @@ reviewer's evidence, reviewed revision and date. The legacy flag alone does not
 record that evidence and is not displayed as proof of approval.
 
 ## Next steps
+- [Phase 8](docs/PHASE8_NOTEBOOK_SYNC.md): opt-in notebook copy in your account (8A table ready to install; 8B sync next).
 - [Phase 7](docs/PHASE7_WORK_JAPANESE.md): practise corrected work Japanese from the notebook (7A file checker done; 7B notebook view next).
 - Native-speaker check of the Burmese and Marathi entries (all entries are `checked: false`).
 - Quiz: "which language has no equivalent?", "pick the matching particle", and quizzes on your ✨ sentences.

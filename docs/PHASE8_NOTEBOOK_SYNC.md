@@ -1,0 +1,74 @@
+# Phase 8 — Sentence notebook in your account
+
+Until now the sentence notebook lived only in the browser on one device, so a
+generated batch (such as the work-Japanese corrections from
+[Phase 7](PHASE7_WORK_JAPANESE.md)) had to be imported on every device. Phase 8
+keeps a copy in the learner's own Supabase account, so one import reaches every
+device where they sign in.
+
+The learner decided this (2026-12-24). It replaces Phase 7's "no Supabase schema
+change, nothing sent to a server" for the **notebook only**, under these rules.
+
+## Rules
+
+- One new table, `catalyst_notebook_entries`, in Catalyst's Supabase project.
+  Row-level security: a signed-in learner reads, adds and removes only their own
+  rows; visitors who are not signed in have no access.
+- **Originals never change**, even in the database: learners can update only the
+  note list, and a trigger refuses any change to an original (service role
+  included). **Notes are only added**, never edited or removed.
+- The device copy stays primary and the app keeps working offline; it syncs when
+  online. Merging uses the notebook's existing matching (original, lesson,
+  meaning, meaning language, date, activity), so nothing is duplicated, and the
+  table stores each sentence at most once per account and language.
+- Sync is opt-in per account ("Keep my notebook in my account", off by default).
+  Guest notebooks are never uploaded. Phase 7 drill records stay on the device.
+- No AI or other service reads the notebook. Anyone with admin access to the
+  Supabase project can see the rows. Deleting the account deletes its rows.
+- Tests use made-up entries only; no personal phrase data in the repository.
+
+## Steps (one small PR each)
+
+### 8A — Table and access rules — implemented
+
+- `sql/catalyst-notebook.sql`: the table, limits matching the device notebook
+  (allowed fields, 5,000 characters, lesson and id characters, ≤1,000 notes of
+  exactly `{text, createdAt, source: "user-entered"}`), "blank" as the app means
+  it (including newlines and the full-width space), a one-copy-per-sentence index,
+  the append-only trigger, four own-row policies and explicit grants. Safe to re-run.
+- `sql/catalyst-notebook-verify.sql`: read-only; every row should say `ok = true`,
+  then counts per language (no text).
+- `tests/notebook-db.test.cjs` (isolated PGlite database): own rows only, no
+  anonymous access, notes added but never changed or removed, originals unchangeable,
+  duplicates refused, account deletion, and a parity test requiring the table to
+  accept exactly the entries the device notebook accepts.
+- No app change: nothing uploads until 8C.
+
+**To install (learner):** in the Supabase dashboard for the Catalyst project, open
+SQL Editor, paste `sql/catalyst-notebook.sql` and run it; then run
+`sql/catalyst-notebook-verify.sql` and check every row says `ok = true`.
+To undo before any sync: `drop table public.catalyst_notebook_entries;`
+(this removes only the account copies, never the device notebook).
+
+### 8B — Sync logic (tests only)
+
+A pure module: read the account's rows for the language → merge into the device
+notebook with the existing `merge` → upload entries the account lacks
+(`insert … on conflict do nothing`) and new notes (update `corrections` to the
+union). Running it twice changes nothing; an interrupted sync is safe to repeat.
+Tested with a fake client and made-up data.
+
+### 8C — App wiring
+
+In My sentence notebook, when signed in: the opt-in switch, a status line
+(on this device / in my account / waiting to sync), "Sync now", and "Remove my
+notebook from my account" (deletes the account copy only, after confirmation).
+Turning it on uploads what is already on the device. Update [Notebook](NOTEBOOK.md).
+
+### 8D — Two-device acceptance
+
+Import the work-Japanese file on desktop → entries appear on the iPad; add a note
+offline → it syncs after reconnecting; a backup still round-trips; turning sync off
+and removing the account copy leaves both device notebooks intact.
+
+Order: 8A → 8B → 8C → 8D. Phase 7B onward can go before or after.
