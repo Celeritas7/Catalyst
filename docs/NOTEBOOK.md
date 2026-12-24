@@ -60,4 +60,8 @@ you can export it, sign in and explicitly import it into your account notebook.
 This separation is organizational, not encryption against someone with access to
 the same browser. Export periodically to retain a copy outside the browser.
 
-No shared vocabulary, ratings, Supabase schema or Akatsuki contracts are modified.
+No shared vocabulary, ratings or Akatsuki contracts are modified.
+
+[Phase 8](PHASE8_NOTEBOOK_SYNC.md) adds an opt-in copy in your own account
+(`sql/catalyst-notebook.sql`). Until the app's sync switch arrives (8C), nothing
+is uploaded and the notebook stays on this device as described above.
