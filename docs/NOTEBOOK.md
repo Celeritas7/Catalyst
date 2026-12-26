@@ -92,3 +92,12 @@ other signed-in devices.
   language after confirmation and turns sync off. The device notebook is not
   changed.
 - Exports and recovery files work as before.
+
+## Practise phrase fixes ("Say it naturally")
+
+With Japanese selected and imported phrase fixes (`jcorr-phr-` ids) in the
+notebook, Practice shows **Say it naturally**: see what you wrote, optionally type
+the business form, reveal the 自然な形 / 言い換え / 例文 lines, and mark Again or
+Good. The notebook is only read. Drill progress is kept separately on this device
+for the current account (or guest) and is included in recovery files, not in
+notebook exports or account sync. See [Phase 7](PHASE7_WORK_JAPANESE.md).

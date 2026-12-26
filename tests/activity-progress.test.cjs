@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 function fixture(initial={}){
   const c={TextEncoder,Date,crypto};vm.createContext(c);
-  for(const name of ['preferences','review','notebook','activity-progress','safety'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/catalyst-'+name+'.js'),'utf8'),c);
+  for(const name of ['preferences','review','notebook','drill','activity-progress','safety'])vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/catalyst-'+name+'.js'),'utf8'),c);
   const values=new Map(Object.entries(initial));
   const storage={get length(){return values.size;},key:i=>[...values.keys()][i],getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
   return {a:c.CatalystActivityProgress,s:c.CatalystSafety,values,storage};
@@ -32,19 +32,20 @@ test('damaged, future and invalid activity records block writes and remain expor
   s.setLocked(true);assert.throws(()=>a.commit(storage,'one','my','my-word-order',{step:1},null),/update/);assert.equal(storage.length,0);
 });
 
-test('recovery includes scoped activity data and accepts all 42 selected records without exporting another account or auth',()=>{
+test('recovery includes scoped activity data and accepts all 52 selected records without exporting another account or auth',()=>{
   const {a,s,storage}=fixture({'catalyst_activity_v1:two:my':'OTHER_ACCOUNT','sb-token':'AUTH_TOKEN'});
   for(const owner of ['one','guest'])for(const language of ['my','ja','zh','mr','en']){
     storage.setItem(a.key(owner,language),JSON.stringify(data(owner+' '+language)));
     storage.setItem('catalyst_notebook_v1:'+owner+':'+language,'{"version":1,"entries":[]}');
     storage.setItem('catalyst_review_v1:'+owner+':'+language,'{"version":1,"items":{},"states":{}}');
     storage.setItem('catalyst_drafts_v1:'+owner+':'+language,'{"version":1,"drafts":{}}');
+    storage.setItem('catalyst_drill_v1:'+owner+':'+language,'{"version":1,"items":{},"states":{}}');
   }
   storage.setItem('catalyst_settings','{}');storage.setItem('catalyst_audio_prefs','{}');
-  const own=s.exportRecovery(storage,'one',{device:false});assert.equal(own.records.length,20);assert.ok(own.records.every(r=>r.owner==='current'));
+  const own=s.exportRecovery(storage,'one',{device:false});assert.equal(own.records.length,25);assert.ok(own.records.every(r=>r.owner==='current'));
   const all=s.exportRecovery(storage,'one',{guest:true,device:true}),raw=JSON.stringify(all);
-  assert.equal(all.records.length,42);assert.equal(all.records.filter(r=>r.type==='activity').length,10);assert.doesNotMatch(raw,/OTHER_ACCOUNT|AUTH_TOKEN/);
-  assert.equal(s.parseRecovery(raw,'one').records.length,42);assert.throws(()=>s.parseRecovery(raw,'two'),/same account/);
+  assert.equal(all.records.length,52);assert.equal(all.records.filter(r=>r.type==='activity').length,10);assert.equal(all.records.filter(r=>r.type==='drill').length,10);assert.doesNotMatch(raw,/OTHER_ACCOUNT|AUTH_TOKEN/);
+  assert.equal(s.parseRecovery(raw,'one').records.length,52);assert.throws(()=>s.parseRecovery(raw,'two'),/same account/);
   const target=fixture();target.s.commitRecovery(target.storage,target.s.planRecovery(target.storage,'one',target.s.parseRecovery(raw,'one')));
   assert.equal(target.storage.getItem(a.key('one','my')),JSON.stringify(data('one my')));assert.equal(target.storage.getItem(a.key('guest','ja')),JSON.stringify(data('guest ja')));
 });

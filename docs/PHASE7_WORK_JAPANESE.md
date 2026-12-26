@@ -109,7 +109,7 @@ iPad. Read-only; no data changes. Starts after the learner's 7-0 import.
   written to storage and no request is made. Tests: `tests/notebook-view.test.cjs`
   (made-up data).
 
-### 7C — "Say it naturally" drill (Practice)
+### 7C — "Say it naturally" drill (Practice) — implemented
 
 Decided: lives in **Practice**; **self-marking plus an optional typed answer**.
 
@@ -121,6 +121,28 @@ Decided: lives in **Practice**; **self-marking plus an optional typed answer**.
   review scheduling if its interface fits.
 - Progress is a separate record per study account (or guest) and target language,
   included in the existing backup/recovery export, and works offline.
+
+Implemented (agreed outline, 2026-12-26):
+
+- A "Say it naturally" card in the main Practice screen, shown only when Japanese
+  is the learning language and the notebook has `jcorr-phr-` entries with a note.
+  Messages are left for 7D.
+- Reveal reads the entry's newest note. A typed answer is compared after NFKC and
+  removing spaces and punctuation; 言い換え alternatives are split on `/` or `／`.
+- Sets: due phrases (oldest due first), then unseen ones in notebook order, at most
+  10. Good and Again go through the Phase 4 `record` (1, 3, 7, 14, 30 days; Again
+  is due the next day; the 24-hour independence rule applies). An Again card does
+  not return within the same set. When nothing is due, "Practise N early" runs the
+  not-yet-due phrases without saving any mark, so no date changes.
+- Records: `catalyst_drill_v1:<scope>:<language>`, the Phase 4 review format,
+  keyed by entry id, with ids, dates and counts only (no phrase text, no typed
+  answers). They are not in Today's due count, the Mistakes list or the Phase 8
+  notebook sync. A restore that renames an entry id (`-import-1`) starts that
+  phrase as unseen.
+- Recovery files carry a `drill` record (at most 52 records per file now). App
+  versions before 7C reject recovery files that contain one.
+- Helpers in `js/catalyst-drill.js`. Tests: `tests/drill.test.cjs` (made-up data,
+  including the compiled release and a recovery round trip).
 
 ### 7D — Message rewrite practice
 
