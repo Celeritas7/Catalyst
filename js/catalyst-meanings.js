@@ -76,6 +76,10 @@
     "I'll go. (polite)":'मी जाईन. (नम्रपणे)',
     "I'll go. (plain, to friends)":'मी जाईन. (मित्रांशी बोलताना)',
     "I'll go. (plain)":'मी जाईन. (साधं बोलणं)',
+    'Could you look at this table?':'हा तक्ता जरा पाहाल का?',
+    'I would be grateful if you could reply when you have time.':'वेळ मिळेल तेव्हा उत्तर दिलंत तर आभारी राहीन.',
+    "Could you attend tomorrow's meeting?":'उद्याच्या बैठकीला याल का?',
+    'I would be grateful if you could consider the schedule.':'वेळापत्रकाचा विचार केलात तर आभारी राहीन.',
     'Please sit.':'कृपया बसा.',
     'Hello. (polite)':'नमस्कार.',
     "I don't eat meat.":'मी मांस खात नाही.',
@@ -117,6 +121,10 @@
   // Optional guidance stays separate from the natural meaning and quiz options.
   // These are draft notes for specific glosses, not a full grammar translation.
   const mrNotes = {
+    'Could you look at this table?':'थेट विनंती: समोरची व्यक्ती हो किंवा नाही असे उत्तर देईल अशी अपेक्षा आहे. प्रसंग: सहकाऱ्याला चॅटवर विचारणे.',
+    'I would be grateful if you could reply when you have time.':'घाई नसलेली लिखित (ईमेल) विनंती. थेट प्रश्न न विचारता इच्छा व्यक्त केली आहे.',
+    "Could you attend tomorrow's meeting?":'दुसऱ्या टीममधील सहकाऱ्याला समोरासमोर विचारलेला थेट प्रश्न.',
+    'I would be grateful if you could consider the schedule.':'दुसऱ्या कंपनीला लिहिलेल्या ईमेलचा शेवट: मऊ, औपचारिक विनंती.',
     'I can hear birds outside.':'येथे पक्ष्यांचा आवाज कानावर पडतो आहे; ध्वनिमुद्रण ऐकण्याची सोय आहे असा अर्थ नाही.',
     "It is noisy around me, so I cannot hear the teacher's voice.":'गोंगाटामुळे आवाज ऐकू येत नाही. येथे परवानगी किंवा ध्वनिमुद्रण उपलब्ध असण्याबद्दल बोललेले नाही.',
     'You can listen to lesson recordings on this website.':'उदाहरणातील संकेतस्थळावर ध्वनिमुद्रणे उपलब्ध आहेत; ती सध्या वाजत आहेत असे सांगितलेले नाही.',
