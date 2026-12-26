@@ -144,12 +144,40 @@ Implemented (agreed outline, 2026-12-26):
 - Helpers in `js/catalyst-drill.js`. Tests: `tests/drill.test.cjs` (made-up data,
   including the compiled release and a recovery round trip).
 
-### 7D — Message rewrite practice
+### 7D — Message rewrite practice — implemented
 
 Shows the original message; the learner writes their own rewrite, then sees it next
 to the natural version, with the phrase fixes whose 自然な形 appears in that rewrite
 listed underneath. Decided: rewrites are **never saved to the notebook**, only as
 drill records (same ownership, export and offline rules as 7C).
+
+Implemented (agreed outline and preview, 2026-12-26):
+
+- A "Rewrite a message" card in the main Practice screen, shown only when Japanese
+  is the learning language and the notebook has `jcorr-msg-` entries with a note.
+- The learner sees the original message and may type a rewrite (or reveal without
+  one). The reveal shows their rewrite next to the natural version (the entry's
+  newest note), side by side on wide screens and stacked on narrow ones.
+- "Phrases in this message" lists the phrase fixes whose 自然な形 appears in the
+  natural version, in order, each ticked when the learner's rewrite contains it too.
+  Matching uses the 7C normalising (NFKC, spaces and punctuation ignored); a
+  自然な形 shorter than two characters is not listed. Matches are highlighted in both
+  texts. There is no grade.
+- Again / Good use the 7C rules and the same `catalyst_drill_v1` record (keyed by
+  entry id, so phrase and message progress never collide). Sets of 5: due messages,
+  then unseen ones. "Practise N early" saves no marks.
+- **Latest rewrite** (Aniket's choice, 2026-12-26): the last non-blank rewrite of
+  each message is kept in `catalyst_rewrite_v1:<scope>:<language>` as
+  `{ version: 1, items: { <entry id>: { text, savedAt } } }` (up to 5,000
+  characters) and shown as "Last time you wrote" before the next attempt. It is
+  saved when the learner marks the message, including in early practice; a blank
+  rewrite keeps the previous one. Not in the notebook, notebook exports, Today,
+  Mistakes or the Phase 8 sync.
+- Recovery files carry a `rewrite` record (at most 62 records per file now); a
+  conflicting restore keeps the device's rewrite for each message and retains the
+  incoming copy. App versions before 7D reject recovery files that contain one.
+- Helpers in `js/catalyst-drill.js`. Tests: `tests/rewrite.test.cjs` (made-up data,
+  including the compiled release and a recovery round trip).
 
 ### 7E — Links to existing grammar lessons
 

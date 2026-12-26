@@ -169,7 +169,7 @@ Acceptance: downloaded lessons reopen without network; updates preserve progress
 
 ## 7. Work Japanese from your corrections
 
-Status: plan written; 7A, 7B and 7C implemented. See [Phase 7](PHASE7_WORK_JAPANESE.md).
+Status: plan written; 7A, 7B, 7C and 7D implemented. See [Phase 7](PHASE7_WORK_JAPANESE.md).
 
 The learner's corrected work messages arrive as a device-local notebook import
 (phrase fixes and whole messages). Phase 7 adds practice on top of the unchanged
@@ -195,6 +195,12 @@ pages of 50. Read-only.
 unseen), with an optional typed answer compared to 自然な形 / 言い換え and Again /
 Good self-marking on the Phase 4 gaps. Progress is a separate device record per
 account and language, included in recovery files; the notebook is only read.
+
+[7D](PHASE7_WORK_JAPANESE.md#7d--message-rewrite-practice--implemented):
+"Rewrite a message" in Practice shows a work message, takes the learner's own
+rewrite, and compares it side by side with the natural version, listing the phrase
+fixes it uses. Sets of 5 on the 7C schedule; the latest rewrite of each message is
+kept on the device (and in recovery files), never in the notebook.
 
 ## 8. Sentence notebook in your account
 

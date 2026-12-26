@@ -101,3 +101,12 @@ the business form, reveal the 自然な形 / 言い換え / 例文 lines, and ma
 Good. The notebook is only read. Drill progress is kept separately on this device
 for the current account (or guest) and is included in recovery files, not in
 notebook exports or account sync. See [Phase 7](PHASE7_WORK_JAPANESE.md).
+
+## Practise messages ("Rewrite a message")
+
+With Japanese selected and imported messages (`jcorr-msg-` ids), Practice also
+shows **Rewrite a message**: read what you wrote, type your own business rewrite,
+then compare it with the natural version and see which of your phrase fixes it
+uses. Your latest rewrite of each message is kept on this device (shown as "Last
+time you wrote") and in recovery files, never in the notebook, notebook exports or
+account sync.

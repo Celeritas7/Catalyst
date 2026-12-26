@@ -524,7 +524,8 @@
       const [retry,setRetry]=useState(false);
       const langs=window.CatalystPreferences.languages(settings);
       const start=(questions,isRetry=false)=>{setDeck(questions);setIndex(0);setAnswer(null);setMissed([]);setScore(0);setRetry(isRetry);};
-      const workPhrases=useMemo(()=>focus?[]:readWorkPhrases(review.scope,settings.targetLanguage),[focus,review.scope,settings.targetLanguage]);
+      const workEntries=useMemo(()=>focus?[]:readWorkEntries(review.scope,settings.targetLanguage),[focus,review.scope,settings.targetLanguage]);
+      const workPhrases=useMemo(()=>window.CatalystDrill.phrases(workEntries),[workEntries]),workMessages=useMemo(()=>window.CatalystDrill.messages(workEntries),[workEntries]);
       const available=window.CatalystReview.rank(makeQuestions(concepts,langs,kind,window.CatalystMeanings.language(settings),[settings.targetLanguage]).filter(q=>!focus || q.concept.id===focus).map(q=>quizTask(q,kind)),review.data,review.now);
       const choose=(value)=>{
         if(answer!==null) return;
@@ -535,10 +536,12 @@
         const day=new Date().toLocaleDateString('en-CA');
         update(s=>{ const p=s.practice||{}, old=p.byConcept?.[q.concept.id]||{attempts:0,correct:0}; return {practice:{...p,answers:(p.answers||0)+1,correct:(p.correct||0)+(correct?1:0),day,today:(p.day===day?p.today||0:0)+1,byConcept:{...p.byConcept,[q.concept.id]:{attempts:old.attempts+1,correct:old.correct+(correct?1:0)}}}}; });
       };
-      const modes=<div className={`grid gap-3 my-6 ${workPhrases.length?'sm:grid-cols-2 lg:grid-cols-4':'sm:grid-cols-3'}`}>{[['meaning','💭','Meaning','Understand a sentence'],['forms','🧩','Grammar forms','Recognise the pattern'],['connections','🌏','Connections','Compare languages'],...(workPhrases.length?[['natural','💼','Say it naturally','Your work phrase fixes']]:[])].map(([id,icon,title,sub])=><button key={id} onClick={()=>setKind(id)} aria-pressed={kind===id} className={`mode-card ${kind===id?'selected':''}`}><span className="text-3xl">{icon}</span><strong className="block mt-3">{title}</strong><span className="text-sm text-slate-500">{sub}</span></button>)}</div>;
+      const modeList=[['meaning','💭','Meaning','Understand a sentence'],['forms','🧩','Grammar forms','Recognise the pattern'],['connections','🌏','Connections','Compare languages'],...(workPhrases.length?[['natural','💼','Say it naturally','Your work phrase fixes']]:[]),...(workMessages.length?[['rewrite','✉️','Rewrite a message','Your work messages']]:[])];
+      const modes=<div className={`grid gap-3 my-6 ${modeList.length===4?'sm:grid-cols-2 lg:grid-cols-4':'sm:grid-cols-3'}`}>{modeList.map(([id,icon,title,sub])=><button key={id} onClick={()=>setKind(id)} aria-pressed={kind===id} className={`mode-card ${kind===id?'selected':''}`}><span className="text-3xl">{icon}</span><strong className="block mt-3">{title}</strong><span className="text-sm text-slate-500">{sub}</span></button>)}</div>;
       return <section className="study-panel">
         <p className="text-sm text-slate-600 mb-2">Practising {LANG[settings.targetLanguage].name}{settings.anchor!=='none'?` · reference: ${LANG[settings.anchor].name}`:''}</p><EnglishOption settings={settings} update={update}/><div className="flex items-center justify-between mb-5"><span className="eyebrow">🎯 Practice lab</span><button className="quiet-btn" onClick={onClose}>Close practice</button></div>
         {kind==='natural'&&workPhrases.length ? <NaturalDrill key={review.scope} scope={review.scope} language={settings.targetLanguage} modes={modes}/>
+        : kind==='rewrite'&&workMessages.length ? <RewriteDrill key={review.scope} scope={review.scope} language={settings.targetLanguage} modes={modes}/>
         : !deck ? <><h2 className="study-title">Make it stick.</h2><p className="text-slate-500 mt-2">Five questions. Due checks and mistakes come first, followed by new material. Immediate retries do not advance your review interval.</p>
           {modes}
           <button className="primary-btn" disabled={!available.length||review.scope==='loading'} onClick={()=>start(available.slice(0,5))}>Start {Math.min(5,available.length)} questions →</button>
@@ -555,10 +558,11 @@
     }
     // Phase 7C "Say it naturally" (docs/PHASE7_WORK_JAPANESE.md). Reads the local notebook only;
     // progress is a separate device record. Early practice is never recorded.
-    function readWorkPhrases(scope,language){
+    function readWorkEntries(scope,language){
       if(scope==='loading'||language!=='ja')return [];
-      try{return window.CatalystDrill.phrases(window.CatalystNotebook.parse(localStorage.getItem(window.CatalystNotebook.key(scope,language))).entries);}catch{return [];}
+      try{return window.CatalystNotebook.parse(localStorage.getItem(window.CatalystNotebook.key(scope,language))).entries;}catch{return [];}
     }
+    const readWorkPhrases=(scope,language)=>window.CatalystDrill.phrases(readWorkEntries(scope,language));
     function NaturalDrill({scope,language,modes}) {
       const api=window.CatalystDrill,key=api.key(scope,language);
       const read=()=>{try{return {data:api.parse(localStorage.getItem(key)),error:''};}catch{return {data:api.empty(),error:'Drill progress could not be read. It has not been overwritten; export a recovery file.'};}};
@@ -595,6 +599,63 @@
           {result&&<p className="mt-3">{result.result==='matches'?`Your answer matches ${result.label}.`:result.result==='differs'?`Your answer differs from ${L.natural} and ${L.alternatives}.`:`No ${L.natural} line to compare with.`}</p>}
           <div className="flex gap-3 mt-4"><button className="quiet-btn" disabled={!early&&!!state.error} onClick={()=>mark(false)}>Again</button><button className="primary-btn" disabled={!early&&!!state.error} onClick={()=>mark(true)}>Good</button></div>
           <p className="text-xs mt-2">{early?'Early practice: marks are not saved.':'Again: back tomorrow. Good: the next gap grows 1 → 3 → 7 → 14 → 30 days.'}</p></div>}
+      </>;
+    }
+    // Phase 7D "Rewrite a work message" (docs/PHASE7_WORK_JAPANESE.md). Reads the local notebook only.
+    // Marks go in the 7C drill record; the latest typed rewrite of each message is a separate device record.
+    function Marked({text,needles}) {
+      return window.CatalystDrill.highlight(text,needles).map((part,i)=>part.marked?<mark key={i} className="rewrite-mark">{part.text}</mark>:<React.Fragment key={i}>{part.text}</React.Fragment>);
+    }
+    function RewriteDrill({scope,language,modes}) {
+      const api=window.CatalystDrill,key=api.key(scope,language),rewriteKey=api.rewriteKey(scope,language);
+      const read=()=>{
+        let data=api.empty(),rewrites=api.emptyRewrites(),error='';
+        try{data=api.parse(localStorage.getItem(key));}catch{error='Drill progress could not be read. It has not been overwritten; export a recovery file.';}
+        try{rewrites=api.parseRewrites(localStorage.getItem(rewriteKey));}catch{error=error||'Saved rewrites could not be read. They have not been overwritten; export a recovery file.';}
+        return {data,rewrites,error};
+      };
+      const [state,setState]=useState(read),[entries]=useState(()=>readWorkEntries(scope,language));
+      const [set,setSet]=useState(null),[early,setEarly]=useState(false),[index,setIndex]=useState(0);
+      const [typed,setTyped]=useState(''),[revealed,setRevealed]=useState(false),[tally,setTally]=useState({good:0,again:0});
+      useEffect(()=>{const sync=e=>{if(e.key===key||e.key===rewriteKey)setState(read());};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[key,rewriteKey]);
+      const now=Date.now(),counts=api.messageCounts(entries,state.data,now),next=api.chooseMessages(entries,state.data,now),later=api.chooseMessagesEarly(entries,state.data,now);
+      const begin=(cards,isEarly)=>{setSet(cards);setEarly(isEarly);setIndex(0);setTyped('');setRevealed(false);setTally({good:0,again:0});};
+      const mark=good=>{
+        const entry=set[index];
+        if(state.error)return;
+        try{
+          const rewrites=typed.trim()?api.commitRewrite(localStorage,scope,language,r=>api.keepRewrite(r,entry,typed,Date.now())):state.rewrites;
+          const data=early?state.data:api.commit(localStorage,scope,language,d=>api.mark(d,entry,good,Date.now()));
+          setState({data,rewrites,error:''});
+        }catch(e){setState({...read(),error:'Your mark or rewrite could not be saved. Existing records are preserved. '+e.message});return;}
+        setTally(t=>good?{...t,good:t.good+1}:{...t,again:t.again+1});setIndex(i=>i+1);setTyped('');setRevealed(false);
+      };
+      const notice=state.error&&<p className="review-notice" role="alert">{state.error}</p>;
+      const plural=n=>n===1?'message':n+' messages';
+      if(!set)return <>{notice}<h2 className="study-title">Make it stick.</h2>{modes}
+        <div className="pattern-box"><strong>Rewrite a work message</strong><p className="text-sm text-slate-500 mt-1">From your work Japanese messages. Write your own business rewrite, then compare it with the natural version.</p><p className="mt-3">{counts.due} due · {counts.unseen} not seen yet · {counts.total} messages</p></div>
+        {next.length?<button className="primary-btn mt-4" disabled={!!state.error} onClick={()=>begin(next,false)}>Start a set of {next.length} →</button>
+          :later.length?<><p className="mt-4">Nothing is due. Your next message is due {new Date(state.data.items[later[0].id].dueAt).toLocaleString()}.</p><button className="quiet-btn mt-3" disabled={!!state.error} onClick={()=>begin(later,true)}>Practise {later.length} early</button><p className="text-sm text-slate-500 mt-2">Early practice doesn’t change any dates.</p></>:null}
+        <p className="text-xs text-slate-500 mt-3">Progress and your latest rewrites stay on this device. Your notebook is not changed.</p></>;
+      if(index>=set.length)return <div className="text-center py-7">{notice}<div className="text-6xl">🌱</div><h2 className="study-title mt-4">Set done</h2><p className="text-lg mt-3">{tally.good} Good · {tally.again} Again</p><p className="text-slate-500 mt-2">{early?'Early practice: no dates were changed.':tally.again?`The ${plural(tally.again)} you marked Again ${tally.again===1?'comes':'come'} back tomorrow.`:'Each message comes back after its next gap.'}</p><div className="flex flex-wrap gap-3 justify-center mt-6">{!early&&next.length>0&&<button className="primary-btn" onClick={()=>begin(next,false)}>Next set</button>}<button className="quiet-btn" onClick={()=>setSet(null)}>Done</button></div></div>;
+      const entry=set[index],natural=api.latestNote(entry),last=state.rewrites.items[entry.id],wrote=!!typed.trim();
+      const found=revealed?api.phrasesIn(natural,entries,typed):[],needles=found.map(f=>f.natural);
+      return <>{notice}<div className="flex justify-between items-center"><span className="eyebrow">{early?'EARLY PRACTICE':'REWRITE'} · {index+1} / {set.length}</span><button className="quiet-btn" onClick={()=>setSet(null)}>Close set</button></div>
+        <div className="progress-track my-3"><div style={{width:`${index/set.length*100}%`}}/></div>
+        <p className="text-sm text-slate-500 mt-4">You wrote</p><div className="rewrite-original whitespace-pre-wrap" lang="ja">{entry.original}</div>
+        {!revealed?<>
+          <label className="block mt-4 text-sm">Your business rewrite<textarea className="search-input rewrite-input block w-full mt-2" lang="ja" rows={5} aria-label="Your business rewrite" value={typed} maxLength={api.REWRITE_MAX} onChange={e=>setTyped(e.target.value)}/></label>
+          {last&&<div className="rewrite-last"><p className="text-xs text-slate-500">Last time you wrote ({new Date(last.savedAt).toLocaleDateString()})</p><p className="whitespace-pre-wrap mt-1" lang="ja">{last.text}</p></div>}
+          <button className="primary-btn mt-4" onClick={()=>setRevealed(true)}>Show the natural version</button>
+          <p className="text-xs text-slate-500 mt-1">You can also reveal without writing.</p>
+        </>:<div className="feedback" role="status">
+          <div className="grid sm:grid-cols-2 gap-3 items-stretch">
+            <div className="flex flex-col"><p className="text-sm text-slate-500 mb-1">Your rewrite</p><div className="rewrite-box flex-1 whitespace-pre-wrap" lang="ja">{wrote?<Marked text={typed} needles={needles}/>:<span className="text-slate-500">You didn’t write one this time.</span>}</div></div>
+            <div className="flex flex-col"><p className="text-sm text-slate-500 mb-1">Natural version</p><div className="rewrite-box natural flex-1 whitespace-pre-wrap" lang="ja"><Marked text={natural} needles={needles}/></div></div>
+          </div>
+          {found.length>0&&<><p className="text-sm text-slate-500 mt-4">Phrases in this message</p><ul className="rewrite-phrases">{found.map(f=><li key={f.id}><span className={`rewrite-tick ${wrote&&f.inYours?'yes':''}`} aria-hidden="true">{wrote&&f.inYours?'✓':'–'}</span><span lang="ja">{f.natural}</span>{wrote&&<span className="text-xs text-slate-500">{f.inYours?'in your rewrite':'not in your rewrite'}</span>}</li>)}</ul></>}
+          <div className="flex gap-3 mt-4"><button className="quiet-btn" disabled={!!state.error} onClick={()=>mark(false)}>Again</button><button className="primary-btn" disabled={!!state.error} onClick={()=>mark(true)}>Good</button></div>
+          <p className="text-xs mt-2">{early?'Early practice: marks are not saved.':'Again: back tomorrow. Good: the next gap grows 1 → 3 → 7 → 14 → 30 days.'}{wrote?' Your rewrite replaces “last time”.':''}</p></div>}
       </>;
     }
     function RevealExample({ex,lang,settings,conv}) {
