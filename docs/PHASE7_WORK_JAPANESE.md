@@ -92,11 +92,22 @@ Tests: `tests/notebook-check.test.cjs` (made-up data). One test applies more tha
 single-field changes and requires the checker to pass exactly the files that
 `parseImport` accepts, so the two stay in step if the notebook rules change.
 
-### 7B — Work Japanese view in My sentence notebook
+### 7B — Work Japanese view in My sentence notebook — implemented
 
 Filter chips All / Phrase fixes / Messages / Other (by id prefix), a search box over
 originals and notes, and paged rendering so a few hundred entries stay quick on an
 iPad. Read-only; no data changes. Starts after the learner's 7-0 import.
+
+- Chips appear only when the notebook has at least one `jcorr-phr-` or `jcorr-msg-`
+  entry, so other notebooks look as before. Each chip shows its count within the
+  current search.
+- Search (every notebook) matches originals and correction notes, ignoring case and
+  full-width/half-width differences (NFKC). It shows "N of M sentences".
+- The first 50 matching entries are shown, then "Show 50 more". Changing the filter
+  or search starts again from the first 50.
+- Helpers `kind`, `matches` and `view` in `js/catalyst-notebook.js`; nothing is
+  written to storage and no request is made. Tests: `tests/notebook-view.test.cjs`
+  (made-up data).
 
 ### 7C — "Say it naturally" drill (Practice)
 

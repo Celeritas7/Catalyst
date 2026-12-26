@@ -111,5 +111,28 @@
     storage.setItem(storageKey,serialized);
     return next;
   }
-  root.CatalystNotebook={key,parse,add,correct,parseImport,merge,addFromActivity,commit,MAX_IMPORT_BYTES};
+  // Phase 7B: read-only view helpers. They never change entries.
+  // Imported work Japanese entries are told apart by id prefix (docs/PHASE7_WORK_JAPANESE.md).
+  const KINDS=['phrase','message','other'];
+  function kind(entry){
+    const id=String(entry?.id||'');
+    return id.startsWith('jcorr-phr-')?'phrase':id.startsWith('jcorr-msg-')?'message':'other';
+  }
+  // Case and full-width/half-width differences are ignored (ＡＢＣ finds abc).
+  const fold=value=>String(value||'').normalize('NFKC').toLowerCase();
+  function matches(entry,query){
+    const q=fold(query).trim();
+    if(!q)return true;
+    return fold(entry.original).includes(q)||entry.corrections.some(c=>fold(c.text).includes(q));
+  }
+  function view(entries,{kind:wanted='all',query=''}={}){
+    const counts={all:0,phrase:0,message:0,other:0},list=[];
+    for(const e of entries){
+      if(!matches(e,query))continue;
+      const k=kind(e);counts.all++;counts[k]++;
+      if(wanted==='all'||wanted===k)list.push(e);
+    }
+    return {entries:list,counts};
+  }
+  root.CatalystNotebook={key,parse,add,correct,parseImport,merge,addFromActivity,commit,kind,matches,view,KINDS,MAX_IMPORT_BYTES};
 })(typeof window==='undefined'?globalThis:window);

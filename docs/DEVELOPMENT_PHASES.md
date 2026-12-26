@@ -169,7 +169,7 @@ Acceptance: downloaded lessons reopen without network; updates preserve progress
 
 ## 7. Work Japanese from your corrections
 
-Status: plan written; 7A implemented. See [Phase 7](PHASE7_WORK_JAPANESE.md).
+Status: plan written; 7A and 7B implemented. See [Phase 7](PHASE7_WORK_JAPANESE.md).
 
 The learner's corrected work messages arrive as a device-local notebook import
 (phrase fixes and whole messages). Phase 7 adds practice on top of the unchanged
@@ -184,6 +184,11 @@ or AI calls, and no personal phrase data in the repository.
 names the entry, id, field and reason for anything that would make an import
 fail, warns about the agreed file rules, and confirms the app's own `parseImport`
 and `merge` accept the file. Tests use made-up data.
+
+[7B](PHASE7_WORK_JAPANESE.md#7b--work-japanese-view-in-my-sentence-notebook--implemented):
+My sentence notebook gets All / Phrase fixes / Messages / Other chips (by id
+prefix, only when work entries exist), a search over originals and notes, and
+pages of 50. Read-only.
 
 ## 8. Sentence notebook in your account
 
