@@ -50,13 +50,31 @@ SQL Editor, paste `sql/catalyst-notebook.sql` and run it; then run
 To undo before any sync: `drop table public.catalyst_notebook_entries;`
 (this removes only the account copies, never the device notebook).
 
-### 8B — Sync logic (tests only)
+### 8B — Sync logic — implemented (not yet loaded by the app)
 
 A pure module: read the account's rows for the language → merge into the device
 notebook with the existing `merge` → upload entries the account lacks
-(`insert … on conflict do nothing`) and new notes (update `corrections` to the
+and new notes (update `corrections` to the
 union). Running it twice changes nothing; an interrupted sync is safe to repeat.
-Tested with a fake client and made-up data.
+
+`js/catalyst-notebook-sync.js` (`CatalystNotebookSync.sync`, `removeFromAccount`):
+- Refuses guest notebooks and any scope other than the signed-in account.
+- Reads the account's rows in pages of 1,000 and checks them with the device
+  notebook's own validation before merging; a row the device would reject stops
+  the sync without changing the device notebook.
+- An id already used in the account by a different sentence is uploaded as
+  `<id>-sync-N`; the device keeps its id and later syncs pair them by identity.
+- If another device writes in between, the database refuses the stale write
+  (duplicate or shortened note list) and the sync starts again, at most 3 times.
+- "Remove from account" deletes one language's account copy; the device notebook
+  is not touched.
+
+Tests: `tests/notebook-sync.test.cjs` runs it against the real 8A SQL in an
+isolated PGlite database through a minimal Supabase-style client, as the signed-in
+learner, so row-level security, grants and the append-only trigger all apply:
+two devices, notes both ways, duplicate sentences under different ids, an id
+clash, a concurrent write, guest and other-account separation, languages,
+activity entries, more than one page, a rejected row, and removal.
 
 ### 8C — App wiring
 
