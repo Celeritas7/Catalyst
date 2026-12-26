@@ -1051,6 +1051,12 @@
       const commit=change=>{if(!key)return false;try{const next=api.commit(localStorage,scope,settings.targetLanguage,change);setData(next);setError('');setStatus('Saved on this device.');setChanges(c=>c+1);return true;}catch(e){setError('Could not save. Copy your writing before leaving and try again. Existing records are preserved.');return false;}};
       const accountSync=useNotebookAccountSync({scope,language:settings.targetLanguage,changes,onSynced:read});
       const [exportStatus,setExportStatus]=useState('');
+      // Phase 7B: read-only filter, search and paging over saved sentences. Nothing is written.
+      const PAGE=50,[kindFilter,setKindFilter]=useState('all'),[query,setQuery]=useState(''),[shown,setShown]=useState(PAGE);
+      const workEntries=data.entries.some(e=>api.kind(e)!=='other');
+      const visible=api.view(data.entries,{kind:workEntries?kindFilter:'all',query});
+      const narrowed=!!query.trim()||(workEntries&&kindFilter!=='all');
+      const chooseKind=k=>{setKindFilter(k);setShown(PAGE);};
       const exportNotes=()=>{try{
         const current=api.parse(localStorage.getItem(key));
         const name=downloadBackup({language:settings.targetLanguage,...current},'catalyst-notebook-'+settings.targetLanguage);
@@ -1068,10 +1074,17 @@
         <NotebookImport scope={scope} language={settings.targetLanguage} disabled={!key||!!error} onImported={(next,message)=>{setData(next);setError('');setStatus(message);setChanges(c=>c+1);}}/>
         {accountSync.panel}
         {!data.entries.length&&<p className="mt-3 text-slate-500">Write one sentence about your day. Your original stays here when you add a correction.</p>}
-        {data.entries.map(entry=><details className="activity-detail" key={entry.id}><summary className="break-words" lang={settings.targetLanguage}>{entry.original}</summary><p className="text-xs text-slate-500 mt-3">{new Date(entry.createdAt).toLocaleString()} · {entry.corrections.length?'Has correction notes':'Not reviewed'}</p>
+        {!!data.entries.length&&<div className="notebook-view mt-4">
+          {workEntries&&<div className="notebook-actions" role="group" aria-label="Show sentences">{[['all','All'],['phrase','Phrase fixes'],['message','Messages'],['other','Other']].map(([k,label])=><button key={k} className={kindFilter===k?'primary-btn':'quiet-btn'} aria-pressed={kindFilter===k} onClick={()=>chooseKind(k)}>{label} ({visible.counts[k]})</button>)}</div>}
+          <label className="block mt-3">Search originals and notes<input type="search" className="search-input block w-full mt-2" lang={settings.targetLanguage} value={query} maxLength={200} onChange={e=>{setQuery(e.target.value);setShown(PAGE);}}/></label>
+          {query&&<button className="quiet-btn mt-2" onClick={()=>{setQuery('');setShown(PAGE);}}>Clear search</button>}
+          <p role="status" className="text-sm mt-2">{narrowed?`${visible.entries.length} of ${data.entries.length} sentences`:''}{narrowed&&!visible.entries.length?'. No sentences match.':''}</p>
+        </div>}
+        {visible.entries.slice(0,shown).map(entry=><details className="activity-detail" key={entry.id}><summary className="break-words" lang={settings.targetLanguage}>{entry.original}</summary><p className="text-xs text-slate-500 mt-3">{new Date(entry.createdAt).toLocaleString()} · {entry.corrections.length?'Has correction notes':'Not reviewed'}</p>
           {entry.activityId&&<p className="mt-3">{entry.activityId.startsWith('pattern-')?'From pattern practice: ':'From guided activity: '}{window.CatalystPatterns.pattern(entry.activityId)?.label[settings.meaningLanguage]||window.CatalystActivities.pilots.find(p=>p.id===entry.activityId&&p.language===settings.targetLanguage)?.title[settings.meaningLanguage]||entry.activityId}</p>}
           {window.CatalystPatterns.savedReading(entry)&&<><p className="text-sm mt-3">Approximate Devanagari reading</p><p lang="mr" className="dev-line mt-1">{window.CatalystPatterns.savedReading(entry)}</p></>}
           {entry.lesson&&concepts.some(c=>c.id===entry.lesson)&&<button className="quiet-btn mt-2" onClick={()=>go(entry.lesson)}>Revisit lesson →</button>}{entry.meaning&&<p className="mt-3 whitespace-pre-wrap" lang={entry.meaningLanguage}>{entry.meaning}</p>}<h4 className="font-bold mt-4">{entry.activityId?.startsWith('pattern-')?'Saved pattern sentence':'Original attempt'}</h4><p className="whitespace-pre-wrap break-words" lang={settings.targetLanguage}>{entry.original}</p>{entry.corrections.map((c,i)=><div key={i} className="pattern-box"><strong>Correction note {i+1} · user-entered</strong><p lang={settings.targetLanguage} className="whitespace-pre-wrap break-words mt-2">{c.text}</p></div>)}<label className="block mt-4">Add a correction or explanation<textarea className="search-input block w-full mt-2" rows="3" maxLength={5000} value={corrections[entry.id]||''} disabled={scope==='loading'} onChange={e=>{const next={...corrections,[entry.id]:e.target.value};edit({corrections:next});setCorrections(next);}}/></label><button className="quiet-btn mt-3" disabled={!key||!!error||!corrections[entry.id]?.trim()} onClick={()=>{if(commit(d=>api.correct(d,entry.id,corrections[entry.id],new Date().toISOString()))){const next={...corrections,[entry.id]:''};edit({corrections:next});setCorrections(next);}}}>Save correction separately</button></details>)}
+        {visible.entries.length>shown&&<button className="quiet-btn mt-4" onClick={()=>setShown(n=>n+PAGE)}>Show {Math.min(PAGE,visible.entries.length-shown)} more ({visible.entries.length-shown} not shown)</button>}
       </section>;
     }
 

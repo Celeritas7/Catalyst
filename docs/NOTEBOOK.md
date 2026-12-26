@@ -38,6 +38,18 @@ Add `--strict` to also fail on the generated-file rules in
 [Phase 7](PHASE7_WORK_JAPANESE.md) (fixed dates, note labels). It prints ids and
 lengths, never your writing, and reads the file locally.
 
+## Find sentences
+
+Under **Saved sentences**, type in **Search originals and notes** to show only the
+sentences whose original or correction notes contain the text. Case and
+full-width/half-width differences are ignored. The notebook shows 50 sentences
+at a time; choose **Show … more** for the next ones.
+
+When the notebook holds imported work Japanese corrections
+([Phase 7](PHASE7_WORK_JAPANESE.md)), chips show **All**, **Phrase fixes**,
+**Messages** or **Other** (your own sentences). Filtering and searching only
+change what is shown; nothing is saved or sent.
+
 ## Save guided writing
 
 Open a guided activity's **Use it yourself** step. Write your sentence and,
