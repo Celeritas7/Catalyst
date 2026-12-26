@@ -970,11 +970,76 @@
       </details>;
     }
 
+    // Phase 8C: optional copy of the notebook in the learner's own account (js/catalyst-notebook-sync.js).
+    // Off until the learner turns it on on this device; guest notebooks are never uploaded.
+    const notebookSyncKey=uid=>'catalyst_notebook_sync_v1:'+encodeURIComponent(uid);
+    const count=(n,one,many)=>n+' '+(n===1?one:many);
+    function useNotebookAccountSync({scope,language,changes,onSynced}) {
+      const identity=React.useContext(StudyAccountContext),api=window.CatalystNotebookSync;
+      const uid=identity?.owner&&identity.owner.id===scope?scope:null,name=LANG[language].name;
+      const stored=()=>{try{return !!uid&&localStorage.getItem(notebookSyncKey(uid))==='on';}catch(e){return false;}};
+      const [enabled,setEnabled]=useState(stored),[state,setState]=useState({phase:'idle',message:''}),[confirming,setConfirming]=useState(false);
+      const [online,setOnline]=useState(typeof navigator==='undefined'||navigator.onLine!==false);
+      const running=React.useRef(false),again=React.useRef(false),alive=React.useRef(true);
+      useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
+      useEffect(()=>{setEnabled(stored());setConfirming(false);setState({phase:'idle',message:''});},[uid]);
+      useEffect(()=>{const on=()=>setOnline(true),off=()=>setOnline(false);window.addEventListener('online',on);window.addEventListener('offline',off);return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off);};},[]);
+      const reachable=!!(sb&&uid&&identity.online&&online);
+      const run=async()=>{
+        if(!enabled||!uid)return;
+        if(!reachable){setState({phase:'waiting',message:'Waiting to sync: offline. Your notebook is saved on this device and syncs when you are back online.'});return;}
+        if(running.current){again.current=true;return;}
+        running.current=true;setState(s=>({...s,phase:'syncing'}));
+        try{
+          do{
+            again.current=false;
+            const r=await api.sync({client:sb,storage:localStorage,scope,userId:uid,language});
+            if(!alive.current)return;
+            if(r.downloaded||r.notesDownloaded)onSynced();
+            const moved=r.uploaded||r.notesUploaded||r.downloaded||r.notesDownloaded;
+            setState({phase:'done',message:`In your account: ${count(r.accountEntries,'sentence','sentences')}. Last synced ${new Date().toLocaleTimeString()}.`+
+              (moved?` This sync uploaded ${count(r.uploaded,'sentence','sentences')} and ${count(r.notesUploaded,'note','notes')}, and downloaded ${count(r.downloaded,'sentence','sentences')} and ${count(r.notesDownloaded,'note','notes')}.`:'')});
+          }while(again.current&&alive.current);
+        }catch(error){if(alive.current)setState({phase:'error',message:error.message+' Nothing on this device was lost. Retry with Sync now.'});}
+        finally{running.current=false;}
+      };
+      useEffect(()=>{run();},[enabled,uid,language,changes,reachable]);
+      const turn=on=>{
+        try{if(on)localStorage.setItem(notebookSyncKey(uid),'on');else localStorage.removeItem(notebookSyncKey(uid));}
+        catch(e){setState({phase:'error',message:'Could not save this choice on this device. Try again.'});return;}
+        setEnabled(on);setConfirming(false);
+        if(!on)setState({phase:'idle',message:'Sync is off on this device. The copy in your account stays until you remove it.'});
+      };
+      const remove=async()=>{
+        setConfirming(false);setState({phase:'syncing',message:''});
+        try{
+          await api.removeFromAccount({client:sb,userId:uid,language});
+          try{localStorage.removeItem(notebookSyncKey(uid));}catch(e){}
+          if(alive.current){setEnabled(false);setState({phase:'idle',message:`Removed the ${name} notebook from your account. The notebook on this device is unchanged, and sync is off.`});}
+        }catch(error){if(alive.current)setState({phase:'error',message:error.message+' Nothing was removed from this device.'});}
+      };
+      const busy=state.phase==='syncing';
+      const panel=scope==='loading'?null:<div className="notebook-transfer notebook-account">
+        <h3 className="font-bold">Keep my notebook in my account</h3>
+        {!uid?<p className="mt-2">Sign in through Settings to keep your notebook in your account. Guest notebooks stay on this device.</p>:<>
+          <label className="flex gap-2 items-start mt-2"><input type="checkbox" checked={enabled} disabled={busy} onChange={e=>turn(e.target.checked)}/><span>Keep my {name} notebook in my account</span></label>
+          <p className="text-sm mt-2">Saves a copy in your Catalyst account so the notebook appears on your other devices where you sign in. Turn it on once on each device. Only your account can read the copy, originals are never changed, and notes are only added. The notebook on this device keeps working offline.</p>
+          {enabled&&<button className="quiet-btn mt-3" disabled={busy||!reachable} onClick={run}>Sync now</button>}
+          {busy&&<p role="status" className="mt-3">Syncing…</p>}
+          {!confirming?<button className="quiet-btn mt-3" disabled={busy||!reachable} onClick={()=>setConfirming(true)}>Remove my notebook from my account</button>:
+            <div className="mt-3"><p>Remove the {name} notebook from your account? The notebook on this device is not changed, and sync turns off.</p>
+              <div className="notebook-actions mt-2"><button className="primary-btn" onClick={remove}>Remove the account copy</button><button className="quiet-btn" onClick={()=>setConfirming(false)}>Keep it</button></div></div>}
+        </>}
+        <p role={state.phase==='error'?'alert':'status'} className="text-sm mt-3 break-words">{state.message}</p>
+      </div>;
+      return {enabled:!!uid&&enabled,panel};
+    }
+
     function SentenceNotebook({concepts,settings}) {
       const {scope}=React.useContext(ReviewContext),api=window.CatalystNotebook;
       const [data,setData]=useState({version:1,entries:[]}),[error,setError]=useState(''),[status,setStatus]=useState('');
       const [original,setOriginal]=useState(''),[meaning,setMeaning]=useState(''),[lesson,setLesson]=useState('');
-      const [corrections,setCorrections]=useState({});
+      const [corrections,setCorrections]=useState({}),[changes,setChanges]=useState(0);
       const draftFields={original,meaning,lesson,corrections};
       const writing=useWritingDraft({scope,language:settings.targetLanguage,type:'notebook',context:settings.meaningLanguage,fields:draftFields,empty:{original:'',meaning:'',lesson:'',corrections:{}},restore:value=>{setOriginal(value.original||'');setMeaning(value.meaning||'');setLesson(value.lesson||'');setCorrections(value.corrections||{});}});
       const edit=patch=>writing.write({...draftFields,...patch});
@@ -983,14 +1048,15 @@
       useEffect(()=>{const warn=e=>{if(dirty){e.preventDefault();e.returnValue='';}};window.addEventListener('beforeunload',warn);return()=>window.removeEventListener('beforeunload',warn);},[dirty]);
       const read=()=>{if(!key)return;try{setData(api.parse(localStorage.getItem(key)));setError('');}catch(e){setError('Notebook could not be read. Existing records have not been overwritten.');}};
       useEffect(()=>{read();const sync=e=>{if(e.key===key)read();};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[key]);
-      const commit=change=>{if(!key)return false;try{const next=api.commit(localStorage,scope,settings.targetLanguage,change);setData(next);setError('');setStatus('Saved on this device.');return true;}catch(e){setError('Could not save. Copy your writing before leaving and try again. Existing records are preserved.');return false;}};
+      const commit=change=>{if(!key)return false;try{const next=api.commit(localStorage,scope,settings.targetLanguage,change);setData(next);setError('');setStatus('Saved on this device.');setChanges(c=>c+1);return true;}catch(e){setError('Could not save. Copy your writing before leaving and try again. Existing records are preserved.');return false;}};
+      const accountSync=useNotebookAccountSync({scope,language:settings.targetLanguage,changes,onSynced:read});
       const [exportStatus,setExportStatus]=useState('');
       const exportNotes=()=>{try{
         const current=api.parse(localStorage.getItem(key));
         const name=downloadBackup({language:settings.targetLanguage,...current},'catalyst-notebook-'+settings.targetLanguage);
         setExportStatus('Download requested: '+name+'. Confirm this file is in Files or Downloads before continuing.');
       }catch(e){setExportStatus('Notebook export could not start. Your saved writing is retained. Retry Export notebook; if records cannot be read, use Study offline → Protect your saved work.');}};
-      return <section className="study-panel w-full"><span className="eyebrow">WRITE · REFLECT · REVISIT</span><h2 className="study-title mt-2">My sentence notebook</h2><p className="mt-3">{LANG[settings.targetLanguage].name} · {scope==='guest'?'Guest notebook':'Account notebook'} · saved on this device only. Corrections are your notes, not automatic grading.</p>
+      return <section className="study-panel w-full"><span className="eyebrow">WRITE · REFLECT · REVISIT</span><h2 className="study-title mt-2">My sentence notebook</h2><p className="mt-3">{LANG[settings.targetLanguage].name} · {scope==='guest'?'Guest notebook':'Account notebook'} · {accountSync.enabled?'saved on this device and in your account':'saved on this device only'}. Corrections are your notes, not automatic grading.</p>
         <label className="block mt-4">Lesson (optional)<select className="search-input block w-full mt-2" value={lesson} disabled={scope==='loading'} onChange={e=>{edit({lesson:e.target.value});setLesson(e.target.value);}}><option value="">Everyday writing</option>{concepts.map(c=><option key={c.id} value={c.id}>{quizLabel(c,settings.meaningLanguage)||c.id}</option>)}</select></label>
         <label className="block mt-4">My original sentence<textarea className="search-input block w-full mt-2" lang={settings.targetLanguage} rows="3" maxLength={5000} value={original} disabled={scope==='loading'} onChange={e=>{edit({original:e.target.value});setOriginal(e.target.value);}}/></label>
         <label className="block mt-4">What I meant ({LANG[settings.meaningLanguage]?.name||settings.meaningLanguage}, optional)<textarea className="search-input block w-full mt-2" lang={settings.meaningLanguage} rows="2" maxLength={5000} value={meaning} disabled={scope==='loading'} onChange={e=>{edit({meaning:e.target.value});setMeaning(e.target.value);}}/></label>
@@ -999,7 +1065,8 @@
         {writing.panel}
         <div className="notebook-actions mt-6"><h3 className="font-bold">Saved sentences ({data.entries.length})</h3><button className="quiet-btn" disabled={!key||!data.entries.length||!!error} onClick={exportNotes}>Export notebook</button></div>
         <p role="status" className="text-sm mt-3 break-words">{exportStatus}</p>
-        <NotebookImport scope={scope} language={settings.targetLanguage} disabled={!key||!!error} onImported={(next,message)=>{setData(next);setError('');setStatus(message);}}/>
+        <NotebookImport scope={scope} language={settings.targetLanguage} disabled={!key||!!error} onImported={(next,message)=>{setData(next);setError('');setStatus(message);setChanges(c=>c+1);}}/>
+        {accountSync.panel}
         {!data.entries.length&&<p className="mt-3 text-slate-500">Write one sentence about your day. Your original stays here when you add a correction.</p>}
         {data.entries.map(entry=><details className="activity-detail" key={entry.id}><summary className="break-words" lang={settings.targetLanguage}>{entry.original}</summary><p className="text-xs text-slate-500 mt-3">{new Date(entry.createdAt).toLocaleString()} · {entry.corrections.length?'Has correction notes':'Not reviewed'}</p>
           {entry.activityId&&<p className="mt-3">{entry.activityId.startsWith('pattern-')?'From pattern practice: ':'From guided activity: '}{window.CatalystPatterns.pattern(entry.activityId)?.label[settings.meaningLanguage]||window.CatalystActivities.pilots.find(p=>p.id===entry.activityId&&p.language===settings.targetLanguage)?.title[settings.meaningLanguage]||entry.activityId}</p>}

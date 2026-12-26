@@ -11,6 +11,7 @@ module.exports = [
   'js/catalyst-coverage.js',
   'js/catalyst-review.js',
   'js/catalyst-notebook.js',
+  'js/catalyst-notebook-sync.js',
   'js/catalyst-patterns.js',
   'js/catalyst-bank.js',
   'js/catalyst-words.js',

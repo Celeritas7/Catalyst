@@ -76,12 +76,27 @@ two devices, notes both ways, duplicate sentences under different ids, an id
 clash, a concurrent write, guest and other-account separation, languages,
 activity entries, more than one page, a rejected row, and removal.
 
-### 8C — App wiring
+### 8C — App wiring — implemented
 
 In My sentence notebook, when signed in: the opt-in switch, a status line
 (on this device / in my account / waiting to sync), "Sync now", and "Remove my
 notebook from my account" (deletes the account copy only, after confirmation).
 Turning it on uploads what is already on the device. Update [Notebook](NOTEBOOK.md).
+
+Implemented in `src/app.jsx` (`useNotebookAccountSync`, shown in My sentence
+notebook) with `js/catalyst-notebook-sync.js` now loaded by the app:
+- The switch is stored per account on this device
+  (`catalyst_notebook_sync_v1:<user id>`), off by default.
+- Syncs when the notebook opens, after saving a sentence or note, after an import,
+  on **Sync now**, and when the connection returns; never while offline or signed out.
+- The header says "saved on this device and in your account" while sync is on.
+- Removal asks for confirmation, deletes the account copy for the language, and
+  turns sync off; the device notebook is unchanged.
+
+Tests: `tests/notebook-sync-ui.test.cjs` (compiled release, mock account table):
+off by default with no requests, upload on turning on, upload after saving,
+download from another device, removal, failure and retry, turning off, guest,
+offline and reconnect.
 
 ### 8D — Two-device acceptance
 
