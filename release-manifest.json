@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "buildId": "cc610beaa128c7466639",
+  "buildId": "7fd9999fba47e106ef20",
   "contentVersion": "4970310744cd354be8b21dbeffac78bd1d1dc0355867a0aa8ce0807451f56d77",
   "audio": {
     "version": 1,
@@ -242,7 +242,7 @@
   "worker": {
     "url": "./sw.js",
     "protocol": 1,
-    "buildId": "cc610beaa128c7466639"
+    "buildId": "7fd9999fba47e106ef20"
   },
   "packages": {
     "@fontsource-variable/dm-sans": "5.3.0",
@@ -272,7 +272,7 @@
       "url": "./index.html",
       "kind": "document",
       "bytes": 969,
-      "sha256": "b7df00090b13be037f367ad5d9ad3c1316ab22d847dda0a343cdb496952e36e6"
+      "sha256": "1595c7a78df20c06874913bd074cbaf1e908ec622cb4bb0141b74441c014c519"
     },
     {
       "url": "./assets/dm-sans-latin-ext-wght-normal.a5d38fe99f930275.woff2",
@@ -1733,10 +1733,10 @@
       "sha256": "cf5986521fa87506f69d57123d7acb6e5a6995cf3d06b2ab168f38529fd055d8"
     },
     {
-      "url": "./assets/styles.11cfbb01c2d4ca90.css",
+      "url": "./assets/styles.cf0acce94ffdd552.css",
       "kind": "style",
-      "bytes": 261052,
-      "sha256": "11cfbb01c2d4ca90300c5f7b154366eb8ec6729b7cee08adfe8ffaab2764e11e"
+      "bytes": 262349,
+      "sha256": "cf0acce94ffdd55287cf34bc9abf91943233ab3b44f405f0551edeac64397518"
     },
     {
       "url": "./assets/runtime.35934abd247fb56a.js",
@@ -1745,10 +1745,10 @@
       "sha256": "35934abd247fb56aa3d9b37699446377d4b7c1538b178cdbd0ccf498e7b33c14"
     },
     {
-      "url": "./assets/app.ed9944b80fd9391d.js",
+      "url": "./assets/app.dbb3b5c016862855.js",
       "kind": "script",
-      "bytes": 204185,
-      "sha256": "ed9944b80fd9391de712eb355cfe37cda3ff8ee68f5eaf735f37ba59a2f770b4"
+      "bytes": 209064,
+      "sha256": "dbb3b5c0168628557c6f97d25496296e345f740d9f154e9439af05b3c2329055"
     },
     {
       "url": "./assets/THIRD-PARTY-LICENSES.081438bf7f6852de.txt",
@@ -1781,5 +1781,5 @@
       "sha256": "3656a06b513676d4d6cd40c036b932ff20546e8013a3f4ea971d4d8a22f45d63"
     }
   ],
-  "totalBytes": 11957318
+  "totalBytes": 11963494
 }
