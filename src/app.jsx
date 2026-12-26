@@ -368,7 +368,7 @@
       if(settings.targetLanguage!=='my')return <section className="pattern-box"><h2 className="text-xl font-bold">Practice with my words</h2><p className="mt-3">Pattern practice currently supports Burmese in the “Verb at the end” lesson. Your lessons and notebook are available in {LANG[settings.targetLanguage].name}.</p></section>;
       if(!enabled)return <section className="pattern-box"><h2 className="text-xl font-bold">Practice with my words</h2><p className="mt-3">Start with three Burmese patterns in “Verb at the end”: eating, drinking and going to a place.</p><button className="primary-btn mt-3" onClick={()=>go('verb_final')}>Open word-order lesson</button></section>;
       if(identity.scope==='loading')return <p role="status">{identity.message||'Checking sign-in…'}</p>;
-      if(!uid)return <section className="pattern-box"><h2 className="text-xl font-bold">Practice with my words</h2><p className="mt-3">Sign in with your KG Chart account to use your learned Burmese words. No AI key is needed.</p><button className="primary-btn mt-3" onClick={openSettings}>Sign in</button></section>;
+      if(!uid)return <section className="pattern-box"><h2 className="text-xl font-bold">Practice with my words</h2><p className="mt-3">Sign in with your KG Chart account to use your learned Burmese words. No AI key is needed.</p><button className="primary-btn mt-3" onClick={()=>go('sign_in')}>Sign in</button></section>;
       const p=api.pattern(patternId),options=api.choices(state.words,patternId),selected=options.find(w=>w.key===wordKey)||options[0];
       const make=key=>{try{setResult(api.build(patternId,key,speaker,state.words));setNotice('');setSaved(false);}catch(error){setResult(null);setNotice(error.message);}};
       const save=()=>{
@@ -1224,36 +1224,67 @@
       </section>;
     }
 
-    function Account({ session }) {
+    function useOnline() {
+      const [online,setOnline]=useState(()=>navigator.onLine!==false);
+      useEffect(()=>{const f=()=>setOnline(navigator.onLine!==false);addEventListener('online',f);addEventListener('offline',f);return()=>{removeEventListener('online',f);removeEventListener('offline',f);};},[]);
+      return online;
+    }
+
+    // Settings keeps one line about the account; signing in itself happens on the #sign-in page.
+    function Account({ onClose }) {
       const identity=React.useContext(StudyAccountContext);
+      if (!sb) return null;
+      const open=()=>{onClose();go('sign_in');};
+      return (
+        <div className="flex items-center justify-between gap-2 py-2">
+          <span className="text-sm text-slate-700 truncate">{identity.owner?<>{identity.online?'Signed in as':'Offline study account:'} <b>{identity.owner.label}</b></>:identity.scope==='loading'?'Checking sign-in…':'Not signed in · guest study on this device'}</span>
+          <button onClick={open} className="text-sm text-slate-500 px-3 py-1.5 rounded-lg border border-slate-200 shrink-0">{identity.owner?'Account':'Sign in'} ›</button>
+        </div>
+      );
+    }
+
+    function SignInPage({ openOffline }) {
+      const identity=React.useContext(StudyAccountContext);
+      const online=useOnline();
       const [email, setEmail] = useState('');
       const [pw, setPw] = useState('');
       const [err, setErr] = useState('');
       const [busy, setBusy] = useState(false);
-      if (!sb) return null;
+      if (!sb) return <section className="study-panel signin-panel w-full"><span className="eyebrow">YOUR ACCOUNT</span><h2 className="study-title mt-2">Sign in to Catalyst</h2><p className="mt-3">Sign-in is not available in this copy of the app. You can keep studying on this device.</p><button className="quiet-btn w-full mt-4" onClick={()=>go(null)}>Keep studying</button></section>;
       if (identity.owner) return (
-        <div className="flex items-center justify-between gap-2 py-2">
-          <span className="text-sm text-slate-700 truncate">{identity.online?'Signed in as':'Offline study account:'} <b>{identity.owner.label}</b></span>
-          <button onClick={() => accountApi.signOut()} className="text-sm text-slate-500 px-3 py-1.5 rounded-lg border border-slate-200 shrink-0">Sign out</button>
-        </div>
+        <section className="study-panel signin-panel w-full"><span className="eyebrow">YOUR ACCOUNT</span><h2 className="study-title mt-2">{identity.online?'Signed in':'Offline study account'}</h2>
+          <p className="text-sm text-slate-500 mt-2">as <b className="text-slate-800">{identity.owner.label}</b></p>
+          <p className="signin-ok" role="status">{identity.online?'Account study records are open on this device.':'Using the account you prepared for offline study. It is checked again when you are online.'}</p>
+          <div className="mt-3"><div className="signin-row"><span>Study offline with this account</span><button className="signin-link" onClick={openOffline}>Open ›</button></div><div className="signin-row"><span>Keep notebook in my account</span><button className="signin-link" onClick={()=>go('learning')}>My Learning ›</button></div></div>
+          <button className="quiet-btn w-full mt-4" onClick={()=>go(null)}>Back to studying</button>
+          <button className="quiet-btn w-full mt-2" onClick={()=>accountApi.signOut()}>Sign out on this device</button>
+        </section>
       );
       const signIn = async (e) => {
-        e.preventDefault(); setBusy(true); setErr('');
-        const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: pw });
-        if (error) setErr(error.message);
+        e.preventDefault(); if(!online)return; setBusy(true); setErr('');
+        try { const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password: pw }); if (error) setErr(error.message); }
+        catch (error) { setErr(error?.message||'Could not sign in. Check your connection and try again.'); }
         setBusy(false);
       };
       const google = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.href.split('#')[0] } });
       return (
-        <form onSubmit={signIn} className="space-y-2 py-2">
-          {identity.message&&<p role="status">{identity.message}</p>}<button type="button" className="quiet-btn" onClick={()=>accountApi.verify()}>Retry sign-in check</button>{identity.scope==='loading'&&<button type="button" className="quiet-btn" onClick={()=>accountApi.signOut()}>Sign out on this device and use guest study</button>}
-          <p className="text-xs text-slate-500">Same account as KG Chart. Needed for ✨ sentences from your words.</p>
-          <button type="button" onClick={google} className="w-full py-2 rounded-xl border border-slate-300 text-sm font-medium">Sign in with Google</button>
-          <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          <input type="password" value={pw} onChange={e => setPw(e.target.value)} placeholder="Password" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm" />
-          {err && <p className="text-xs text-rose-700">{err}</p>}
-          <button disabled={busy} className="w-full py-2 rounded-xl bg-slate-800 text-white text-sm font-semibold disabled:opacity-60">{busy ? 'Signing in…' : 'Sign in'}</button>
-        </form>
+        <section className="study-panel signin-panel w-full"><span className="eyebrow">YOUR ACCOUNT</span><h2 className="study-title mt-2">Sign in to Catalyst</h2>
+          <p className="text-sm text-slate-500 mt-2">Same account as KG Chart.</p>
+          {!online&&<p className="signin-note" role="status">You’re offline. Signing in needs a connection. You can keep studying as a guest, or with an account you prepared for offline study.</p>}
+          {identity.message&&<div className="signin-note" role="status"><p>{identity.message}</p><div className="flex flex-wrap gap-2 mt-2"><button type="button" className="quiet-btn" onClick={()=>accountApi.verify()}>Retry sign-in check</button>{identity.scope==='loading'&&<button type="button" className="quiet-btn" onClick={()=>accountApi.signOut()}>Sign out on this device and use guest study</button>}</div></div>}
+          <form onSubmit={signIn} className="mt-4">
+            <fieldset disabled={!online||busy} className="space-y-2">
+              <button type="button" onClick={google} className="signin-google">Continue with Google</button>
+              <div className="signin-or">or with email</div>
+              <input type="email" autoComplete="email" aria-label="Email" value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className="search-input w-full" />
+              <input type="password" autoComplete="current-password" aria-label="Password" value={pw} onChange={e => setPw(e.target.value)} placeholder="Password" className="search-input w-full" />
+              {err && <p role="alert" className="text-sm text-rose-700">{err}</p>}
+              <button className="primary-btn w-full">{busy ? 'Signing in…' : 'Sign in'}</button>
+            </fieldset>
+          </form>
+          <button className="quiet-btn w-full mt-3" onClick={()=>go(null)}>{online?'Continue without signing in':'Keep studying'}</button>
+          {online&&<><p className="font-semibold text-sm mt-5">Signing in adds</p><ul className="signin-list"><li>Your notebook on your other devices, if you turn it on</li><li>Your word ratings from KG Chart and the Study apps</li><li>✨ Practice with your learned words</li></ul><p className="text-sm text-slate-500 mt-2">Without signing in, your study is saved on this device only.</p></>}
+        </section>
       );
     }
 
@@ -1289,7 +1320,7 @@
               <Row label="Reading (kana, pinyin)"><Toggle on={settings.reading} set={(v) => update({ reading: v })} /></Row>
             </div>
             <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-4">Account</div>
-            <Account session={session} />
+            <Account onClose={onClose} />
             <p className="text-[11px] text-slate-400 mt-3">Content: {source}. {settings.learned.length} learned.</p>
           </div>
         </div>
@@ -1308,6 +1339,7 @@
       useEffect(()=>{accountApi.start();return()=>accountApi.stop();},[]);
       const session=identity.session,scope=identity.scope;
       const concept = concepts.find(c => c.id === id);
+      const signInPage = id === 'sign_in';
       useEffect(()=>()=>window.CatalystAudio.stop(),[id,settings.targetLanguage]);
       const screen = ['explore','practice','learning'].includes(id) ? id : 'today';
       useEffect(() => { if (concept && settings.lastConcept !== concept.id) update({lastConcept:concept.id}); }, [concept?.id]);
@@ -1316,7 +1348,7 @@
           <header className="sticky top-0 z-40 bg-[#251c48] text-white">
             <div className="app-header max-w-6xl mx-auto px-4 py-3">
               <div className="app-header-brand">
-              {concept
+              {concept||signInPage
                 ? <button onClick={() => go(null)} className="app-icon-button text-2xl leading-none" aria-label="Back">‹</button>
                 : null}
               <div className="app-brand">
@@ -1329,6 +1361,9 @@
               <div className="app-header-actions">
               <span className="text-xs text-sky-200 tabular-nums">{settings.learned.filter(x => concepts.some(c => c.id === x)).length}/{concepts.length}</span>
               <button className="offline-launch" onClick={()=>setOfflinePanel(true)}>{window.CatalystOffline.ready()?'Ready offline':'Study offline'}</button>
+              {sb&&!signInPage&&(identity.owner
+                ? <a href="#sign-in" className="header-account" aria-label={`Account: ${identity.owner.label}`}>{(identity.owner.label||'?').trim().charAt(0).toUpperCase()}</a>
+                : (identity.scope!=='loading'||identity.message)&&<a href="#sign-in" className="header-signin">Sign in</a>)}
               <button onClick={() => setSheet(true)} className="app-icon-button rounded-full bg-white/10" aria-label="Settings">⚙︎</button>
               </div>
             </div>
@@ -1336,7 +1371,9 @@
           {(identity.message||!identity.online&&identity.owner)&&<div className="settings-error" role="status">{identity.owner&&!identity.online?`Offline study: ${identity.owner.label}. `:""}{identity.message} <button className="quiet-btn" onClick={()=>accountApi.verify()}>Check connection</button></div>}
           {settingsError&&<div className="settings-error" role="alert">{settingsError} <button className="quiet-btn" onClick={reloadSettings}>Retry settings</button></div>}
           <main id="main-content" className="max-w-6xl mx-auto px-4 py-6 app-content">
-            {concept
+            {signInPage
+              ? <SignInPage openOffline={()=>setOfflinePanel(true)} />
+              : concept
               ? <ConceptPage key={`${concept.id}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concept={concept} concepts={concepts} settings={settings} update={update} conv={conv} session={session} openSettings={() => setSheet(true)} />
               : <Home key={`${screen}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concepts={concepts} settings={settings} update={update} screen={screen} source={source} openSettings={() => setSheet(true)} />}
           </main>

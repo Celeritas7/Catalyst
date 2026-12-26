@@ -41,3 +41,8 @@ body { font-family: 'DM Sans', 'Noto Sans JP', 'Noto Sans Myanmar', 'Noto Sans D
 .example-card{border:1px solid #eee9f5;border-radius:16px;padding:.5rem 1rem 1rem}
 .reveal-btn{width:100%;margin-top:.5rem}
 .bank-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:.75rem}
+.header-signin{display:inline-flex;align-items:center;color:#fff;background:#ffffff1f;border-radius:999px;padding:.45rem .8rem;font-size:.8rem;font-weight:700;min-height:44px;flex-shrink:0;white-space:nowrap}.header-signin:hover{background:#ffffff33}
+.header-account{display:grid;place-items:center;width:32px;height:32px;margin:6px;border-radius:50%;background:#a995f5;color:#251c48;font-weight:800;font-size:.85rem;flex-shrink:0}
+.signin-panel{max-width:440px}.signin-note{background:#fff7e3;border:1px solid #f0dfae;color:#6b5420;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;margin-top:14px}.signin-ok{background:#f0f8e8;border:1px solid #cfe3b7;color:#436b24;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:14px}
+.signin-google{width:100%;border:1px solid #cfc8de;background:#fff;border-radius:13px;padding:12px;font-size:14px;font-weight:600;min-height:44px}.signin-or{display:flex;align-items:center;gap:8px;color:#a39db0;font-size:12px;margin:12px 0}.signin-or:before,.signin-or:after{content:"";flex:1;height:1px;background:#ece8f3}
+.signin-panel fieldset:disabled{opacity:.5}.signin-list{list-style:disc;padding-left:20px;margin-top:6px;font-size:13px;line-height:1.7;color:#4c4460}.signin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #f0edf5;font-size:14px}.signin-link{color:#6343b8;font-weight:700;font-size:13px;min-height:44px;white-space:nowrap}
