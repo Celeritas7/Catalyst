@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "f09b5e0bab40add07afb62b3c3f1cb24221a06983a6894144f143055b396b0d0"
+      "sha256": "0bc35c8131889c60b75a0c0ff998b2292b462972afff0da496707ae41f17ba72"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "4970310744cd354be8b21dbeffac78bd1d1dc0355867a0aa8ce0807451f56d77"
+      "sha256": "27728ccc887b6af51bd14ab1e089d5c145ee4d154c90231c09e8e0a1259ab99b"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "ecf523e8db1ac600c79b3180368b47167ae1fa26ffd14971b2675fcfaa5007dd"
+      "sha256": "9de76c59f701b687c0ddf32d2e50984a6e0c6fc73a154b398e5d6384eb9e23a7"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "e8e31418dae5c1582c1b9a0906f50d6915aa75ee9f57c453ee48902dbd763004"
+      "sha256": "57b78a4ce34185bd111a0a60f23576332634957e2f84cabe23fb4465dd54ae2a"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 52,
+      "examples": 56,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 2,
+      "guidedActivities": 3,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 52,
+          "available": 56,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 52,
+          "available": 56,
           "missing": 0,
           "gaps": []
         }
@@ -461,6 +461,70 @@
         {
           "label": "TUFS: perception expressions",
           "url": "https://www.coelang.tufs.ac.jp/mt/grammar/gmod/contents/card/048.html"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-requests",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Polite business requests: chat or spoken 〜ていただけますか and written 〜いただけますと幸いです.",
+          "mr": "नम्र कार्यालयीन विनंत्या: चॅट किंवा तोंडी 〜ていただけますか आणि लिखित 〜いただけますと幸いです."
+        },
+        "sense": {
+          "en": "A direct polite question versus a softer stated wish, in four explicit made-up work situations.",
+          "mr": "चार स्पष्ट काल्पनिक कार्यालयीन प्रसंगांत नम्र थेट प्रश्न आणि मऊ व्यक्त इच्छा यातील फरक."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples and draft Marathi/English explanations. No learner notes or real messages were used. The linked references describe these request forms.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेले संदर्भ या विनंती-रूपांचे वर्णन करतात."
+        },
+        "sourceRevision": "c824d58629d27f68e43c31d77a17618aacbcc1f1",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 3,
+            "text": "この表を見ていただけますか。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 4,
+            "text": "お時間のあるときにご返信いただけますと幸いです。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 5,
+            "text": "明日の会議に出ていただけますか。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 6,
+            "text": "日程をご検討いただけますと幸いです。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored work-request examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/c824d58629d27f68e43c31d77a17618aacbcc1f1/data/grammar.yaml"
+        },
+        {
+          "label": "Bunpro: ていただけませんか (humble request)",
+          "url": "https://bunpro.jp/grammar_points/134"
+        },
+        {
+          "label": "バイトル: 「幸いです」の意味とビジネスでの使い方",
+          "url": "https://www.baitoru.com/contents/list/detail/id=3822"
         }
       ]
     }

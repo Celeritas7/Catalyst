@@ -833,10 +833,14 @@
     ja-mr: "Marathi shows respect with the plural 'you' (तुम्ही / आपण) and its verb form."
   ja:
     form: "ます / です (polite) vs plain"
-    note: "The verb ending itself changes with who you talk to."
+    note: "The verb ending itself changes with who you talk to. Work requests add more: 〜ていただけますか asks directly, and 〜いただけますと幸いです states a softer wish, common in emails."
     ex:
       - {t: "行きます。", r: "いきます", e: "I'll go. (polite)", h: "ます"}
       - {t: "行く。", r: "いく", e: "I'll go. (plain, to friends)", h: "行く"}
+      - {t: "この表を見ていただけますか。", r: "この ひょう を みて いただけますか", e: "Could you look at this table?", h: "いただけますか"}
+      - {t: "お時間のあるときにご返信いただけますと幸いです。", r: "おじかん の ある とき に ごへんしん いただけますと さいわいです", e: "I would be grateful if you could reply when you have time.", h: "いただけますと幸いです"}
+      - {t: "明日の会議に出ていただけますか。", r: "あした の かいぎ に でて いただけますか", e: "Could you attend tomorrow's meeting?", h: "いただけますか"}
+      - {t: "日程をご検討いただけますと幸いです。", r: "にってい を ごけんとう いただけますと さいわいです", e: "I would be grateful if you could consider the schedule.", h: "いただけますと幸いです"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."

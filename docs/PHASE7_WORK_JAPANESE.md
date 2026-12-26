@@ -218,6 +218,23 @@ requests 〜ていただけますか / 〜いただけますと幸いです, hum
 (拝見する, いたす, ご確認ください), softening phrases (恐れ入りますが). Newly written,
 anonymised examples, marked as drafts awaiting review.
 
+Agreed outline (2026-12-26): four guided activities in the existing Phase 6P
+format, no new screens, one PR each, all linked from the `politeness` lesson,
+with Marathi and English guidance. Every example is newly made up; none comes
+from the learner's notes. All stay `reviewStatus: 'draft'`.
+
+1. **7F-1 Requests** (`ja-work-requests`): 〜ていただけますか (a direct question,
+   expects yes or no; chat, phone, face to face) versus 〜いただけますと幸いです
+   (a softer stated wish, common in emails, not for urgent or spoken requests).
+   Worked forms: 送る → 送って → 送っていただけますか / 送っていただけますと幸いです,
+   and ご + noun without て (ご確認いただけますか). Four new examples are appended to
+   `politeness:ja` (indices 3–6), pinned to content commit
+   `c824d58629d27f68e43c31d77a17618aacbcc1f1`. Choice answers in order:
+   いただけますか, いただけますと幸いです, いただけますか, いただけますと幸いです.
+2. **7F-2 Softeners:** 恐れ入りますが, お手数ですが.
+3. **7F-3 Humble and respectful verbs:** 拝見する, いたす, ご確認ください.
+4. **7F-4 Reported messages:** 〜とのことです.
+
 ### 7G — Device acceptance
 
 Physical iPad: import, drill, Airplane mode, and a backup round trip that restores
