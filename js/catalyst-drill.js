@@ -1,21 +1,27 @@
-/* Phase 7C "Say it naturally": phrase-fix drill over the local notebook (docs/PHASE7_WORK_JAPANESE.md).
-   The notebook is only read. Progress is a separate device record per study account (or guest) and
-   learning language, scheduled with the Phase 4 review rules. Records hold ids, dates and counts only:
-   no phrase text and no typed answers. */
+/* Phase 7C "Say it naturally" (phrase fixes) and 7D "Rewrite a work message" (messages) over the local
+   notebook (docs/PHASE7_WORK_JAPANESE.md). The notebook is only read. Progress is a separate device record
+   per study account (or guest) and learning language, scheduled with the Phase 4 review rules; it holds
+   ids, dates and counts only. 7D also keeps the learner's latest rewrite of each message in its own
+   device record (catalyst_rewrite_v1), never in the notebook. */
 (function(root){
   'use strict';
   const Review=()=>root.CatalystReview,Notebook=()=>root.CatalystNotebook;
-  const SET=10,CONCEPT='work-japanese',SKILL='production';
+  const SET=10,MESSAGE_SET=5,REWRITE_MAX=5000,CONCEPT='work-japanese',SKILL='production';
   const LABELS={natural:'自然な形',alternatives:'言い換え',example:'例文'};
-  function key(scope,language){
+  function scoped(prefix,scope,language){
     if(typeof scope!=='string'||!scope||scope==='loading'||!['my','ja','zh','mr','en'].includes(language))throw Error('Wait for the study account before saving drill progress.');
-    return 'catalyst_drill_v1:'+encodeURIComponent(scope)+':'+language;
+    return prefix+encodeURIComponent(scope)+':'+language;
   }
+  const key=(scope,language)=>scoped('catalyst_drill_v1:',scope,language);
+  const rewriteKey=(scope,language)=>scoped('catalyst_rewrite_v1:',scope,language);
   // Same envelope and validation as Phase 4 review records.
   const empty=()=>Review().empty();
   const parse=raw=>Review().parse(raw);
   // Phrase fixes with at least one correction note, in notebook order.
-  const phrases=entries=>(entries||[]).filter(e=>Notebook().kind(e)==='phrase'&&e.corrections.length>0);
+  const ofKind=kind=>entries=>(entries||[]).filter(e=>Notebook().kind(e)===kind&&e.corrections.length>0);
+  const phrases=ofKind('phrase');
+  // Whole messages with at least one note (the note is the natural rewrite, without labels).
+  const messages=ofKind('message');
   // The newest note is the one shown (a revised note is added, never replaced).
   function latestNote(entry){
     return entry.corrections.reduce((best,c)=>!best||c.createdAt>=best.createdAt?c:best,null)?.text||'';
@@ -46,32 +52,80 @@
     const r=data.items[entry.id];
     return !r?'unseen':r.dueAt<=now?'due':'later';
   }
-  function counts(entries,data,now=Date.now()){
-    const list=phrases(entries),result={total:list.length,due:0,unseen:0,later:0};
+  function countList(list,data,now){
+    const result={total:list.length,due:0,unseen:0,later:0};
     for(const e of list)result[status(e,data,now)]++;
     return result;
   }
-  // A set: due phrases (oldest due first), then unseen ones, at most SET.
-  function choose(entries,data,now=Date.now(),size=SET){
-    const list=phrases(entries);
+  // A set: due items (oldest due first), then unseen ones, at most size.
+  function chooseList(list,data,now,size){
     const due=list.filter(e=>status(e,data,now)==='due').sort((a,b)=>data.items[a.id].dueAt-data.items[b.id].dueAt);
     const unseen=list.filter(e=>status(e,data,now)==='unseen');
     return [...due,...unseen].slice(0,size);
   }
-  // Early practice: phrases not yet due, soonest first. These marks are not recorded.
-  function chooseEarly(entries,data,now=Date.now(),size=SET){
-    return phrases(entries).filter(e=>status(e,data,now)==='later').sort((a,b)=>data.items[a.id].dueAt-data.items[b.id].dueAt).slice(0,size);
+  // Early practice: items not yet due, soonest first. These marks are not recorded.
+  const earlyList=(list,data,now,size)=>list.filter(e=>status(e,data,now)==='later').sort((a,b)=>data.items[a.id].dueAt-data.items[b.id].dueAt).slice(0,size);
+  const counts=(entries,data,now=Date.now())=>countList(phrases(entries),data,now);
+  const choose=(entries,data,now=Date.now(),size=SET)=>chooseList(phrases(entries),data,now,size);
+  const chooseEarly=(entries,data,now=Date.now(),size=SET)=>earlyList(phrases(entries),data,now,size);
+  const messageCounts=(entries,data,now=Date.now())=>countList(messages(entries),data,now);
+  const chooseMessages=(entries,data,now=Date.now(),size=MESSAGE_SET)=>chooseList(messages(entries),data,now,size);
+  const chooseMessagesEarly=(entries,data,now=Date.now(),size=MESSAGE_SET)=>earlyList(messages(entries),data,now,size);
+  // 7D: phrase fixes whose 自然な形 appears in a message's natural version, in order of appearance.
+  // inYours says whether the learner's rewrite also contains it (same normalising as compare).
+  function phrasesIn(naturalText,entries,rewrite){
+    const target=normalise(naturalText),yours=normalise(rewrite),seen=new Set(),found=[];
+    for(const e of phrases(entries)){
+      const natural=parseNote(latestNote(e)).natural,needle=normalise(natural);
+      if(needle.length<2||seen.has(needle))continue;
+      const at=target.indexOf(needle);if(at<0)continue;
+      seen.add(needle);found.push({id:e.id,natural,at,inYours:!!yours&&yours.includes(needle)});
+    }
+    return found.sort((a,b)=>a.at-b.at).map(({at,...rest})=>rest);
+  }
+  // Splits text into [{text,marked}] so each phrase found (compared as in normalise) can be highlighted.
+  function highlight(text,needles){
+    const chars=[...String(text||'')],map=[],marked=chars.map(()=>false);let flat='';
+    chars.forEach((ch,i)=>{const n=normalise(ch);flat+=n;for(let k=0;k<n.length;k++)map.push(i);});
+    for(const needle of needles||[]){
+      const k=normalise(needle);if(k.length<2)continue;
+      for(let at=flat.indexOf(k);at>=0;at=flat.indexOf(k,at+k.length))for(let j=map[at];j<=map[at+k.length-1];j++)marked[j]=true;
+    }
+    const parts=[];
+    chars.forEach((ch,i)=>{const last=parts[parts.length-1];if(last&&last.marked===marked[i])last.text+=ch;else parts.push({text:ch,marked:marked[i]});});
+    return parts;
   }
   // Good is a correct check, Again a miss. Only ids, dates and counts are kept.
   function mark(data,entry,good,now=Date.now()){
     return Review().record(data,{id:entry.id,conceptId:CONCEPT,skill:SKILL},{correct:!!good},now);
   }
-  function commit(storage,scope,language,change){
+  function save(storageKey,read,storage,change){
     if(root.CatalystSafety?.isLocked())throw Error('An app update is being checked. Wait a moment.');
-    const storageKey=key(scope,language),before=storage.getItem(storageKey),next=change(parse(before)),raw=JSON.stringify(next);
-    parse(raw);
+    const before=storage.getItem(storageKey),next=change(read(before)),raw=JSON.stringify(next);
+    read(raw);
     if(storage.getItem(storageKey)!==before)throw Error('Drill progress changed in another view. Try again.');
     storage.setItem(storageKey,raw);return next;
   }
-  root.CatalystDrill={SET,LABELS,key,empty,parse,phrases,latestNote,parseNote,normalise,compare,counts,choose,chooseEarly,mark,commit};
+  const commit=(storage,scope,language,change)=>save(key(scope,language),parse,storage,change);
+  // 7D latest rewrites: { version: 1, items: { <entry id>: { text, savedAt } } }. Only the latest is kept.
+  const emptyRewrites=()=>({version:1,items:{}});
+  function parseRewrites(raw){
+    if(!raw)return emptyRewrites();
+    const data=JSON.parse(raw);
+    if(!data||typeof data!=='object'||Array.isArray(data)||data.version!==1||Object.keys(data).some(k=>!['version','items'].includes(k))||!data.items||typeof data.items!=='object'||Array.isArray(data.items))throw Error('Unsupported or damaged rewrite data');
+    for(const [id,r] of Object.entries(data.items)){
+      if(!id||id.length>200||!r||typeof r!=='object'||Array.isArray(r)||Object.keys(r).some(k=>!['text','savedAt'].includes(k)))throw Error('Damaged rewrite');
+      if(typeof r.text!=='string'||!r.text.trim()||r.text.length>REWRITE_MAX||!Number.isFinite(r.savedAt)||r.savedAt<0)throw Error('Damaged rewrite');
+    }
+    return data;
+  }
+  // A blank rewrite keeps the previous one.
+  function keepRewrite(data,entry,text,now=Date.now()){
+    const value=String(text||'').trim();
+    if(!value)return data;
+    if(value.length>REWRITE_MAX)throw Error('Rewrites can be up to 5,000 characters.');
+    return {version:1,items:{...data.items,[entry.id]:{text:value,savedAt:now}}};
+  }
+  const commitRewrite=(storage,scope,language,change)=>save(rewriteKey(scope,language),parseRewrites,storage,change);
+  root.CatalystDrill={SET,MESSAGE_SET,REWRITE_MAX,LABELS,key,rewriteKey,empty,parse,phrases,messages,latestNote,parseNote,normalise,compare,counts,choose,chooseEarly,messageCounts,chooseMessages,chooseMessagesEarly,phrasesIn,highlight,mark,commit,emptyRewrites,parseRewrites,keepRewrite,commitRewrite};
 })(typeof window==='undefined'?globalThis:window);

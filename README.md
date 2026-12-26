@@ -137,7 +137,7 @@ record that evidence and is not displayed as proof of approval.
 
 ## Next steps
 - [Phase 8](docs/PHASE8_NOTEBOOK_SYNC.md): opt-in notebook copy in your account (switch in My sentence notebook; 8D two-device check next).
-- [Phase 7](docs/PHASE7_WORK_JAPANESE.md): practise corrected work Japanese from the notebook (7A file checker, 7B notebook view and 7C "Say it naturally" drill done; 7G device check next).
+- [Phase 7](docs/PHASE7_WORK_JAPANESE.md): practise corrected work Japanese from the notebook (7A file checker, 7B notebook view, 7C "Say it naturally" drill and 7D "Rewrite a message" done; 7G device check open, 7E grammar links next).
 - Native-speaker check of the Burmese and Marathi entries (all entries are `checked: false`).
 - Quiz: "which language has no equivalent?", "pick the matching particle", and quizzes on your ✨ sentences.
 - Link a concept to KG Chart sentences that use it.

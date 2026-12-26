@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "buildId": "1b577f99a70a3cbe503c",
+  "buildId": "cc610beaa128c7466639",
   "contentVersion": "4970310744cd354be8b21dbeffac78bd1d1dc0355867a0aa8ce0807451f56d77",
   "audio": {
     "version": 1,
@@ -242,7 +242,7 @@
   "worker": {
     "url": "./sw.js",
     "protocol": 1,
-    "buildId": "1b577f99a70a3cbe503c"
+    "buildId": "cc610beaa128c7466639"
   },
   "packages": {
     "@fontsource-variable/dm-sans": "5.3.0",
@@ -272,7 +272,7 @@
       "url": "./index.html",
       "kind": "document",
       "bytes": 969,
-      "sha256": "548f31eb7e69cc436b9818030bb8bab7dc6b503479f733b97d182a2afc748441"
+      "sha256": "b7df00090b13be037f367ad5d9ad3c1316ab22d847dda0a343cdb496952e36e6"
     },
     {
       "url": "./assets/dm-sans-latin-ext-wght-normal.a5d38fe99f930275.woff2",
@@ -1733,22 +1733,22 @@
       "sha256": "cf5986521fa87506f69d57123d7acb6e5a6995cf3d06b2ab168f38529fd055d8"
     },
     {
-      "url": "./assets/styles.411a2f9e7a4ec1d3.css",
+      "url": "./assets/styles.11cfbb01c2d4ca90.css",
       "kind": "style",
-      "bytes": 259895,
-      "sha256": "411a2f9e7a4ec1d3e9475d3d09f5a0863438a698e22dd4ab1f810f36434b0c36"
+      "bytes": 261052,
+      "sha256": "11cfbb01c2d4ca90300c5f7b154366eb8ec6729b7cee08adfe8ffaab2764e11e"
     },
     {
-      "url": "./assets/runtime.47f11594c7ee1853.js",
+      "url": "./assets/runtime.35934abd247fb56a.js",
       "kind": "script",
-      "bytes": 936457,
-      "sha256": "47f11594c7ee1853ca65cdf7e22f203dc7490fcd97f23cc31596b8e185469260"
+      "bytes": 940835,
+      "sha256": "35934abd247fb56aa3d9b37699446377d4b7c1538b178cdbd0ccf498e7b33c14"
     },
     {
-      "url": "./assets/app.b9a1142a35743f02.js",
+      "url": "./assets/app.ed9944b80fd9391d.js",
       "kind": "script",
-      "bytes": 194356,
-      "sha256": "b9a1142a35743f02998db6b384673d51dd4298acc808a3df2d2c89aaf014aa63"
+      "bytes": 204185,
+      "sha256": "ed9944b80fd9391de712eb355cfe37cda3ff8ee68f5eaf735f37ba59a2f770b4"
     },
     {
       "url": "./assets/THIRD-PARTY-LICENSES.081438bf7f6852de.txt",
@@ -1781,5 +1781,5 @@
       "sha256": "3656a06b513676d4d6cd40c036b932ff20546e8013a3f4ea971d4d8a22f45d63"
     }
   ],
-  "totalBytes": 11941954
+  "totalBytes": 11957318
 }
