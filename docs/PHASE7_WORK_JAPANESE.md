@@ -231,7 +231,13 @@ from the learner's notes. All stay `reviewStatus: 'draft'`.
    `politeness:ja` (indices 3–6), pinned to content commit
    `c824d58629d27f68e43c31d77a17618aacbcc1f1`. Choice answers in order:
    いただけますか, いただけますと幸いです, いただけますか, いただけますと幸いです.
-2. **7F-2 Softeners:** 恐れ入りますが, お手数ですが.
+2. **7F-2 Softeners** (`ja-work-softeners`): 恐れ入りますが (a general apology for
+   interrupting, before any request or question) versus お手数ですが (acknowledges
+   real effort the other person must make). Each choice prompt states whether the
+   learner wants to acknowledge effort; 恐れ入りますが is not called wrong before an
+   effortful request. Four new examples are appended to `politeness:ja`
+   (indices 7–10), pinned to content commit `5c2a7255aa224f800012570973b3008839e5c31b`.
+   Choice answers in order: 恐れ入りますが, お手数ですが, 恐れ入りますが, お手数ですが.
 3. **7F-3 Humble and respectful verbs:** 拝見する, いたす, ご確認ください.
 4. **7F-4 Reported messages:** 〜とのことです.
 
