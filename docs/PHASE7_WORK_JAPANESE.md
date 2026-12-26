@@ -179,12 +179,37 @@ Implemented (agreed outline and preview, 2026-12-26):
 - Helpers in `js/catalyst-drill.js`. Tests: `tests/rewrite.test.cjs` (made-up data,
   including the compiled release and a recovery round trip).
 
-### 7E — Links to existing grammar lessons
+### 7E — Links to existing grammar lessons — implemented
 
 A small committed pattern list (general grammar, no personal data), for example
 でしょうか → `politeness`, ので → `because`, ません → `negation`. Matching concept pages
 get a "From your work messages (on this device)" section read only from the local
 notebook.
+
+Implemented (agreed outline and preview, 2026-12-26):
+
+- On the Learn tab of a lesson, under the examples, a "From your work messages" panel
+  shows how many work corrections match, a chip per pattern with its count, and the
+  first 3 matches with the pattern highlighted; "Show all N" opens the rest. A phrase
+  fix shows its natural form and "You wrote: …"; a message shows its natural version,
+  shortened to the part around the first match when long.
+- Shown only when Japanese is the learning language and at least one `jcorr-phr-` or
+  `jcorr-msg-` entry with a note matches. Other lessons, languages and notebooks look
+  as before.
+- Matching uses the **natural form** only: the 自然な形 line of the newest note (the
+  whole note when it has no labels) or the message's natural version, never the
+  learner's original, 言い換え or 例文. Compared after the 7C normalising (NFKC,
+  spaces and punctuation ignored). One correction can appear in several lessons.
+- Pattern list (`GRAMMAR_PATTERNS`): politeness でしょうか / ございます / いたします;
+  because ので / ですから; negation ません / ないで / なかった; yes/no question ですか /
+  ますか; past ました / でした; ongoing action ています / ております; want to たいです /
+  たいと; ability できます / できる; experience たことがあ; future 予定です / つもり;
+  from/until まで; seeking agreement ですね / ますね. Short or ambiguous forms (から,
+  か, particles) are left out.
+- Read-only: nothing is saved, no new records, no change to backups, recovery files or
+  the Phase 8 sync, no requests.
+- Helpers `grammarLinks`, `naturalText` and `snippet` in `js/catalyst-drill.js`.
+  Tests: `tests/grammar-links.test.cjs` (made-up data, including the compiled release).
 
 ### 7F — New business-Japanese lessons (content)
 

@@ -2,7 +2,8 @@
    notebook (docs/PHASE7_WORK_JAPANESE.md). The notebook is only read. Progress is a separate device record
    per study account (or guest) and learning language, scheduled with the Phase 4 review rules; it holds
    ids, dates and counts only. 7D also keeps the learner's latest rewrite of each message in its own
-   device record (catalyst_rewrite_v1), never in the notebook. */
+   device record (catalyst_rewrite_v1), never in the notebook. 7E links the natural forms to existing
+   grammar lessons through a fixed pattern list; that part only reads and saves nothing. */
 (function(root){
   'use strict';
   const Review=()=>root.CatalystReview,Notebook=()=>root.CatalystNotebook;
@@ -95,6 +96,52 @@
     chars.forEach((ch,i)=>{const last=parts[parts.length-1];if(last&&last.marked===marked[i])last.text+=ch;else parts.push({text:ch,marked:marked[i]});});
     return parts;
   }
+  // 7E: general grammar patterns (no personal data) for existing lessons. Short or ambiguous forms such as
+  // から, か and particles are left out so they don't flood every lesson.
+  const GRAMMAR_PATTERNS={
+    politeness:['でしょうか','ございます','いたします'],
+    because:['ので','ですから'],
+    negation:['ません','ないで','なかった'],
+    yes_no_ka:['ですか','ますか'],
+    past:['ました','でした'],
+    progressive:['ています','ております'],
+    want_tai:['たいです','たいと'],
+    ability:['できます','できる'],
+    experience:['たことがあ'],
+    future:['予定です','つもり'],
+    from_until:['まで'],
+    tag_ne:['ですね','ますね']
+  };
+  // The text matched is the natural form: the 自然な形 line of a phrase fix (the whole note when it has
+  // no labels) or the natural version of a message. What the learner originally wrote is not matched.
+  function naturalText(entry){
+    const text=latestNote(entry);
+    return Notebook().kind(entry)==='phrase'?(parseNote(text).natural||text):text;
+  }
+  // A short piece of a long text around the first highlighted pattern, with … where it was cut.
+  function snippet(text,needles,before=20,after=30){
+    const chars=[...String(text||'')];
+    if(chars.length<=before+after+10)return chars.join('');
+    let at=0,start=-1,end=-1;
+    for(const part of highlight(text,needles)){const n=[...part.text].length;if(part.marked&&start<0){start=at;end=at+n;}at+=n;}
+    if(start<0){start=0;end=0;}
+    const from=Math.max(0,start-before),to=Math.min(chars.length,end+after);
+    return (from>0?'…':'')+chars.slice(from,to).join('')+(to<chars.length?'…':'');
+  }
+  // Work corrections (phrase fixes and messages) whose natural form contains one of a lesson's patterns.
+  function grammarLinks(entries,conceptId){
+    const patterns=GRAMMAR_PATTERNS[conceptId]||[],counts=new Map(patterns.map(p=>[p,0])),items=[];
+    if(!patterns.length)return {total:0,patterns:[],items:[]};
+    for(const e of (entries||[]).filter(x=>['phrase','message'].includes(Notebook().kind(x))&&x.corrections.length>0)){
+      const text=naturalText(e),flat=normalise(text),found=patterns.filter(p=>flat.includes(normalise(p)));
+      if(!found.length)continue;
+      found.forEach(p=>counts.set(p,counts.get(p)+1));
+      const kind=Notebook().kind(e);
+      const shown=kind==='message'?snippet(text,found):text;
+      items.push({id:e.id,kind,text:shown,shortened:shown!==text,original:e.original,patterns:found});
+    }
+    return {total:items.length,patterns:patterns.filter(p=>counts.get(p)>0).map(p=>({pattern:p,count:counts.get(p)})),items};
+  }
   // Good is a correct check, Again a miss. Only ids, dates and counts are kept.
   function mark(data,entry,good,now=Date.now()){
     return Review().record(data,{id:entry.id,conceptId:CONCEPT,skill:SKILL},{correct:!!good},now);
@@ -127,5 +174,5 @@
     return {version:1,items:{...data.items,[entry.id]:{text:value,savedAt:now}}};
   }
   const commitRewrite=(storage,scope,language,change)=>save(rewriteKey(scope,language),parseRewrites,storage,change);
-  root.CatalystDrill={SET,MESSAGE_SET,REWRITE_MAX,LABELS,key,rewriteKey,empty,parse,phrases,messages,latestNote,parseNote,normalise,compare,counts,choose,chooseEarly,messageCounts,chooseMessages,chooseMessagesEarly,phrasesIn,highlight,mark,commit,emptyRewrites,parseRewrites,keepRewrite,commitRewrite};
+  root.CatalystDrill={SET,MESSAGE_SET,REWRITE_MAX,LABELS,key,rewriteKey,empty,parse,phrases,messages,latestNote,parseNote,normalise,compare,counts,choose,chooseEarly,messageCounts,chooseMessages,chooseMessagesEarly,phrasesIn,highlight,GRAMMAR_PATTERNS,naturalText,snippet,grammarLinks,mark,commit,emptyRewrites,parseRewrites,keepRewrite,commitRewrite};
 })(typeof window==='undefined'?globalThis:window);
