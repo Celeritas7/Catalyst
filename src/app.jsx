@@ -524,6 +524,7 @@
       const [retry,setRetry]=useState(false);
       const langs=window.CatalystPreferences.languages(settings);
       const start=(questions,isRetry=false)=>{setDeck(questions);setIndex(0);setAnswer(null);setMissed([]);setScore(0);setRetry(isRetry);};
+      const workPhrases=useMemo(()=>focus?[]:readWorkPhrases(review.scope,settings.targetLanguage),[focus,review.scope,settings.targetLanguage]);
       const available=window.CatalystReview.rank(makeQuestions(concepts,langs,kind,window.CatalystMeanings.language(settings),[settings.targetLanguage]).filter(q=>!focus || q.concept.id===focus).map(q=>quizTask(q,kind)),review.data,review.now);
       const choose=(value)=>{
         if(answer!==null) return;
@@ -534,10 +535,12 @@
         const day=new Date().toLocaleDateString('en-CA');
         update(s=>{ const p=s.practice||{}, old=p.byConcept?.[q.concept.id]||{attempts:0,correct:0}; return {practice:{...p,answers:(p.answers||0)+1,correct:(p.correct||0)+(correct?1:0),day,today:(p.day===day?p.today||0:0)+1,byConcept:{...p.byConcept,[q.concept.id]:{attempts:old.attempts+1,correct:old.correct+(correct?1:0)}}}}; });
       };
+      const modes=<div className={`grid gap-3 my-6 ${workPhrases.length?'sm:grid-cols-2 lg:grid-cols-4':'sm:grid-cols-3'}`}>{[['meaning','💭','Meaning','Understand a sentence'],['forms','🧩','Grammar forms','Recognise the pattern'],['connections','🌏','Connections','Compare languages'],...(workPhrases.length?[['natural','💼','Say it naturally','Your work phrase fixes']]:[])].map(([id,icon,title,sub])=><button key={id} onClick={()=>setKind(id)} aria-pressed={kind===id} className={`mode-card ${kind===id?'selected':''}`}><span className="text-3xl">{icon}</span><strong className="block mt-3">{title}</strong><span className="text-sm text-slate-500">{sub}</span></button>)}</div>;
       return <section className="study-panel">
         <p className="text-sm text-slate-600 mb-2">Practising {LANG[settings.targetLanguage].name}{settings.anchor!=='none'?` · reference: ${LANG[settings.anchor].name}`:''}</p><EnglishOption settings={settings} update={update}/><div className="flex items-center justify-between mb-5"><span className="eyebrow">🎯 Practice lab</span><button className="quiet-btn" onClick={onClose}>Close practice</button></div>
-        {!deck ? <><h2 className="study-title">Make it stick.</h2><p className="text-slate-500 mt-2">Five questions. Due checks and mistakes come first, followed by new material. Immediate retries do not advance your review interval.</p>
-          <div className="grid sm:grid-cols-3 gap-3 my-6">{[['meaning','💭','Meaning','Understand a sentence'],['forms','🧩','Grammar forms','Recognise the pattern'],['connections','🌏','Connections','Compare languages']].map(([id,icon,title,sub])=><button key={id} onClick={()=>setKind(id)} aria-pressed={kind===id} className={`mode-card ${kind===id?'selected':''}`}><span className="text-3xl">{icon}</span><strong className="block mt-3">{title}</strong><span className="text-sm text-slate-500">{sub}</span></button>)}</div>
+        {kind==='natural'&&workPhrases.length ? <NaturalDrill key={review.scope} scope={review.scope} language={settings.targetLanguage} modes={modes}/>
+        : !deck ? <><h2 className="study-title">Make it stick.</h2><p className="text-slate-500 mt-2">Five questions. Due checks and mistakes come first, followed by new material. Immediate retries do not advance your review interval.</p>
+          {modes}
           <button className="primary-btn" disabled={!available.length||review.scope==='loading'} onClick={()=>start(available.slice(0,5))}>Start {Math.min(5,available.length)} questions →</button>
           {!available.length && <p className="mt-3 text-slate-500">No questions available for this combination. Connections needs a reference or comparison language. Meaning practice requires a matching translation; no English fallback is added automatically.</p>}</>
         : index>=deck.length ? <div className="text-center py-7"><div className="text-6xl">{score===deck.length?'🌟':'🌱'}</div><h2 className="study-title mt-4">{score===deck.length?'Beautiful connections!':'A little stronger already.'}</h2><p className="text-lg mt-3">{score} of {deck.length} correct{retry?' in your retry':''}</p><p className="text-slate-500 mt-2">{missed.length?'Revisit the tricky ones while they’re fresh.':'Keep building with another lesson.'}</p><div className="flex flex-wrap gap-3 justify-center mt-6">{missed.length>0 && <button className="primary-btn" onClick={()=>start(shuffle(missed),true)}>Retry {missed.length} mistakes</button>}<button className="quiet-btn" onClick={()=>setDeck(null)}>Choose practice</button><button className="quiet-btn" onClick={onClose}>Done</button></div></div>
@@ -549,6 +552,50 @@
           {answer!==null && <div className="feedback" role="status"><strong>{answer===deck[index].answer?'✓ That’s right!':'Keep this connection in mind.'}</strong><p className="mt-2">{answer!==deck[index].answer && <span>Answer: {deck[index].answer}. </span>}{(window.CatalystMeanings.language(settings)==='en' || settings.showEnglish) && deck[index].note}</p>{kind==='meaning' && <MeaningNote text={deck[index].example?.e} settings={settings}/>}{kind==='meaning' && settings.showEnglish && <p className="mt-2">English: {deck[index].example?.e}</p>}<button className="primary-btn mt-4" onClick={()=>{setIndex(i=>i+1);setAnswer(null);}}>{index===deck.length-1?'See results':'Next question →'}</button></div>}
         </>}
       </section>;
+    }
+    // Phase 7C "Say it naturally" (docs/PHASE7_WORK_JAPANESE.md). Reads the local notebook only;
+    // progress is a separate device record. Early practice is never recorded.
+    function readWorkPhrases(scope,language){
+      if(scope==='loading'||language!=='ja')return [];
+      try{return window.CatalystDrill.phrases(window.CatalystNotebook.parse(localStorage.getItem(window.CatalystNotebook.key(scope,language))).entries);}catch{return [];}
+    }
+    function NaturalDrill({scope,language,modes}) {
+      const api=window.CatalystDrill,key=api.key(scope,language);
+      const read=()=>{try{return {data:api.parse(localStorage.getItem(key)),error:''};}catch{return {data:api.empty(),error:'Drill progress could not be read. It has not been overwritten; export a recovery file.'};}};
+      const [state,setState]=useState(read),[entries]=useState(()=>readWorkPhrases(scope,language));
+      const [set,setSet]=useState(null),[early,setEarly]=useState(false),[index,setIndex]=useState(0);
+      const [typed,setTyped]=useState(''),[revealed,setRevealed]=useState(false),[tally,setTally]=useState({good:0,again:0});
+      useEffect(()=>{const sync=e=>{if(e.key===key)setState(read());};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[key]);
+      const now=Date.now(),counts=api.counts(entries,state.data,now),next=api.choose(entries,state.data,now),later=api.chooseEarly(entries,state.data,now);
+      const begin=(cards,isEarly)=>{setSet(cards);setEarly(isEarly);setIndex(0);setTyped('');setRevealed(false);setTally({good:0,again:0});};
+      const mark=good=>{
+        const entry=set[index];
+        if(!early){
+          if(state.error)return;
+          try{const data=api.commit(localStorage,scope,language,d=>api.mark(d,entry,good,Date.now()));setState({data,error:''});}
+          catch(e){setState(s=>({...s,error:'Drill progress could not be saved. Existing records are preserved. '+e.message}));return;}
+        }
+        setTally(t=>good?{...t,good:t.good+1}:{...t,again:t.again+1});setIndex(i=>i+1);setTyped('');setRevealed(false);
+      };
+      const notice=state.error&&<p className="review-notice" role="alert">{state.error}</p>;
+      if(!set)return <>{notice}<h2 className="study-title">Make it stick.</h2>{modes}
+        <div className="pattern-box"><strong>Say it naturally</strong><p className="text-sm text-slate-500 mt-1">From your work Japanese phrase fixes. Recall the business form, then reveal.</p><p className="mt-3">{counts.due} due · {counts.unseen} not seen yet · {counts.total} phrases</p></div>
+        {next.length?<button className="primary-btn mt-4" disabled={!!state.error} onClick={()=>begin(next,false)}>Start a set of {next.length} →</button>
+          :later.length?<><p className="mt-4">Nothing is due. Your next phrase is due {new Date(state.data.items[later[0].id].dueAt).toLocaleString()}.</p><button className="quiet-btn mt-3" onClick={()=>begin(later,true)}>Practise {later.length} early</button><p className="text-sm text-slate-500 mt-2">Early practice doesn’t change any dates.</p></>:null}
+        <p className="text-xs text-slate-500 mt-3">Progress stays on this device. Your notebook is not changed.</p></>;
+      if(index>=set.length)return <div className="text-center py-7">{notice}<div className="text-6xl">🌱</div><h2 className="study-title mt-4">Set done</h2><p className="text-lg mt-3">{tally.good} Good · {tally.again} Again</p><p className="text-slate-500 mt-2">{early?'Early practice: no dates were changed.':tally.again?`The ${tally.again===1?'phrase':tally.again+' phrases'} you marked Again ${tally.again===1?'comes':'come'} back tomorrow.`:'Each phrase comes back after its next gap.'}</p><div className="flex flex-wrap gap-3 justify-center mt-6">{!early&&next.length>0&&<button className="primary-btn" onClick={()=>begin(next,false)}>Next set</button>}<button className="quiet-btn" onClick={()=>setSet(null)}>Done</button></div></div>;
+      const entry=set[index],note=api.parseNote(api.latestNote(entry)),result=revealed?api.compare(typed,note):null,L=api.LABELS;
+      return <>{notice}<div className="flex justify-between items-center"><span className="eyebrow">{early?'EARLY PRACTICE':'SAY IT NATURALLY'} · {index+1} / {set.length}</span><button className="quiet-btn" onClick={()=>setSet(null)}>Close set</button></div>
+        <div className="progress-track my-3"><div style={{width:`${index/set.length*100}%`}}/></div>
+        <p className="text-sm text-slate-500 mt-4">You wrote</p><div className="question-text" lang="ja">{entry.original}</div>
+        <label className="block mt-4 text-sm">Business form (optional)<input className="search-input block w-full mt-2" lang="ja" aria-label="Business form (optional)" value={typed} readOnly={revealed} maxLength={500} onChange={e=>setTyped(e.target.value)}/></label>
+        <p className="text-xs text-slate-500 mt-1">Type it or just think it. A typed answer is compared, not graded.</p>
+        {!revealed?<button className="primary-btn mt-4" onClick={()=>setRevealed(true)}>Reveal</button>:<div className="feedback" role="status">
+          {note.labelled?<div lang="ja">{note.natural&&<p><strong>{L.natural}:</strong> {note.natural}</p>}{note.alternatives.length>0&&<p className="mt-1"><strong>{L.alternatives}:</strong> {note.alternatives.join(' / ')}</p>}{note.example&&<p className="mt-1"><strong>{L.example}:</strong> {note.example}</p>}</div>:<p className="whitespace-pre-wrap break-words" lang="ja">{note.text}</p>}
+          {result&&<p className="mt-3">{result.result==='matches'?`Your answer matches ${result.label}.`:result.result==='differs'?`Your answer differs from ${L.natural} and ${L.alternatives}.`:`No ${L.natural} line to compare with.`}</p>}
+          <div className="flex gap-3 mt-4"><button className="quiet-btn" disabled={!early&&!!state.error} onClick={()=>mark(false)}>Again</button><button className="primary-btn" disabled={!early&&!!state.error} onClick={()=>mark(true)}>Good</button></div>
+          <p className="text-xs mt-2">{early?'Early practice: marks are not saved.':'Again: back tomorrow. Good: the next gap grows 1 → 3 → 7 → 14 → 30 days.'}</p></div>}
+      </>;
     }
     function RevealExample({ex,lang,settings,conv}) {
       const [reveal,setReveal]=useState(false);
