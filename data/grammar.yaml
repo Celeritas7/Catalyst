@@ -833,7 +833,7 @@
     ja-mr: "Marathi shows respect with the plural 'you' (तुम्ही / आपण) and its verb form."
   ja:
     form: "ます / です (polite) vs plain"
-    note: "The verb ending itself changes with who you talk to. Work requests add more: 〜ていただけますか asks directly, and 〜いただけますと幸いです states a softer wish, common in emails."
+    note: "The verb ending itself changes with who you talk to. Work requests add more: 〜ていただけますか asks directly, and 〜いただけますと幸いです states a softer wish, common in emails. Softeners such as 恐れ入りますが and お手数ですが go before a request."
     ex:
       - {t: "行きます。", r: "いきます", e: "I'll go. (polite)", h: "ます"}
       - {t: "行く。", r: "いく", e: "I'll go. (plain, to friends)", h: "行く"}
@@ -841,6 +841,10 @@
       - {t: "お時間のあるときにご返信いただけますと幸いです。", r: "おじかん の ある とき に ごへんしん いただけますと さいわいです", e: "I would be grateful if you could reply when you have time.", h: "いただけますと幸いです"}
       - {t: "明日の会議に出ていただけますか。", r: "あした の かいぎ に でて いただけますか", e: "Could you attend tomorrow's meeting?", h: "いただけますか"}
       - {t: "日程をご検討いただけますと幸いです。", r: "にってい を ごけんとう いただけますと さいわいです", e: "I would be grateful if you could consider the schedule.", h: "いただけますと幸いです"}
+      - {t: "恐れ入りますが、会議室はどちらですか。", r: "おそれいりますが かいぎしつ わ どちら ですか", e: "Excuse me, where is the meeting room?", h: "恐れ入りますが"}
+      - {t: "お手数ですが、申込書を返送していただけますか。", r: "おてすう ですが もうしこみしょ を へんそう して いただけますか", e: "Sorry for the trouble, but could you send back the application form?", h: "お手数ですが"}
+      - {t: "恐れ入りますが、今お時間よろしいですか。", r: "おそれいりますが いま おじかん よろしい ですか", e: "Excuse me, do you have a moment now?", h: "恐れ入りますが"}
+      - {t: "お手数ですが、ファイルをもう一度送っていただけますか。", r: "おてすう ですが ファイル を もう いちど おくって いただけますか", e: "Sorry for the trouble, but could you send the file again?", h: "お手数ですが"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
