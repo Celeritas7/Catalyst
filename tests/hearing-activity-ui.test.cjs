@@ -107,6 +107,6 @@ test('bundled hearing activity remains available with an older online ability le
     app.click('☰Lessons');await app.wait(()=>app.has('Showing online lessons.'));
     const coverage=app.w.document.querySelector('[aria-labelledby="coverage-title"]');
     const metric=label=>[...coverage.querySelectorAll('dl div')].find(el=>el.querySelector('dt')?.textContent===label).querySelector('dd').textContent;
-    assert.equal(metric('Examples'),'2');assert.equal(metric('Guided activities'),'2');assert.ok(link(app));assert.deepEqual(app.errors,[]);
+    assert.equal(metric('Examples'),'2');assert.equal(metric('Guided activities'),'3');assert.ok(link(app));assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
