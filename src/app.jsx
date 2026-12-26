@@ -713,6 +713,23 @@
         {g.items.map(c=>{const number=concepts.indexOf(c)+1,done=settings.learned.includes(c.id),here=c.id===current;
           return <button key={c.id} className={`sidebar-lesson ${here?'selected':''}`} aria-current={here?'page':undefined} onClick={()=>go(c.id)}><span className={`lesson-number ${done?'done':''}`}>{done?'✓':number}</span><span>{c.title}</span></button>;})}</div>)}</aside>;
     }
+    // Phase 7E: work corrections whose natural form uses this lesson's pattern. Reads the local notebook only.
+    function WorkGrammarLinks({concept,settings}) {
+      const {scope}=React.useContext(ReviewContext),api=window.CatalystDrill;
+      const [links]=useState(()=>api.grammarLinks(readWorkEntries(scope,settings.targetLanguage),concept.id));
+      const [all,setAll]=useState(false);
+      if(!links.total)return null;
+      const shown=all?links.items:links.items.slice(0,3);
+      return <section className="study-panel work-links" aria-label="From your work messages">
+        <div className="flex justify-between items-center gap-2"><span className="eyebrow">💼 From your work messages</span><span className="text-xs text-slate-500">on this device</span></div>
+        <p className="text-sm text-slate-500 mt-2">{links.total===1?'1 of your corrections uses':`${links.total} of your corrections use`} this lesson's pattern.</p>
+        <div className="flex gap-2 flex-wrap mt-3" lang="ja">{links.patterns.map(p=><span key={p.pattern} className="work-link-chip">{p.pattern} · {p.count}</span>)}</div>
+        <ul className="work-link-list">{shown.map(x=><li key={x.id}><span className={`work-link-kind ${x.kind}`}>{x.kind==='phrase'?'Phrase fix':'Message'}</span>
+          <div className="work-link-text" lang="ja"><Marked text={x.text} needles={x.patterns}/></div>
+          <div className="text-xs text-slate-500 mt-1">{x.kind==='phrase'?<>You wrote: <span lang="ja">{x.original}</span></>:x.shortened?'Natural version, shortened around the match':'Natural version'}</div></li>)}</ul>
+        {links.items.length>3&&<button className="quiet-btn w-full mt-3" aria-expanded={all} onClick={()=>setAll(v=>!v)}>{all?'Show fewer':`Show all ${links.items.length}`}</button>}
+      </section>;
+    }
     function ConceptPage({ concept, concepts, settings, update, conv, session, openSettings }) {
       const [pick,setPick]=useState(null); const [chosenMode,setMode]=useState('learn'); const wide=useWide();
       const langs=window.CatalystPreferences.languages(settings);
@@ -725,7 +742,7 @@
       const heading=<div className="lesson-heading"><div className="eyebrow">{concept.group} · Lesson {i+1} of {concepts.length}</div><h1 className="study-title mt-2">{concept.title}</h1><p className="text-slate-500 mt-3 max-w-2xl">{concept.summary}</p></div>;
       const page=<div className="space-y-5">{wide?<div className="lesson-headrow">{heading}<div className="lesson-options"><LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/></div></div>:<>{heading}
         <LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/></>}<nav className="study-tabs" aria-label="Lesson mode">{tabs.map(([m,label])=><button key={m} className={mode===m?'selected':''} onClick={()=>setMode(m)} aria-current={mode===m?'page':undefined}>{label}</button>)}</nav>
-        {mode==='learn' && <><Lesson concept={concept} langs={langs} settings={settings} conv={conv} wide={wide} onPractice={()=>setMode('practice')}/>{bank.length>0&&<button className="lesson-link study-panel bank-teaser" onClick={()=>setMode('sentences')}><span className="lesson-number" aria-hidden="true">🗣</span><span className="flex-1"><strong>{bank.length} more {bankName} sentences for this lesson</strong><small>Built from your KG Chart words · tap to open</small></span><span className="lesson-open">Open ›</span></button>}<ActivityLibrary settings={settings} update={update} conceptId={concept.id}/></>}
+        {mode==='learn' && <><Lesson concept={concept} langs={langs} settings={settings} conv={conv} wide={wide} onPractice={()=>setMode('practice')}/><WorkGrammarLinks key={`${concept.id}:${settings.targetLanguage}`} concept={concept} settings={settings}/>{bank.length>0&&<button className="lesson-link study-panel bank-teaser" onClick={()=>setMode('sentences')}><span className="lesson-number" aria-hidden="true">🗣</span><span className="flex-1"><strong>{bank.length} more {bankName} sentences for this lesson</strong><small>Built from your KG Chart words · tap to open</small></span><span className="lesson-open">Open ›</span></button>}<ActivityLibrary settings={settings} update={update} conceptId={concept.id}/></>}
         {mode==='sentences' && <BankSentences key={`${concept.id}:${banked.lang}`} concept={concept} langs={langs} settings={settings} conv={conv} wide={wide}/>}
         {mode==='practice' && <Practice concepts={concepts} focus={concept.id} settings={settings} update={update} onClose={()=>setMode('learn')}/>}
         {mode==='compare' && <><Closeness concept={concept} langs={langs} pick={pick} setPick={setPick}/><div className="flex gap-2">{[['lang','By language'],['sentence','By sentence']].map(([v,label])=><button key={v} className={`language-pill ${settings.view===v?'selected':''}`} onClick={()=>update({view:v})}>{label}</button>)}</div>{settings.view==='sentence'?<SentenceView concept={concept} langs={langs} settings={settings} conv={conv}/>:<div className="grid gap-3 md:grid-cols-2">{langs.map(l=><EntryCard key={l} concept={concept} lang={l} langs={langs} settings={settings} conv={conv} pick={pick} setPick={setPick} anchor={l===settings.anchor}/>)}</div>}</>}
