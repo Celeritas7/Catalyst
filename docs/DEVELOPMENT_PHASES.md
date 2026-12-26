@@ -187,7 +187,7 @@ and `merge` accept the file. Tests use made-up data.
 
 ## 8. Sentence notebook in your account
 
-Status: plan written; 8A implemented. See [Phase 8](PHASE8_NOTEBOOK_SYNC.md).
+Status: 8A installed (verified 2026-12-26); 8B implemented, not yet loaded by the app. See [Phase 8](PHASE8_NOTEBOOK_SYNC.md).
 
 An opt-in copy of the notebook in the learner's own Supabase account, so one
 import reaches every signed-in device. Own-row security, originals unchangeable
