@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "buildId": "744d1fecb798f72df038",
+  "buildId": "a3fa908f84cbdc48ae98",
   "contentVersion": "aad7d9c17a848590248f270e95ab58ee1c04495667fecbefe3e19892b0d33085",
   "audio": {
     "version": 1,
@@ -258,7 +258,7 @@
   "worker": {
     "url": "./sw.js",
     "protocol": 1,
-    "buildId": "744d1fecb798f72df038"
+    "buildId": "a3fa908f84cbdc48ae98"
   },
   "packages": {
     "@fontsource-variable/dm-sans": "5.3.0",
@@ -288,7 +288,7 @@
       "url": "./index.html",
       "kind": "document",
       "bytes": 969,
-      "sha256": "bdb01fcc2217b5cb413611343d1c9a40dfb57aa2ac187998aa410621c516d03a"
+      "sha256": "be46491b505a74c93c6d7f837f486deef3714b3eacddc384dc5a37631e5f36c9"
     },
     {
       "url": "./assets/dm-sans-latin-ext-wght-normal.a5d38fe99f930275.woff2",
@@ -1755,16 +1755,16 @@
       "sha256": "e6b337382f2a1508b44b298dfa7729f0172a69d7aa4317058543e2a19fe44536"
     },
     {
-      "url": "./assets/runtime.c40260ef9cb4c96b.js",
+      "url": "./assets/runtime.203349655ecb3d21.js",
       "kind": "script",
-      "bytes": 1031082,
-      "sha256": "c40260ef9cb4c96b1c643a007b4dfffaea5c727646805e1321b5e056bb188a20"
+      "bytes": 1031375,
+      "sha256": "203349655ecb3d21e8677627ad3f6460373e5c33536b1b69495c197a0d60a85b"
     },
     {
-      "url": "./assets/app.bee00a84286d3924.js",
+      "url": "./assets/app.27e38c46f8961d87.js",
       "kind": "script",
-      "bytes": 211556,
-      "sha256": "bee00a84286d3924eff722b93b0f8a55e08652caa022a1eafee83ccaf81f6927"
+      "bytes": 214002,
+      "sha256": "27e38c46f8961d874f5e24b5558bb3e26bec3845bd32d7ab666f2e395a8204fb"
     },
     {
       "url": "./assets/THIRD-PARTY-LICENSES.081438bf7f6852de.txt",
@@ -1797,5 +1797,5 @@
       "sha256": "3656a06b513676d4d6cd40c036b932ff20546e8013a3f4ea971d4d8a22f45d63"
     }
   ],
-  "totalBytes": 12056749
+  "totalBytes": 12059488
 }

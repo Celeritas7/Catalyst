@@ -79,7 +79,7 @@ No shared vocabulary, ratings or Akatsuki contracts are modified.
 When signed in, My sentence notebook has **Keep my notebook in my account**
 ([Phase 8](PHASE8_NOTEBOOK_SYNC.md)). It is on by default on every device where
 you sign in; untick it to keep one device's notebook there only. When on, Catalyst keeps a copy of this language's notebook in your
-Catalyst account and syncs when you open the notebook, save, import, press
+Catalyst account and syncs as soon as you sign in (on any screen), when you open the notebook, save, import, press
 **Sync now**, or come back online, so an import on one device reaches your
 other signed-in devices.
 

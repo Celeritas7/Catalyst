@@ -89,6 +89,11 @@ notebook) with `js/catalyst-notebook-sync.js` now loaded by the app:
   (`catalyst_notebook_sync_v1:<user id>`). Since 2026-12-27 it is **on by default**
   once signed in; a device stays off only after the learner unticks it there
   (stored as `off`). Removing the account copy also stores `off`.
+- Since 2026-12-27 it also syncs in the background as soon as the learner is signed in
+  and online, on any screen, for the current learning language (`NotebookBackgroundSync`),
+  so a new device has the notebook before it is opened; Practice and the notebook refresh
+  when that sync adds entries. Syncs never overlap, and a sync with nothing to download
+  does not write the device notebook.
 - Syncs when the notebook opens, after saving a sentence or note, after an import,
   on **Sync now**, and when the connection returns; never while offline or signed out.
 - The header says "saved on this device and in your account" while sync is on.
