@@ -238,7 +238,13 @@ from the learner's notes. All stay `reviewStatus: 'draft'`.
    effortful request. Four new examples are appended to `politeness:ja`
    (indices 7–10), pinned to content commit `5c2a7255aa224f800012570973b3008839e5c31b`.
    Choice answers in order: 恐れ入りますが, お手数ですが, 恐れ入りますが, お手数ですが.
-3. **7F-3 Humble and respectful verbs:** 拝見する, いたす, ご確認ください.
+3. **7F-3 Humble and respectful verbs** (`ja-work-keigo-verbs`): decide by whose
+   action it is. Your own: humble 拝見します, いたします. The other person's:
+   respectful ご覧ください (added as the partner of 拝見する), ご確認ください. A detail
+   explains that ご連絡いたします stays humble despite ご. Four new examples are
+   appended to `politeness:ja` (indices 11–14), pinned to content commit
+   `8f07aa9373f274e3f86aa79d4167e71f4c4aa390`. Choice answers in order:
+   拝見します, ご覧ください, いたします, ご確認ください.
 4. **7F-4 Reported messages:** 〜とのことです.
 
 ### 7G — Device acceptance

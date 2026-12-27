@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "e0e0a0af593c833638685f98c066ea3cb7bcb41b37f4efc39456a0b243667684"
+      "sha256": "8df2238bc42a5f708cd985fbff6bfdcb11582e6f7699a64b9458e3ff498c2e1b"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "ce2c78723d9d3aca9a58c62aa765a110ae248c8958fa36b5824ec9928c174ad7"
+      "sha256": "4090d9b1ec6ec55104c9d641809f171e4bf7e6e4e13761340e662f5b4cf68768"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "365909fd5c8b4b9417cce574af316670d055f3260000a23a02a2c9274f2efd02"
+      "sha256": "733122d6520ddb9ede224d6b90ed542b1ae2ec2739f4d950eaeee183dd375bdf"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "63146ef211ffa722546c60195039d2ac81d1596c486e165a4ba46d48ec40af46"
+      "sha256": "2609adbee2aa05f44988d321b71a3ce5b3b8bd82ab45cdc4a578b527601b4a70"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 60,
+      "examples": 64,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 4,
+      "guidedActivities": 5,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 60,
+          "available": 64,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 60,
+          "available": 64,
           "missing": 0,
           "gaps": []
         }
@@ -589,6 +589,66 @@
         {
           "label": "All About: ビジネスマナーの基本知識 (クッション言葉)",
           "url": "https://allabout.co.jp/gm/gc/472076/"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-keigo-verbs",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Business keigo: humble verbs for your own actions and respectful requests for the other person’s actions.",
+          "mr": "कार्यालयीन केइगो: स्वतःच्या कृतींसाठी नम्र क्रियापदे आणि समोरच्याच्या कृतींसाठी आदरार्थी विनंत्या."
+        },
+        "sense": {
+          "en": "Choosing humble or respectful forms by whose action it is, in four explicit made-up work situations.",
+          "mr": "चार स्पष्ट काल्पनिक कार्यालयीन प्रसंगांत कृती कोणाची यावरून नम्र किंवा आदरार्थी रूप निवडणे."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples and draft Marathi/English explanations. No learner notes or real messages were used. The linked reference is the Agency for Cultural Affairs keigo guideline work.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेला संदर्भ सांस्कृतिक कार्य विभागाच्या केइगो मार्गदर्शक कामाचा आहे."
+        },
+        "sourceRevision": "8f07aa9373f274e3f86aa79d4167e71f4c4aa390",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 11,
+            "text": "資料を拝見します。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 12,
+            "text": "添付ファイルをご覧ください。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 13,
+            "text": "手配は私がいたします。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 14,
+            "text": "内容をご確認ください。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored humble/respectful examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/8f07aa9373f274e3f86aa79d4167e71f4c4aa390/data/grammar.yaml"
+        },
+        {
+          "label": "文化庁: 敬語に関する審議 (敬語の指針)",
+          "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/keigo/keigo_11/gijiroku.html"
         }
       ]
     }
