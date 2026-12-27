@@ -1096,13 +1096,14 @@
     }
 
     // Phase 8C: optional copy of the notebook in the learner's own account (js/catalyst-notebook-sync.js).
-    // Off until the learner turns it on on this device; guest notebooks are never uploaded.
+    // On by default once signed in; a device stays off only after the learner unticks it there
+    // (stored as 'off'). Guest notebooks are never uploaded.
     const notebookSyncKey=uid=>'catalyst_notebook_sync_v1:'+encodeURIComponent(uid);
     const count=(n,one,many)=>n+' '+(n===1?one:many);
     function useNotebookAccountSync({scope,language,changes,onSynced}) {
       const identity=React.useContext(StudyAccountContext),api=window.CatalystNotebookSync;
       const uid=identity?.owner&&identity.owner.id===scope?scope:null,name=LANG[language].name;
-      const stored=()=>{try{return !!uid&&localStorage.getItem(notebookSyncKey(uid))==='on';}catch(e){return false;}};
+      const stored=()=>{try{return !!uid&&localStorage.getItem(notebookSyncKey(uid))!=='off';}catch(e){return !!uid;}};
       const [enabled,setEnabled]=useState(stored),[state,setState]=useState({phase:'idle',message:''}),[confirming,setConfirming]=useState(false);
       const [online,setOnline]=useState(typeof navigator==='undefined'||navigator.onLine!==false);
       const running=React.useRef(false),again=React.useRef(false),alive=React.useRef(true);
@@ -1130,7 +1131,7 @@
       };
       useEffect(()=>{run();},[enabled,uid,language,changes,reachable]);
       const turn=on=>{
-        try{if(on)localStorage.setItem(notebookSyncKey(uid),'on');else localStorage.removeItem(notebookSyncKey(uid));}
+        try{localStorage.setItem(notebookSyncKey(uid),on?'on':'off');}
         catch(e){setState({phase:'error',message:'Could not save this choice on this device. Try again.'});return;}
         setEnabled(on);setConfirming(false);
         if(!on)setState({phase:'idle',message:'Sync is off on this device. The copy in your account stays until you remove it.'});
@@ -1139,8 +1140,8 @@
         setConfirming(false);setState({phase:'syncing',message:''});
         try{
           await api.removeFromAccount({client:sb,userId:uid,language});
-          try{localStorage.removeItem(notebookSyncKey(uid));}catch(e){}
-          if(alive.current){setEnabled(false);setState({phase:'idle',message:`Removed the ${name} notebook from your account. The notebook on this device is unchanged, and sync is off.`});}
+          try{localStorage.setItem(notebookSyncKey(uid),'off');}catch(e){}
+          if(alive.current){setEnabled(false);setState({phase:'idle',message:`Removed the ${name} notebook from your account. The notebook on this device is unchanged, and sync is off on this device.`});}
         }catch(error){if(alive.current)setState({phase:'error',message:error.message+' Nothing was removed from this device.'});}
       };
       const busy=state.phase==='syncing';
@@ -1148,7 +1149,7 @@
         <h3 className="font-bold">Keep my notebook in my account</h3>
         {!uid?<p className="mt-2">Sign in through Settings to keep your notebook in your account. Guest notebooks stay on this device.</p>:<>
           <label className="flex gap-2 items-start mt-2"><input type="checkbox" checked={enabled} disabled={busy} onChange={e=>turn(e.target.checked)}/><span>Keep my {name} notebook in my account</span></label>
-          <p className="text-sm mt-2">Saves a copy in your Catalyst account so the notebook appears on your other devices where you sign in. Turn it on once on each device. Only your account can read the copy, originals are never changed, and notes are only added. The notebook on this device keeps working offline.</p>
+          <p className="text-sm mt-2">Saves a copy in your Catalyst account so the notebook appears on your other devices where you sign in. On by default on every device where you sign in; untick it to keep this device's notebook here only. Only your account can read the copy, originals are never changed, and notes are only added. The notebook on this device keeps working offline.</p>
           {enabled&&<button className="quiet-btn mt-3" disabled={busy||!reachable} onClick={run}>Sync now</button>}
           {busy&&<p role="status" className="mt-3">Syncing…</p>}
           {!confirming?<button className="quiet-btn mt-3" disabled={busy||!reachable} onClick={()=>setConfirming(true)}>Remove my notebook from my account</button>:
