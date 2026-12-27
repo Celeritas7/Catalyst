@@ -156,10 +156,10 @@ all added language content remains draft. Older online lesson content keeps
 its existing precedence, while the new guided activity is available in either
 mode. No production database content was changed.
 
-Next bounded content step, Phase 6Q: Japanese seeing, 見える versus 見られる,
-with newly authored visibility/viewing-opportunity contexts. Keep passive and
-honorific senses out of the first practice batch while explaining their
-existence. Conditional and other complex tables need further source correction
+Phase 6Q (draft): Japanese seeing, 見える versus 見られる, is a bundled guided
+activity with four newly authored visibility/viewing-opportunity examples,
+linked from the ability lesson. Passive and honorific senses and casual 見れる
+are explained but not scored. See [PHASE6Q_JAPANESE_SEEING.md](PHASE6Q_JAPANESE_SEEING.md). Conditional and other complex tables need further source correction
 before implementation. Physical 6F acceptance and independent language review
 remain open.
 
