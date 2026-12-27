@@ -126,6 +126,8 @@ test('guest notebooks are never uploaded',async()=>{
   const app=await mount({storage:{[guestKey]:JSON.stringify(saved),[pref]:'on'},setup:w=>{table=accountTable(w);}});
   try{
     app.w.__changeUser(null);
+    await new Promise(r=>setTimeout(r,50));
+    table.calls.length=0; // the signed-in account synced in the background before signing out
     await open(app,1);
     await app.wait(()=>app.has('Guest notebooks stay on this device.'));
     assert.equal(checkbox(app),undefined);
@@ -150,6 +152,57 @@ test('offline: nothing is sent; sync resumes when the connection returns',async(
     await app.wait(()=>entriesOf(app).length===2);
     if(!app.has('Saved sentences (2)')){app.click('◷My Learning');}
     await app.wait(()=>app.has('Saved sentences (2)'));
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});
+
+// Sync on sign-in from any screen: a new device gets the notebook before My sentence notebook is opened.
+const accountRow=(id,original,language='my',corrections=[])=>({user_id:'u1',language,entry_id:id,original,lesson:'',meaning:'',meaning_language:'mr',created_at:'2026-12-02T00:00:00Z',activity_id:null,corrections});
+
+test('signed in on a new device: the account notebook arrives without opening the notebook',async()=>{
+  let table;
+  const app=await mount({setup:w=>{table=accountTable(w);table.rows.push(accountRow('ipad-1','ကော်ဖီ သောက်မယ်'));}});
+  try{
+    await app.wait(()=>{try{return entriesOf(app).length===1;}catch(e){return false;}});
+    assert.ok(!app.has('Saved sentences'),'the notebook screen was never opened');
+    assert.equal(entriesOf(app)[0].original,'ကော်ဖီ သောက်မယ်');
+    assert.equal(app.w.localStorage.getItem(pref),null);
+    await open(app,1);
+    await app.wait(()=>app.has('In your account: 1 sentence.'));
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});
+
+test('a device turned off, or a guest, is not synced in the background',async()=>{
+  let table;
+  const app=await mount({storage:{[pref]:'off'},setup:w=>{table=accountTable(w);table.rows.push(accountRow('ipad-1','ကော်ဖီ သောက်မယ်'));}});
+  try{
+    await new Promise(r=>setTimeout(r,100));
+    assert.deepEqual(table.calls,[]);
+    assert.equal(app.w.localStorage.getItem(key),null);
+    app.w.localStorage.removeItem(pref);
+    app.w.__changeUser(null);
+    await new Promise(r=>setTimeout(r,100));
+    assert.deepEqual(table.calls,[]);
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});
+
+test('Practice shows the work Japanese drill once the background sync brings the phrases',async()=>{
+  let table,release;
+  const gate=new Promise(r=>{release=r;});
+  const sample='自然な形: 見本の言い方\n言い換え: 見本別 / 見本他\n例文: 見本の例文です。';
+  const app=await mount({setup:w=>{
+    const s=JSON.parse(w.localStorage.getItem('catalyst_settings'));s.targetLanguage='ja';w.localStorage.setItem('catalyst_settings',JSON.stringify(s));
+    table=accountTable(w);table.rows.push(accountRow('jcorr-phr-0001','見本表現','ja',[note(sample,'2026-12-02T00:00:01Z')]));
+    // hold the account read until Practice is open
+    const from=w.__mockDb.from;w.__mockDb.from=t=>{const q=from(t);if(t!=='catalyst_notebook_entries')return q;const then=q.then;q.then=(ok,ko)=>gate.then(()=>then.call(q,ok,ko));return q;};
+  }});
+  try{
+    app.click('✦Practice');await app.wait(()=>app.has('Make it stick.'));
+    assert.ok(!app.has('Say it naturally'));
+    release();
+    await app.wait(()=>app.has('Say it naturally'));
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });

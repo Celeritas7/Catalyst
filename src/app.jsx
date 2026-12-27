@@ -524,7 +524,8 @@
       const [retry,setRetry]=useState(false);
       const langs=window.CatalystPreferences.languages(settings);
       const start=(questions,isRetry=false)=>{setDeck(questions);setIndex(0);setAnswer(null);setMissed([]);setScore(0);setRetry(isRetry);};
-      const workEntries=useMemo(()=>focus?[]:readWorkEntries(review.scope,settings.targetLanguage),[focus,review.scope,settings.targetLanguage]);
+      const notebookVersion=useNotebookChanges(review.scope,settings.targetLanguage);
+      const workEntries=useMemo(()=>focus?[]:readWorkEntries(review.scope,settings.targetLanguage),[focus,review.scope,settings.targetLanguage,notebookVersion]);
       const workPhrases=useMemo(()=>window.CatalystDrill.phrases(workEntries),[workEntries]),workMessages=useMemo(()=>window.CatalystDrill.messages(workEntries),[workEntries]);
       const available=window.CatalystReview.rank(makeQuestions(concepts,langs,kind,window.CatalystMeanings.language(settings),[settings.targetLanguage]).filter(q=>!focus || q.concept.id===focus).map(q=>quizTask(q,kind)),review.data,review.now);
       const choose=(value)=>{
@@ -1099,11 +1100,40 @@
     // On by default once signed in; a device stays off only after the learner unticks it there
     // (stored as 'off'). Guest notebooks are never uploaded.
     const notebookSyncKey=uid=>'catalyst_notebook_sync_v1:'+encodeURIComponent(uid);
+    const notebookSyncOn=uid=>{try{return !!uid&&localStorage.getItem(notebookSyncKey(uid))!=='off';}catch(e){return !!uid;}};
+    // One sync at a time across the app, so the background sync and the notebook panel never overlap.
+    let notebookSyncQueue=Promise.resolve();
+    const queueNotebookSync=args=>{const next=notebookSyncQueue.catch(()=>{}).then(()=>window.CatalystNotebookSync.sync(args));notebookSyncQueue=next;return next;};
+    // Tells screens that read the notebook (Practice, My sentence notebook) that a sync added to it.
+    const NOTEBOOK_CHANGED='catalyst-notebook-changed';
+    const announceNotebookChange=(scope,language)=>window.dispatchEvent(new CustomEvent(NOTEBOOK_CHANGED,{detail:{key:window.CatalystNotebook.key(scope,language)}}));
+    function useNotebookChanges(scope,language){
+      const [version,setVersion]=useState(0);
+      useEffect(()=>{if(scope==='loading')return;const key=window.CatalystNotebook.key(scope,language),bump=e=>{if(e.detail?.key===key)setVersion(v=>v+1);};
+        window.addEventListener(NOTEBOOK_CHANGED,bump);return()=>window.removeEventListener(NOTEBOOK_CHANGED,bump);},[scope,language]);
+      return version;
+    }
+    // Phase 8 follow-up: sync as soon as the learner is signed in, on any screen, so a new device has the
+    // notebook before My sentence notebook is opened. Quiet: the notebook panel shows status and errors.
+    function NotebookBackgroundSync({language}) {
+      const identity=React.useContext(StudyAccountContext),uid=identity?.owner&&identity.owner.id===identity.scope?identity.scope:null;
+      const [online,setOnline]=useState(typeof navigator==='undefined'||navigator.onLine!==false);
+      useEffect(()=>{const on=()=>setOnline(true),off=()=>setOnline(false);window.addEventListener('online',on);window.addEventListener('offline',off);return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off);};},[]);
+      useEffect(()=>{
+        if(!sb||!uid||!identity.online||!online||!window.CatalystNotebookSync||!notebookSyncOn(uid))return;
+        let alive=true;
+        queueNotebookSync({client:sb,storage:localStorage,scope:uid,userId:uid,language})
+          .then(r=>{if(alive&&(r.downloaded||r.notesDownloaded))announceNotebookChange(uid,language);})
+          .catch(()=>{});
+        return()=>{alive=false;};
+      },[uid,language,identity.online,online]);
+      return null;
+    }
     const count=(n,one,many)=>n+' '+(n===1?one:many);
     function useNotebookAccountSync({scope,language,changes,onSynced}) {
       const identity=React.useContext(StudyAccountContext),api=window.CatalystNotebookSync;
       const uid=identity?.owner&&identity.owner.id===scope?scope:null,name=LANG[language].name;
-      const stored=()=>{try{return !!uid&&localStorage.getItem(notebookSyncKey(uid))!=='off';}catch(e){return !!uid;}};
+      const stored=()=>notebookSyncOn(uid);
       const [enabled,setEnabled]=useState(stored),[state,setState]=useState({phase:'idle',message:''}),[confirming,setConfirming]=useState(false);
       const [online,setOnline]=useState(typeof navigator==='undefined'||navigator.onLine!==false);
       const running=React.useRef(false),again=React.useRef(false),alive=React.useRef(true);
@@ -1119,7 +1149,7 @@
         try{
           do{
             again.current=false;
-            const r=await api.sync({client:sb,storage:localStorage,scope,userId:uid,language});
+            const r=await queueNotebookSync({client:sb,storage:localStorage,scope,userId:uid,language});
             if(!alive.current)return;
             if(r.downloaded||r.notesDownloaded)onSynced();
             const moved=r.uploaded||r.notesUploaded||r.downloaded||r.notesDownloaded;
@@ -1176,6 +1206,8 @@
       useEffect(()=>{read();const sync=e=>{if(e.key===key)read();};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[key]);
       const commit=change=>{if(!key)return false;try{const next=api.commit(localStorage,scope,settings.targetLanguage,change);setData(next);setError('');setStatus('Saved on this device.');setChanges(c=>c+1);return true;}catch(e){setError('Could not save. Copy your writing before leaving and try again. Existing records are preserved.');return false;}};
       const accountSync=useNotebookAccountSync({scope,language:settings.targetLanguage,changes,onSynced:read});
+      const synced=useNotebookChanges(scope,settings.targetLanguage);
+      useEffect(()=>{if(synced)read();},[synced]);
       const [exportStatus,setExportStatus]=useState('');
       // Phase 7B: read-only filter, search and paging over saved sentences. Nothing is written.
       const PAGE=50,[kindFilter,setKindFilter]=useState('all'),[query,setQuery]=useState(''),[shown,setShown]=useState(PAGE);
@@ -1379,6 +1411,7 @@
               : <Home key={`${screen}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concepts={concepts} settings={settings} update={update} screen={screen} source={source} openSettings={() => setSheet(true)} />}
           </main>
           <nav className="app-navigation" aria-label="Main navigation">{[['today','Today','☀'],['explore','Lessons','☰'],['practice','Practice','✦'],['learning','My Learning','◷']].map(([key,label,icon])=><button key={key} aria-current={!concept && screen===key?'page':undefined} onClick={()=>go(key==='today'?null:key)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>
+          <NotebookBackgroundSync language={settings.targetLanguage}/>
           {offlinePanel&&<OfflinePanel key={scope} scope={scope} language={settings.targetLanguage} onClose={()=>setOfflinePanel(false)}/>}
           {offline.locked&&ReactDOM.createPortal(<div className="update-lock" role="status">Checking open Catalyst tabs before updating…</div>,document.body)}
           {sheet && <SettingsSheet settings={settings} update={update} onClose={() => setSheet(false)} source={source} session={session} concepts={concepts} />}

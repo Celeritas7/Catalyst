@@ -73,11 +73,14 @@
   }
   async function attempt({client,storage,scope,language}){
     const remote=await readAll(client,language);
-    let merged={added:0,notesAdded:0};
-    const local=nb().commit(storage,scope,language,current=>{
-      const result=nb().merge(current,{entries:remote});
+    // Write the device notebook only when the account adds something, so a sync with nothing to
+    // download never creates or rewrites the device record.
+    const current=nb().parse(storage.getItem(nb().key(scope,language)));
+    let merged=nb().merge(current,{entries:remote}).summary,local=current;
+    if(merged.added||merged.notesAdded)local=nb().commit(storage,scope,language,latest=>{
+      const result=nb().merge(latest,{entries:remote});
       merged=result.summary;
-      return result.summary.added||result.summary.notesAdded?result.data:current;
+      return result.summary.added||result.summary.notesAdded?result.data:latest;
     });
     const {inserts,updates}=plan(local,remote);
     for(let i=0;i<inserts.length;i+=BATCH){
