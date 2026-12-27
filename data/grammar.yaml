@@ -845,6 +845,10 @@
       - {t: "お手数ですが、申込書を返送していただけますか。", r: "おてすう ですが もうしこみしょ を へんそう して いただけますか", e: "Sorry for the trouble, but could you send back the application form?", h: "お手数ですが"}
       - {t: "恐れ入りますが、今お時間よろしいですか。", r: "おそれいりますが いま おじかん よろしい ですか", e: "Excuse me, do you have a moment now?", h: "恐れ入りますが"}
       - {t: "お手数ですが、ファイルをもう一度送っていただけますか。", r: "おてすう ですが ファイル を もう いちど おくって いただけますか", e: "Sorry for the trouble, but could you send the file again?", h: "お手数ですが"}
+      - {t: "資料を拝見します。", r: "しりょう を はいけんします", e: "I will look at the documents.", h: "拝見します"}
+      - {t: "添付ファイルをご覧ください。", r: "てんぷ ファイル を ごらんください", e: "Please look at the attached file.", h: "ご覧ください"}
+      - {t: "手配は私がいたします。", r: "てはい わ わたし が いたします", e: "I will make the arrangements.", h: "いたします"}
+      - {t: "内容をご確認ください。", r: "ないよう を ごかくにんください", e: "Please check the details.", h: "ご確認ください"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
