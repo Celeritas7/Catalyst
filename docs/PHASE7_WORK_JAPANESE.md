@@ -245,7 +245,14 @@ from the learner's notes. All stay `reviewStatus: 'draft'`.
    appended to `politeness:ja` (indices 11–14), pinned to content commit
    `8f07aa9373f274e3f86aa79d4167e71f4c4aa390`. Choice answers in order:
    拝見します, ご覧ください, いたします, ご確認ください.
-4. **7F-4 Reported messages:** 〜とのことです.
+4. **7F-4 Reported messages** (`ja-work-reported`): 〜とのことです (passing on a
+   specific person's message at work, formal) versus hearsay 〜そうです (general
+   information, also casual). A detail says this is not a strict rule. Four new
+   examples are appended to `politeness:ja` (indices 15–18), pinned to content
+   commit `a0d65067b2782c5103036cbc3a1bbf308683863e`. Choice answers in order:
+   とのことです, そうです, とのことです, そうです.
+
+Next after 7F: the final 7G device check.
 
 ### 7G — Device acceptance
 

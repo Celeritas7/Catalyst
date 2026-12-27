@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "8df2238bc42a5f708cd985fbff6bfdcb11582e6f7699a64b9458e3ff498c2e1b"
+      "sha256": "f6d41276d1c5ab1b496ea2c71885e553e90c5b0a1cce4e92630afd0a6115391b"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "4090d9b1ec6ec55104c9d641809f171e4bf7e6e4e13761340e662f5b4cf68768"
+      "sha256": "aad7d9c17a848590248f270e95ab58ee1c04495667fecbefe3e19892b0d33085"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "733122d6520ddb9ede224d6b90ed542b1ae2ec2739f4d950eaeee183dd375bdf"
+      "sha256": "50636e6e53316c0136f6693c1c1143386c67eeda6fd7ca657bf43a35d7076eb2"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "2609adbee2aa05f44988d321b71a3ce5b3b8bd82ab45cdc4a578b527601b4a70"
+      "sha256": "020b34a82bcb4f02fc57a9e5aafd67b519a760e1e21700ab4d646160b8f1d14a"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 64,
+      "examples": 68,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 5,
+      "guidedActivities": 6,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 64,
+          "available": 68,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 64,
+          "available": 68,
           "missing": 0,
           "gaps": []
         }
@@ -649,6 +649,70 @@
         {
           "label": "文化庁: 敬語に関する審議 (敬語の指針)",
           "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/keigo/keigo_11/gijiroku.html"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-reported",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Formal passed-on messages at work (〜とのことです) and general hearsay, including casual talk (〜そうです).",
+          "mr": "कामावरील औपचारिक निरोप (〜とのことです) आणि सहज गप्पांसह सर्वसाधारण ऐकीव माहिती (〜そうです)."
+        },
+        "sense": {
+          "en": "Passing on a specific person’s message versus repeating general hearsay, in four explicit made-up situations.",
+          "mr": "चार स्पष्ट काल्पनिक प्रसंगांत विशिष्ट व्यक्तीचा निरोप पुढे सांगणे आणि सर्वसाधारण ऐकीव माहिती सांगणे यातील फरक."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples and draft Marathi/English explanations. No learner notes or real messages were used. The linked references describe these reporting forms.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेले संदर्भ या रूपांचे वर्णन करतात."
+        },
+        "sourceRevision": "a0d65067b2782c5103036cbc3a1bbf308683863e",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 15,
+            "text": "お客様から、到着が十分ほど遅れるとのことです。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 16,
+            "text": "天気予報によると、明日は雨が降るそうです。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 17,
+            "text": "部長から、会議は三時に始まるとのことです。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 18,
+            "text": "駅前に新しいカフェができるそうですよ。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored reported-message examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/a0d65067b2782c5103036cbc3a1bbf308683863e/data/grammar.yaml"
+        },
+        {
+          "label": "Oggi: 「とのことです」の意味と使い方",
+          "url": "https://oggi.jp/6950726"
+        },
+        {
+          "label": "Bunpro: そうだ (hearsay)",
+          "url": "https://bunpro.jp/ja/grammar_points/%E3%81%9D%E3%81%86%E3%81%A0"
         }
       ]
     }
