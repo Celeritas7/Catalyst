@@ -77,20 +77,37 @@
       "concepts": [
         "ability"
       ],
-      "activities": [],
-      "status": "later_candidate",
+      "activities": [
+        "ja-seeing-possibility"
+      ],
+      "status": "implemented_draft",
       "attachment": "見る → 見られる → 見られます; 見える → 見えます is a separate lexical verb.",
       "meaning": "Something is visible versus an opportunity or ability to see/watch.",
       "limits": "見られる also has passive/honorific readings in other contexts. Use explicit opportunity contexts; colloquial 見れる is outside the first pilot.",
       "examples": "Author a view from a location and access to a showing. Do not copy the hearing examples accidentally repeated in the source's seeing section.",
       "marathi": "Comparison exists, but part of the draft repeats hearing material. Rebuild the pair with दिसणे and पाहण्याची संधी/सोय असणे.",
       "blockers": [
-        "Review polysemy and new example pairs after the hearing pilot."
+        "Independent review of Japanese contexts/readings and Marathi explanations remains pending.",
+        "Older online lesson content retains its own wording until a separately approved hosted content update."
       ],
       "references": [
         "JF_POTENTIAL",
-        "TUFS_POTENTIAL"
-      ]
+        "TUFS_POTENTIAL",
+        "TUFS_PERCEPTION"
+      ],
+      "implementation": {
+        "phase": "6Q",
+        "document": "PHASE6Q_JAPANESE_SEEING.md",
+        "exampleSourceRevision": "5cefe4b6b713c57650cfa5b4b9af8f601faab2fd",
+        "exampleRefs": [
+          "ability:ja:7",
+          "ability:ja:8",
+          "ability:ja:9",
+          "ability:ja:10"
+        ],
+        "reviewStatus": "draft",
+        "scope": "Bundled activity and four authored examples. Passive/respectful 見られる and casual 見れる are explained but not scored. Online lesson precedence is unchanged."
+      }
     },
     {
       "id": "JP-F03",
