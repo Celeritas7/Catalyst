@@ -760,6 +760,10 @@
       - {t: "周りがうるさくて、先生の声が聞こえません。", r: "まわり が うるさくて せんせい の こえ が きこえません", e: "It is noisy around me, so I cannot hear the teacher's voice.", h: "聞こえません"}
       - {t: "このサイトで授業の録音が聞けます。", r: "この サイト で じゅぎょう の ろくおん が きけます", e: "You can listen to lesson recordings on this website.", h: "聞けます"}
       - {t: "パスワードがないので、録音が聞けません。", r: "パスワード が ない ので ろくおん が きけません", e: "Without the password, I cannot listen to the recording.", h: "聞けません"}
+      - {t: "このホテルの部屋から海が見えます。", r: "この ホテル の へや から うみ が みえます", e: "You can see the sea from this hotel room.", h: "見えます"}
+      - {t: "霧が濃くて、向こうの橋が見えません。", r: "きり が こくて むこう の はし が みえません", e: "The fog is thick, so I cannot see the bridge over there.", h: "見えません"}
+      - {t: "図書館で古い映画が見られます。", r: "としょかん で ふるい えいが が みられます", e: "You can watch old films at the library.", h: "見られます"}
+      - {t: "チケットが売り切れたので、試合が見られません。", r: "チケット が うりきれた ので しあい が みられません", e: "The tickets sold out, so I cannot watch the match.", h: "見られません"}
   my:
     form: "တတ် (skill) / နိုင် (able)"
     note: "Pick by meaning."
