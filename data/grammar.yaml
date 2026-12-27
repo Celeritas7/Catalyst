@@ -849,6 +849,10 @@
       - {t: "添付ファイルをご覧ください。", r: "てんぷ ファイル を ごらんください", e: "Please look at the attached file.", h: "ご覧ください"}
       - {t: "手配は私がいたします。", r: "てはい わ わたし が いたします", e: "I will make the arrangements.", h: "いたします"}
       - {t: "内容をご確認ください。", r: "ないよう を ごかくにんください", e: "Please check the details.", h: "ご確認ください"}
+      - {t: "お客様から、到着が十分ほど遅れるとのことです。", r: "おきゃくさま から とうちゃく が じゅっぷん ほど おくれる とのことです", e: "The customer says they will arrive about ten minutes late.", h: "とのことです"}
+      - {t: "天気予報によると、明日は雨が降るそうです。", r: "てんきよほう に よると あした わ あめ が ふる そうです", e: "According to the forecast, it will rain tomorrow.", h: "そうです"}
+      - {t: "部長から、会議は三時に始まるとのことです。", r: "ぶちょう から かいぎ わ さんじ に はじまる とのことです", e: "The department manager says the meeting starts at three.", h: "とのことです"}
+      - {t: "駅前に新しいカフェができるそうですよ。", r: "えきまえ に あたらしい カフェ が できる そうです よ", e: "I heard a new café is opening in front of the station.", h: "そうです"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
