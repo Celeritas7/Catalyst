@@ -21,7 +21,7 @@ change, nothing sent to a server" for the **notebook only**, under these rules.
   online. Merging uses the notebook's existing matching (original, lesson,
   meaning, meaning language, date, activity), so nothing is duplicated, and the
   table stores each sentence at most once per account and language.
-- Sync is opt-in per account ("Keep my notebook in my account", off by default).
+- Sync is per account ("Keep my notebook in my account"). It was opt-in at first; since 2026-12-27 it is on by default once signed in and can be turned off per device.
   Guest notebooks are never uploaded. Phase 7 drill records stay on the device.
 - No AI or other service reads the notebook. Anyone with admin access to the
   Supabase project can see the rows. Deleting the account deletes its rows.
@@ -78,7 +78,7 @@ activity entries, more than one page, a rejected row, and removal.
 
 ### 8C — App wiring — implemented
 
-In My sentence notebook, when signed in: the opt-in switch, a status line
+In My sentence notebook, when signed in: the sync switch (on by default since 2026-12-27), a status line
 (on this device / in my account / waiting to sync), "Sync now", and "Remove my
 notebook from my account" (deletes the account copy only, after confirmation).
 Turning it on uploads what is already on the device. Update [Notebook](NOTEBOOK.md).
@@ -86,7 +86,9 @@ Turning it on uploads what is already on the device. Update [Notebook](NOTEBOOK.
 Implemented in `src/app.jsx` (`useNotebookAccountSync`, shown in My sentence
 notebook) with `js/catalyst-notebook-sync.js` now loaded by the app:
 - The switch is stored per account on this device
-  (`catalyst_notebook_sync_v1:<user id>`), off by default.
+  (`catalyst_notebook_sync_v1:<user id>`). Since 2026-12-27 it is **on by default**
+  once signed in; a device stays off only after the learner unticks it there
+  (stored as `off`). Removing the account copy also stores `off`.
 - Syncs when the notebook opens, after saving a sentence or note, after an import,
   on **Sync now**, and when the connection returns; never while offline or signed out.
 - The header says "saved on this device and in your account" while sync is on.
@@ -94,7 +96,7 @@ notebook) with `js/catalyst-notebook-sync.js` now loaded by the app:
   turns sync off; the device notebook is unchanged.
 
 Tests: `tests/notebook-sync-ui.test.cjs` (compiled release, mock account table):
-off by default with no requests, upload on turning on, upload after saving,
+on by default when signed in, a device turned off stays off with no requests, upload on turning back on, upload after saving,
 download from another device, removal, failure and retry, turning off, guest,
 offline and reconnect.
 

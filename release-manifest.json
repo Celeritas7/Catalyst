@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "buildId": "341141c4b5720f1fdb4d",
+  "buildId": "744d1fecb798f72df038",
   "contentVersion": "aad7d9c17a848590248f270e95ab58ee1c04495667fecbefe3e19892b0d33085",
   "audio": {
     "version": 1,
@@ -258,7 +258,7 @@
   "worker": {
     "url": "./sw.js",
     "protocol": 1,
-    "buildId": "341141c4b5720f1fdb4d"
+    "buildId": "744d1fecb798f72df038"
   },
   "packages": {
     "@fontsource-variable/dm-sans": "5.3.0",
@@ -288,7 +288,7 @@
       "url": "./index.html",
       "kind": "document",
       "bytes": 969,
-      "sha256": "66040d5a430d743b32a6e18eda3c0aa7219ad203b8ccb1af24ed4102bd1c45d7"
+      "sha256": "bdb01fcc2217b5cb413611343d1c9a40dfb57aa2ac187998aa410621c516d03a"
     },
     {
       "url": "./assets/dm-sans-latin-ext-wght-normal.a5d38fe99f930275.woff2",
@@ -1761,10 +1761,10 @@
       "sha256": "c40260ef9cb4c96b1c643a007b4dfffaea5c727646805e1321b5e056bb188a20"
     },
     {
-      "url": "./assets/app.0897f1f3e73d55da.js",
+      "url": "./assets/app.bee00a84286d3924.js",
       "kind": "script",
-      "bytes": 211456,
-      "sha256": "0897f1f3e73d55da2125affc002e388caf0f6eaa95c32156f88f32317204ebb2"
+      "bytes": 211556,
+      "sha256": "bee00a84286d3924eff722b93b0f8a55e08652caa022a1eafee83ccaf81f6927"
     },
     {
       "url": "./assets/THIRD-PARTY-LICENSES.081438bf7f6852de.txt",
@@ -1797,5 +1797,5 @@
       "sha256": "3656a06b513676d4d6cd40c036b932ff20546e8013a3f4ea971d4d8a22f45d63"
     }
   ],
-  "totalBytes": 12056649
+  "totalBytes": 12056749
 }

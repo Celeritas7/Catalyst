@@ -35,19 +35,15 @@ const checkbox=app=>[...app.w.document.querySelectorAll('label')].find(l=>l.text
 const entriesOf=app=>JSON.parse(app.w.localStorage.getItem(key)).entries;
 async function open(app,count){app.click('◷My Learning');await app.wait(()=>app.has(`Saved sentences (${count})`));}
 
-test('sync is off by default; turning it on uploads, saves sync, other devices\' entries arrive, removal keeps the device notebook',async()=>{
+test('signed in, sync is on by default: uploads, saves sync, other devices\' entries arrive, removal keeps the device notebook',async()=>{
   let table;
   const app=await mount({storage:{[key]:JSON.stringify(saved)},setup:w=>{table=accountTable(w);}});
   try{
     await open(app,1);
     assert.ok(app.has('Keep my notebook in my account'));
-    assert.equal(checkbox(app).checked,false);
-    assert.ok(app.has('Account notebook · saved on this device only.'));
-    assert.deepEqual(table.calls,[],'nothing is read or sent while sync is off');
-
-    checkbox(app).click();
+    assert.equal(checkbox(app).checked,true);
     await app.wait(()=>app.has('In your account: 1 sentence.'));
-    assert.equal(app.w.localStorage.getItem(pref),'on');
+    assert.equal(app.w.localStorage.getItem(pref),null,'no tick needed and nothing stored');
     assert.ok(app.has('saved on this device and in your account'));
     assert.deepEqual(table.rows.map(r=>[r.user_id,r.language,r.entry_id,r.original]),[['u1','my','first','ရေ သောက်တယ်']]);
     assert.deepEqual(table.rows[0].corrections,saved.entries[0].corrections);
@@ -80,8 +76,25 @@ test('sync is off by default; turning it on uploads, saves sync, other devices\'
     await app.wait(()=>app.has('Removed the Burmese notebook from your account.'));
     assert.equal(table.rows.length,0);
     assert.equal(app.w.localStorage.getItem(key),before);
-    assert.equal(app.w.localStorage.getItem(pref),null);
+    assert.equal(app.w.localStorage.getItem(pref),'off');
     assert.equal(checkbox(app).checked,false);
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});
+
+test('a device where sync was turned off stays off with no requests; ticking turns it back on',async()=>{
+  let table;
+  const app=await mount({storage:{[key]:JSON.stringify(saved),[pref]:'off'},setup:w=>{table=accountTable(w);}});
+  try{
+    await open(app,1);
+    assert.equal(checkbox(app).checked,false);
+    assert.ok(app.has('Account notebook · saved on this device only.'));
+    await new Promise(r=>setTimeout(r,50));
+    assert.deepEqual(table.calls,[],'nothing is read or sent while sync is off');
+    checkbox(app).click();
+    await app.wait(()=>app.has('In your account: 1 sentence.'));
+    assert.equal(app.w.localStorage.getItem(pref),'on');
+    assert.equal(table.rows.length,1);
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
@@ -98,6 +111,7 @@ test('failures are reported and lose nothing; turning sync off stops it',async()
     await app.wait(()=>app.has('In your account: 1 sentence.'));
     checkbox(app).click();
     await app.wait(()=>app.has('Sync is off on this device.'));
+    assert.equal(app.w.localStorage.getItem(pref),'off');
     const calls=table.calls.length;
     app.w.dispatchEvent(new app.w.Event('online'));await new Promise(r=>setTimeout(r,50));
     assert.equal(table.calls.length,calls,'no sync while off');
@@ -125,7 +139,6 @@ test('offline: nothing is sent; sync resumes when the connection returns',async(
   const app=await mount({storage:{[key]:JSON.stringify(saved)},setup:w=>{table=accountTable(w);Object.defineProperty(w.navigator,'onLine',{get:()=>onLine});}});
   try{
     await open(app,1);
-    checkbox(app).click();
     await app.wait(()=>app.has('In your account: 1 sentence.'));
     onLine=false;app.w.dispatchEvent(new app.w.Event('offline'));
     const calls=table.calls.length;

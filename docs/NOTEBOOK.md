@@ -74,11 +74,11 @@ the same browser. Export periodically to retain a copy outside the browser.
 
 No shared vocabulary, ratings or Akatsuki contracts are modified.
 
-## Keep my notebook in my account (optional)
+## Keep my notebook in my account
 
 When signed in, My sentence notebook has **Keep my notebook in my account**
-([Phase 8](PHASE8_NOTEBOOK_SYNC.md)). It is off until you turn it on, on each
-device. When on, Catalyst keeps a copy of this language's notebook in your
+([Phase 8](PHASE8_NOTEBOOK_SYNC.md)). It is on by default on every device where
+you sign in; untick it to keep one device's notebook there only. When on, Catalyst keeps a copy of this language's notebook in your
 Catalyst account and syncs when you open the notebook, save, import, press
 **Sync now**, or come back online, so an import on one device reaches your
 other signed-in devices.
@@ -88,6 +88,8 @@ other signed-in devices.
 - Syncing merges like import: nothing is duplicated and nothing on the device is
   lost. The device notebook keeps working offline.
 - Guest notebooks are never uploaded.
+- Sentences already saved under your account on a device are merged into the
+  account copy the first time that device syncs.
 - **Remove my notebook from my account** deletes the account copy for this
   language after confirmation and turns sync off. The device notebook is not
   changed.
