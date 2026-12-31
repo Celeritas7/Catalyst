@@ -1007,34 +1007,46 @@
     }
 
     // Compact choice of learning language: one chip, tap for a short list (scales to more languages).
-    function LanguageSwitch({concepts,settings,update,openSettings}) {
-      const [open,setOpen]=useState(false);
+    // One tap switches the learning language. Each language keeps its own accent tint.
+    function LanguageTabs({concepts,settings,update}) {
       const targets=window.CatalystPreferences.availableTargets(concepts);
       const shown=targets.filter(l=>STUDY.includes(l)||l===settings.targetLanguage);
-      const cur=LANG[settings.targetLanguage];
-      return <section className="lang-chip-wrap"><span className="language-switch-label">I am learning</span><button className="lang-chip" aria-haspopup="listbox" aria-expanded={open} onClick={()=>setOpen(v=>!v)}>{cur.name} · {cur.native} <span aria-hidden="true">{open?'▴':'▾'}</span></button>
-        {open&&<div className="lang-menu" role="listbox" aria-label="Languages">{shown.map(l=><button key={l} role="option" aria-selected={settings.targetLanguage===l} onClick={()=>{setOpen(false);update({targetLanguage:l});}}><span>{LANG[l].name} · {LANG[l].native}</span>{settings.targetLanguage===l&&<span aria-hidden="true">✓</span>}</button>)}{openSettings&&<button className="lang-more" onClick={()=>{setOpen(false);openSettings();}}>More options ⚙︎</button>}</div>}
-      </section>;
+      return <div className="lang-tabs" role="group" aria-label="Language you are learning">{shown.map(l=><button key={l} className={`lang-tab lang-${l}`} aria-pressed={settings.targetLanguage===l} onClick={()=>settings.targetLanguage!==l&&update({targetLanguage:l})}><span lang={l} className={`lang-tab-native ${LANG[l].font}`}>{LANG[l].native}</span><small>{LANG[l].name}</small></button>)}</div>;
     }
-    function Home({concepts,settings,update,screen,source,openSettings}) {
+    const Icon=({name})=>{const d={home:'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z',lessons:'M5 6h14M5 12h14M5 18h9',notebook:'M7 4h10a1 1 0 0 1 1 1v15l-3-2-3 2-3-2-3 2V5a1 1 0 0 1 1-1zM9.5 9h5M9.5 12.5h5',me:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5',gear:'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-1.8 3.1-1.9-.7a7.6 7.6 0 0 1-2 1.2l-.3 2h-3.6l-.3-2a7.6 7.6 0 0 1-2-1.2l-1.9.7L5.4 14.7 7 13.5a7.7 7.7 0 0 1 0-3L5.4 9.3l1.8-3.1 1.9.7a7.6 7.6 0 0 1 2-1.2l.3-2h3.6l.3 2a7.6 7.6 0 0 1 2 1.2l1.9-.7 1.8 3.1-1.6 1.2a7.7 7.7 0 0 1 0 3z',back:'M15 5l-7 7 7 7'}[name];return <svg className="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>;};
+    const THEMES=[['auto','Auto'],['light','Light'],['dark','Dark']];
+    function MePage({concepts,settings,update,openSettings,openOffline}) {
+      const identity=React.useContext(StudyAccountContext);
+      const learned=settings.learned.filter(x=>concepts.some(c=>c.id===x)).length;
+      return <div className="me-page space-y-4"><h1 className="screen-title">Me</h1>
+        <section className="me-card me-account"><span className="me-avatar" aria-hidden="true">{identity?.owner?(identity.owner.label||'?').trim().charAt(0).toUpperCase():'?'}</span><div className="flex-1 min-w-0"><strong>{identity?.owner?identity.owner.label:'Guest'}</strong><small>{identity?.owner?(identity.online?'Signed in · notebook syncs with your account':'Offline · changes sync when you are back online'):'Progress is saved on this device only'}</small></div>{sb&&<a className="me-link" href="#sign-in">{identity?.owner?'Account':'Sign in'}</a>}</section>
+        <section className="me-card"><div className="me-row"><span>Theme</span><div className="seg-mini" role="radiogroup" aria-label="Theme">{THEMES.map(([v,label])=><button key={v} role="radio" aria-checked={settings.theme===v} onClick={()=>update({theme:v})}>{label}</button>)}</div></div>
+          <div className="me-row"><span>Lessons marked learned</span><span className="me-value">{learned} / {concepts.length}</span></div></section>
+        <section className="me-card"><div className="me-row"><button className="me-action" onClick={openOffline}>{window.CatalystOffline.ready()?'Ready offline':'Study offline'}</button><span className="me-value" aria-hidden="true">›</span></div>
+          <div className="me-row"><button className="me-action" onClick={openSettings}>Languages and display</button><span className="me-value" aria-hidden="true">›</span></div></section>
+        <p className="text-xs text-slate-500 text-center">Recovery files, downloads and backups are under Study offline.</p>
+      </div>;
+    }
+    function Home({concepts,settings,update,screen,source,openSettings,openOffline}) {
       const [q,setQ]=useState('');
       const [onlyFalse,setOnlyFalse]=useState(false);
       const learned=concepts.filter(c=>settings.learned.includes(c.id)).length;
       const next=concepts.find(c=>c.id===settings.lastConcept && !settings.learned.includes(c.id))||concepts.find(c=>!settings.learned.includes(c.id))||concepts[0];
       const p=settings.practice||{},today=p.day===new Date().toLocaleDateString('en-CA')?p.today||0:0;
       const selected=window.CatalystPreferences.languages(settings);
+      const review=React.useContext(ReviewContext),items=Object.values(review.data.items),due=items.filter(r=>r.dueAt<=review.now),mistakes=items.filter(r=>r.mistake);
       const risky=c=>Object.keys(c.pairNotes||{}).some(k=>k.split('-').every(l=>selected.includes(l))&&c.levels[k]!=='close');
       const list=concepts.filter(c=>(!onlyFalse||risky(c))&&[c.title,c.group,c.summary,...Object.values(c.entries).map(e=>e.form)].join(' ').toLowerCase().includes(q.toLowerCase()));
-      return <div className="space-y-7">{['today','explore'].includes(screen)&&<LanguageSwitch concepts={concepts} settings={settings} update={update} openSettings={openSettings}/>}{screen==='today' && <><section className="hero"><div className="hero-copy"><span className="hero-kicker">SMALL LESSONS. BIG CONNECTIONS.</span><h1>Grammar that<br/><em>clicks.</em></h1><p>Use the languages you know to unlock the ones you’re learning.</p><button className="hero-button" disabled={!next} onClick={()=>next&&go(next.id)}>{learned===concepts.length && concepts.length?'Revisit a lesson':learned?'Continue learning':'Start your first lesson'} <span>↗</span></button>{next && <div className="hero-next">Up next · {next.title}</div>}</div><div className="grammar-art" aria-hidden="true"><div className="art-orbit"></div><div className="art-core">あ<span>↔</span>က</div><span className="art-tag tag-one">你好</span><span className="art-tag tag-two">नमस्कार</span><span className="art-spark">✦</span><span className="art-caption">Different words.<br/>Connected ideas.</span></div></section>
-        <div className="stats-grid"><div><span>🌱 Marked learned</span><strong>{learned}<small> / {concepts.length}</small></strong><div className="progress-track"><div style={{width:`${concepts.length?learned/concepts.length*100:0}%`}}/></div></div><div><span>🎯 Today’s practice</span><strong>{today}<small> / 5 answers</small></strong><div className="progress-track"><div style={{width:`${Math.min(today/5*100,100)}%`}}/></div></div><div><span>✨ Practice accuracy</span><strong>{p.answers?Math.round(p.correct/p.answers*100)+'%':'—'}</strong><small>{p.answers||0} answers on this device</small></div></div>
-        <section className="study-panel w-full"><h2 className="text-xl font-bold">A little practice today</h2><p className="text-slate-500 mt-2">Recall a meaning, recognise a form, or compare languages. Five questions, at your pace.</p><button className="primary-btn mt-4" onClick={()=>go('practice')}>Start practice →</button><button className="quiet-btn mt-4 ml-3" onClick={()=>go('explore')}>See all lessons</button></section></>}
-        {screen==='today'&&<ReviewQueue concepts={concepts} settings={settings} compact/>}
+      return <div className="space-y-6">{['today','explore'].includes(screen)&&<LanguageTabs concepts={concepts} settings={settings} update={update}/>}{screen==='today' && <>
+        <section className={`start-card tint-${settings.targetLanguage}`}><div className="eyebrow start-eyebrow">Practise · about 5 minutes</div><h1 className="start-title">Five quick questions in {LANG[settings.targetLanguage].name}</h1><p className="start-copy">Recall a meaning, recognise a form or compare languages. Due checks and mistakes come first.</p><button className="big-btn" onClick={()=>go('practice')}><span aria-hidden="true">▶</span> Start practice</button></section>
+        <div className="home-tiles"><button className="home-tile" onClick={()=>go('learning')}><span>Due to review</span><strong>{due.length}</strong><small>{mistakes.length} open {mistakes.length===1?'mistake':'mistakes'}</small></button><div className="home-tile"><span>Today</span><strong>{today}<small> / 5</small></strong><small>{p.answers?`${Math.round(p.correct/p.answers*100)}% correct overall`:'No answers yet'}</small></div></div>
+        <section className="home-list">{next&&<button className="home-row" disabled={!next} onClick={()=>go(next.id)}><span className={`home-dot dot-${settings.targetLanguage}`} aria-hidden="true"/><span className="flex-1 min-w-0"><strong>{learned===concepts.length&&concepts.length?'Revisit':learned?'Continue':'Start'}: {next.title}</strong><small>Lesson {concepts.indexOf(next)+1} of {concepts.length} · {learned} marked learned</small></span><span className="home-chev" aria-hidden="true">›</span></button>}<button className="home-row" onClick={()=>go('explore')}><span className="home-dot" aria-hidden="true"/><span className="flex-1 min-w-0"><strong>All lessons</strong><small>{concepts.length} grammar lessons</small></span><span className="home-chev" aria-hidden="true">›</span></button></section></>}
         {screen==='today'&&<ActivityLibrary settings={settings} update={update}/>}
         {screen==='practice' && <Practice concepts={concepts} settings={settings} update={update} onClose={()=>go(null)}/>}
+        {screen==='me' && <MePage concepts={concepts} settings={settings} update={update} openSettings={openSettings} openOffline={openOffline}/>}
         {screen==='learning' && <><SentenceNotebook key={`${settings.targetLanguage}-${settings.meaningLanguage}`} concepts={concepts} settings={settings}/><ReviewQueue concepts={concepts} settings={settings}/><VocabularyPanel settings={settings}/><MyLearning concepts={concepts} settings={settings}/></>}
         {screen==='explore' && <><div className="flex flex-wrap gap-3 items-center"><div className="flex-1 min-w-0"><h1 className="study-title">Lessons</h1><p className="text-sm text-slate-500 mt-1">{concepts.length} grammar lessons in {LANG[settings.targetLanguage].name}. Tap any lesson to open it.</p></div></div><div className="flex gap-2"><input aria-label="Search lessons" className="search-input flex-1 min-w-0" value={q} onChange={e=>setQ(e.target.value)} placeholder="Find a pattern: は, ကို, past…"/><button className={`language-pill ${onlyFalse?'selected':''}`} aria-pressed={onlyFalse} onClick={()=>setOnlyFalse(v=>!v)}>Tricky matches</button></div>
           <div className="course-grid">{[...new Set(list.map(c=>c.group))].map(g=>{const items=list.filter(c=>c.group===g);return <section className="course-card" key={g}><div className="flex items-center gap-3 mb-4"><div className="course-icon">{GROUP_ICON[g]||'📚'}</div><div><h3 className="font-bold text-lg">{g}</h3><p className="text-xs text-slate-500">{items.filter(c=>settings.learned.includes(c.id)).length} of {items.length} learned</p></div></div>{items.map(c=><button key={c.id} onClick={()=>go(c.id)} className="lesson-link"><span className={`lesson-number ${settings.learned.includes(c.id)?'done':''}`}>{settings.learned.includes(c.id)?'✓':concepts.indexOf(c)+1}</span><span className="flex-1"><strong>{c.title}</strong><small>Lesson {concepts.indexOf(c)+1}{settings.learned.includes(c.id)?' · learned':''}{p.byConcept?.[c.id]?.attempts?` · ${p.byConcept[c.id].correct}/${p.byConcept[c.id].attempts} practice answers correct`:''}</small></span><span className="lesson-open">Open ›</span></button>)}</section>})}</div>{!list.length&&<p className="study-panel text-center">No matching lessons. Try another word.</p>}<ActivityLibrary settings={settings} update={update}/><ContentCoverage concepts={concepts} settings={settings} source={source}/></>}
-        <p className="text-xs text-slate-500 text-center">A little every day goes a long way. Progress stays on this device.</p>
       </div>;
     }
 
@@ -1360,6 +1372,14 @@
       );
     }
 
+    // Auto follows the phone setting; Light or Dark is a saved choice (Me page).
+    function useTheme(theme) {
+      useEffect(()=>{
+        const root=document.documentElement,media=window.matchMedia?.('(prefers-color-scheme: dark)');
+        const apply=()=>{const dark=theme==='dark'||(theme!=='light'&&!!media?.matches);if(theme==='light'||theme==='dark')root.dataset.theme=theme;else delete root.dataset.theme;root.style.colorScheme=dark?'dark':'light';document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#121416':'#F6F4EF');};
+        apply();media?.addEventListener?.('change',apply);return()=>media?.removeEventListener?.('change',apply);
+      },[theme]);
+    }
     function App() {
       const [settings, update, settingsError, reloadSettings] = useSettings();
       const { concepts, source } = useContent();
@@ -1374,30 +1394,24 @@
       const concept = concepts.find(c => c.id === id);
       const signInPage = id === 'sign_in';
       useEffect(()=>()=>window.CatalystAudio.stop(),[id,settings.targetLanguage]);
-      const screen = ['explore','practice','learning'].includes(id) ? id : 'today';
+      const screen = ['explore','practice','learning','me'].includes(id) ? id : 'today';
+      useTheme(settings.theme);
       useEffect(() => { if (concept && settings.lastConcept !== concept.id) update({lastConcept:concept.id}); }, [concept?.id]);
       return (
         <StudyAccountContext.Provider value={identity}><VocabularyProvider key={`${scope}-${settings.targetLanguage}`} session={session} language={settings.targetLanguage}><ReviewProvider key={`${scope}-${settings.targetLanguage}`} scope={scope} language={settings.targetLanguage}><div className="min-h-screen">
-          <header className="sticky top-0 z-40 bg-[#251c48] text-white">
-            <div className="app-header max-w-6xl mx-auto px-4 py-3">
+          <header className="app-top sticky top-0 z-40">
+            <div className="app-header max-w-6xl mx-auto px-4">
               <div className="app-header-brand">
               {concept||signInPage
-                ? <button onClick={() => go(null)} className="app-icon-button text-2xl leading-none" aria-label="Back">‹</button>
+                ? <button onClick={() => go(null)} className="app-icon-button" aria-label="Back"><Icon name="back"/></button>
                 : null}
-              <div className="app-brand">
-                <button onClick={() => go(null)} className="font-body font-bold text-xl leading-tight text-left">Catalyst</button>
-                <button onClick={() => setSheet(true)} className="header-language" aria-label={`Learning ${LANG[settings.targetLanguage].name}. Change language`}>
-                  Learning {LANG[settings.targetLanguage].name} · {settings.anchor==='none'?'no reference':`reference ${LANG[settings.anchor].name}`} <span aria-hidden="true">▾ change</span>
-                </button>
-              </div>
+              <button onClick={() => go(null)} className="app-title">Catalyst</button>
               </div>
               <div className="app-header-actions">
-              <span className="text-xs text-sky-200 tabular-nums">{settings.learned.filter(x => concepts.some(c => c.id === x)).length}/{concepts.length}</span>
-              <button className="offline-launch" onClick={()=>setOfflinePanel(true)}>{window.CatalystOffline.ready()?'Ready offline':'Study offline'}</button>
               {sb&&!signInPage&&(identity.owner
                 ? <a href="#sign-in" className="header-account" aria-label={`Account: ${identity.owner.label}`}>{(identity.owner.label||'?').trim().charAt(0).toUpperCase()}</a>
                 : (identity.scope!=='loading'||identity.message)&&<a href="#sign-in" className="header-signin">Sign in</a>)}
-              <button onClick={() => setSheet(true)} className="app-icon-button rounded-full bg-white/10" aria-label="Settings">⚙︎</button>
+              <button onClick={() => setSheet(true)} className="app-icon-button" aria-label="Settings"><Icon name="gear"/></button>
               </div>
             </div>
           </header>
@@ -1408,9 +1422,9 @@
               ? <SignInPage openOffline={()=>setOfflinePanel(true)} />
               : concept
               ? <ConceptPage key={`${concept.id}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concept={concept} concepts={concepts} settings={settings} update={update} conv={conv} session={session} openSettings={() => setSheet(true)} />
-              : <Home key={`${screen}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concepts={concepts} settings={settings} update={update} screen={screen} source={source} openSettings={() => setSheet(true)} />}
+              : <Home key={`${screen}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concepts={concepts} settings={settings} update={update} screen={screen} source={source} openSettings={() => setSheet(true)} openOffline={()=>setOfflinePanel(true)} />}
           </main>
-          <nav className="app-navigation" aria-label="Main navigation">{[['today','Today','☀'],['explore','Lessons','☰'],['practice','Practice','✦'],['learning','My Learning','◷']].map(([key,label,icon])=><button key={key} aria-current={!concept && screen===key?'page':undefined} onClick={()=>go(key==='today'?null:key)}><span aria-hidden="true">{icon}</span>{label}</button>)}</nav>
+          <nav className="app-navigation" aria-label="Main navigation">{[['today','Practise','home'],['explore','Lessons','lessons'],['learning','Notebook','notebook'],['me','Me','me']].map(([key,label,icon])=><button key={key} aria-current={!concept && !signInPage && (screen===key||key==='today'&&screen==='practice')?'page':undefined} onClick={()=>go(key==='today'?null:key)}><span className="nav-icon"><Icon name={icon}/></span>{label}</button>)}</nav>
           <NotebookBackgroundSync language={settings.targetLanguage}/>
           {offlinePanel&&<OfflinePanel key={scope} scope={scope} language={settings.targetLanguage} onClose={()=>setOfflinePanel(false)}/>}
           {offline.locked&&ReactDOM.createPortal(<div className="update-lock" role="status">Checking open Catalyst tabs before updating…</div>,document.body)}

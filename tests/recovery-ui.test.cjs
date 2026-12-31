@@ -4,7 +4,7 @@ const notebookKey='catalyst_notebook_v1:u1:my';
 const sentence=(id,original,notes=[])=>({id,original,meaning:'सराव',meaningLanguage:'mr',lesson:'',createdAt:'2026-11-27',corrections:notes.map(text=>({text,source:'user-entered',createdAt:'2026-11-27'}))});
 const local={version:1,entries:[sentence('one','Original',['Local note'])]};
 const backup={format:'catalyst-recovery',version:1,owner:{kind:'account',id:'u1'},records:[{type:'notebook',owner:'current',language:'my',raw:JSON.stringify({version:1,entries:[sentence('one','Original',['Incoming note']),sentence('two','Restored original')]})}],copies:null,journal:null};
-async function open(app){app.click('Study offline');await app.wait(()=>app.has('Protect your saved work'));}
+async function open(app){await app.openOffline('Study offline');await app.wait(()=>app.has('Protect your saved work'));}
 function choose(app,value){
   const input=[...app.w.document.querySelectorAll('input[type=file]')].find(el=>el.closest('label').textContent.includes('Choose recovery file'));
   const raw=JSON.stringify(value),file={size:Buffer.byteLength(raw),text:async()=>raw};
@@ -13,7 +13,7 @@ function choose(app,value){
 test('compiled recovery preview/cancel/merge and exported round trips preserve originals without growing history',async()=>{
   let app=await mount({storage:{[notebookKey]:JSON.stringify(local)}});
   try{
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (1)'));await open(app);
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (1)'));await open(app);
     choose(app,backup);await app.wait(()=>app.buttons('Merge recovery').length===1);assert.ok(app.has('1 sentences and 1 correction notes to add'));
     app.click('Cancel restore');assert.equal(app.w.localStorage.getItem(notebookKey),JSON.stringify(local));
     choose(app,backup);await app.wait(()=>app.buttons('Merge recovery').length===1);app.click('Merge recovery');await app.wait(()=>app.has('Recovery merged.'));
@@ -26,7 +26,7 @@ test('compiled recovery preview/cancel/merge and exported round trips preserve o
     }
     app.click('Close');await app.wait(()=>app.has('Saved sentences (2)'));assert.ok(app.has('Local note'));assert.ok(app.has('Incoming note'));
     assert.deepEqual(app.errors,[]);app.dom.window.close();
-    app=await mount({storage:stable});app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (2)'));assert.ok(app.has('Original'));assert.ok(app.has('Restored original'));assert.ok(app.has('Incoming note'));assert.deepEqual(app.errors,[]);
+    app=await mount({storage:stable});app.click('Notebook');await app.wait(()=>app.has('Saved sentences (2)'));assert.ok(app.has('Original'));assert.ok(app.has('Restored original'));assert.ok(app.has('Incoming note'));assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
 

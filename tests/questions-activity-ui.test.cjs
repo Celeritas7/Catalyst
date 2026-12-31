@@ -53,7 +53,7 @@ test('prepared offline account recovers unfinished question/meaning and retries 
   const intended='मित्राला कॉफी घेणार का असे विचारत आहे.',indexedDB=new IDBFactory();
   let app=await mount({indexedDB,storage:{...baseStorage,[notebookKey]:JSON.stringify({version:1,entries:[old]})}});
   try{
-    app.click('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
     app.w.document.querySelector('[aria-label="Close offline settings"]').click();await app.wait(()=>!app.w.document.querySelector('[aria-label="Close offline settings"]'));
     await open(app);await step(app,'Use');input(app,app.w.document.querySelector('#draft-my-yes-no'),question);input(app,app.w.document.querySelector('.notebook-transfer textarea'),intended);
     await app.wait(()=>app.has('Recovery draft saved'));const storage=app.snapshot();app.dom.window.close();
@@ -74,7 +74,7 @@ test('prepared offline account recovers unfinished question/meaning and retries 
     const data=JSON.parse(app.w.localStorage.getItem(notebookKey));assert.equal(data.entries.length,2);assert.deepEqual(data.entries[1],old);
     assert.equal(data.entries[0].lesson,'yes_no_ka');assert.equal(data.entries[0].activityId,'my-yes-no');assert.equal(data.entries[0].original,question);assert.equal(data.entries[0].meaning,intended);
     assert.equal(app.w.localStorage.getItem('catalyst_notebook_v1:guest:my'),null);assert.equal(app.button('Complete activity').disabled,true);
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (2)'));
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (2)'));
     const entry=[...app.w.document.querySelectorAll('details')].find(el=>el.querySelector('summary')?.textContent===question);
     [...entry.querySelectorAll('button')].find(el=>el.textContent==='Revisit lesson →').click();
     await app.wait(()=>app.w.location.hash==='#yes-no-ka'&&!!activityLink(app,titles.mr));assert.deepEqual(app.errors,[]);
@@ -88,7 +88,7 @@ test('a due question uses the new activity context and retains the older activit
   data=review.record(data,newTask,{correct:false,response:statement},Date.now()-2*review.DAY);
   const app=await mount({storage:{...baseStorage,[reviewKey]:JSON.stringify(data)}});
   try{
-    app.click('◷My Learning');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
+    app.click('Notebook');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
     await app.wait(()=>app.buttons(question).length===1);assert.ok(app.has('तुम्ही यजमान आहात.'));
     app.click(question);await app.wait(()=>app.has('✓ Correct'));
     assert.equal(records(app)[newTask.id].retentionCorrect,1);assert.equal(records(app)[newTask.id].mistake,false);

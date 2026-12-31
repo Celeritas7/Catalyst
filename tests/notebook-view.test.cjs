@@ -54,7 +54,7 @@ test('Japanese notebook: chips, search and paging, with storage unchanged',async
   const stored=JSON.stringify(japanese());
   const app=await mount({storage:{[jaKey]:stored},setup:w=>{const s=JSON.parse(w.localStorage.getItem('catalyst_settings'));s.targetLanguage='ja';w.localStorage.setItem('catalyst_settings',JSON.stringify(s));}});
   try{
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (76)'));
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (76)'));
     const requestsBefore=app.w.__qa.requests.length;
     for(const label of ['All (76)','Phrase fixes (70)','Messages (5)','Other (1)'])assert.ok(app.button(label));
     assert.equal(app.button('All (76)').getAttribute('aria-pressed'),'true');
@@ -87,7 +87,7 @@ test('notebook without work entries has search but no chips',async()=>{
   const stored=JSON.stringify({version:1,entries:[entry('a','ရေ သောက်တယ်',[],1),entry('b','ရေ ချိုးတယ်',[],2)]});
   const app=await mount({storage:{[myKey]:stored}});
   try{
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (2)'));
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (2)'));
     assert.equal(app.buttons('All (2)').length,0);
     assert.equal(summaries(app).length,2);
     search(app,'သောက်');await app.wait(()=>summaries(app).length===1);

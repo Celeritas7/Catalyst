@@ -33,7 +33,7 @@ function accountTable(w){
 }
 const checkbox=app=>[...app.w.document.querySelectorAll('label')].find(l=>l.textContent==='Keep my Burmese notebook in my account')?.querySelector('input');
 const entriesOf=app=>JSON.parse(app.w.localStorage.getItem(key)).entries;
-async function open(app,count){app.click('◷My Learning');await app.wait(()=>app.has(`Saved sentences (${count})`));}
+async function open(app,count){app.click('Notebook');await app.wait(()=>app.has(`Saved sentences (${count})`));}
 
 test('signed in, sync is on by default: uploads, saves sync, other devices\' entries arrive, removal keeps the device notebook',async()=>{
   let table;
@@ -150,7 +150,7 @@ test('offline: nothing is sent; sync resumes when the connection returns',async(
     assert.equal(entriesOf(app).length,1,'device notebook kept');
     onLine=true;app.w.dispatchEvent(new app.w.Event('online'));
     await app.wait(()=>entriesOf(app).length===2);
-    if(!app.has('Saved sentences (2)')){app.click('◷My Learning');}
+    if(!app.has('Saved sentences (2)')){app.click('Notebook');}
     await app.wait(()=>app.has('Saved sentences (2)'));
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
@@ -199,7 +199,7 @@ test('Practice shows the work Japanese drill once the background sync brings the
     const from=w.__mockDb.from;w.__mockDb.from=t=>{const q=from(t);if(t!=='catalyst_notebook_entries')return q;const then=q.then;q.then=(ok,ko)=>gate.then(()=>then.call(q,ok,ko));return q;};
   }});
   try{
-    app.click('✦Practice');await app.wait(()=>app.has('Make it stick.'));
+    app.w.location.hash='practice';await app.wait(()=>app.has('Make it stick.'));
     assert.ok(!app.has('Say it naturally'));
     release();
     await app.wait(()=>app.has('Say it naturally'));

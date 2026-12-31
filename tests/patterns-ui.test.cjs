@@ -12,7 +12,7 @@ test('mounted pattern practice: real selections, saving, duplicate protection an
     app.select('Sentence pattern','pattern-my-go-place-v1');await app.wait(()=>app.has('No matching learned place word yet.'));assert.equal(app.buttons('Make practice sentence').length,0);
     app.select('Sentence pattern','pattern-my-drink-v1');await app.wait(()=>app.buttons('Make practice sentence').length===1);app.click('Make practice sentence');await app.wait(()=>app.has('मी पाणी पिते.'));app.click('Save pattern to notebook');await app.wait(()=>app.has('Saved to My Learning'));
     const state=app.snapshot();assert.equal(app.w.__qa.requests.filter(r=>r.url.includes('/functions/v1/')).length,0);assert.deepEqual(app.errors,[]);
-    app.dom.window.close();app=await mount({storage:state});app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (3)'));
+    app.dom.window.close();app=await mount({storage:state});app.click('Notebook');await app.wait(()=>app.has('Saved sentences (3)'));
     assert.ok(app.has('Keep my correction'));assert.ok(app.has('मी पाणी पिते.'));assert.ok(app.has('From pattern practice:'));assert.ok(app.has('Saved pattern sentence'));assert.ok(app.has('Approximate Devanagari reading'));assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });

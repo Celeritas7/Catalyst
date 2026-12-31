@@ -14,7 +14,7 @@ test('saved AI history: meanings, failed reads/flags, account/target changes and
     a.w.__changeUser('u2');await a.wait(()=>!a.buttons('Reload saved sentences').length);a.click('✨ Your words');await a.wait(()=>a.buttons('Show earlier AI sentences').length===1);a.click('Show earlier AI sentences');await a.wait(()=>a.has('No saved examples loaded for this lesson and learning language.'));assert.ok(!a.has('जुना अर्थ'));
     a.w.__changeUser('u1');await a.wait(()=>!a.buttons('Reload saved sentences').length);
     a.w.document.querySelector('[aria-label="Settings"]').click();await a.wait(()=>a.w.document.querySelector('[aria-label="Close settings"]'));
-    a.select('I’m learning','ja');await a.wait(()=>a.has('Learning Japanese'));a.select('Meaning language','en');await a.wait(()=>a.has('Meanings: English'));
+    a.select('I’m learning','ja');await a.wait(()=>a.has('Japanese sentences (3)'));a.select('Meaning language','en');await a.wait(()=>a.has('Meanings: English'));
     a.w.document.querySelector('[aria-label="Close settings"]').click();a.click('✨ Your words');await a.wait(()=>a.buttons('Show earlier AI sentences').length===1);a.click('Show earlier AI sentences');await a.wait(()=>a.has('Old English meaning'));
     assert.ok(!a.has('जुना अर्थ'));assert.equal(a.buttons('Make practice sentence').length,0);
     a.w.__qa.flagError=false;a.click('🚩 Wrong');await a.wait(()=>a.has('Sentence hidden and kept for review.'));assert.ok(!a.has('Old English meaning'));

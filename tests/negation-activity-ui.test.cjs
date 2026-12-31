@@ -68,7 +68,7 @@ test('activity notebook failure retains writing, retry and repeated save preserv
     app.click('Save draft');await app.wait(()=>app.has('Draft saved on this device.'));
     const storage=app.snapshot();app.dom.window.close();app=await mount({storage});await open(app);
     assert.equal(app.w.document.querySelector('#draft-my-negation').value,'မသွားဘူး။');
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (2)'));
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (2)'));
     assert.ok(app.has('From guided activity: '+title));assert.ok(app.has('Keep the correction'));
     const entry=[...app.w.document.querySelectorAll('details')].find(el=>el.querySelector('summary')?.textContent==='မသွားဘူး။');
     const revisit=[...entry.querySelectorAll('button')].find(button=>button.textContent==='Revisit lesson →');assert.ok(revisit);revisit.click();
@@ -81,7 +81,7 @@ test('a due adaptive review assembles the same unspaced answer and records indep
   const data=review.record(review.empty(),task,{correct:false,response:'wrong'},now-2*review.DAY);
   const app=await mount({storage:{...baseStorage,'catalyst_review_v1:u1:my':JSON.stringify(data)}});
   try{
-    app.click('◷My Learning');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
+    app.click('Notebook');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
     await app.wait(()=>app.has('Your review sentence')||!!app.w.document.querySelector('[aria-label="Your review sentence"]'));
     await chunks(app,['မ','သွား','ဘူး။']);app.click('Check sentence');await app.wait(()=>app.has('✓ Correct'));
     assert.ok(app.has('Answer: မသွားဘူး။'));const saved=records(app)[taskId];assert.equal(saved.lastAnswer,'မသွားဘူး။');assert.equal(saved.lastResponse,'မသွားဘူး။');assert.equal(saved.retentionCorrect,1);assert.equal(saved.mistake,false);assert.deepEqual(app.errors,[]);
@@ -91,7 +91,7 @@ test('a due adaptive review assembles the same unspaced answer and records indep
 test('prepared account can use the bundled activity and save its notebook entry without content/auth network access',async()=>{
   const indexedDB=new IDBFactory();let app=await mount({indexedDB,storage:baseStorage});
   try{
-    app.click('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed')&&app.has('3 words · saved'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed')&&app.has('3 words · saved'));
     const storage=app.snapshot();app.dom.window.close();
     app=await mount({indexedDB,storage,offline:true,setup(w){
       w.__mockDb.auth.getSession=async()=>{throw Error('No offline auth request');};w.__mockDb.auth.getUser=async()=>{throw Error('No offline auth request');};

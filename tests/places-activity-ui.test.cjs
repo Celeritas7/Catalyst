@@ -23,8 +23,8 @@ test('place activity is discoverable, explains both contexts bilingually and pre
   const old={id:'old',original:olderActivity.draft,meaning:'Keep the original destination question',meaningLanguage:'en',lesson:'wh_question',createdAt:'2026-11-27',corrections:[{text:'Keep this separate note',source:'user-entered',createdAt:'2026-11-27'}]};
   const app=await mount({storage:{...storage,[notebookKey]:JSON.stringify({version:1,entries:[old]})}});
   try{
-    app.click('☀Today');await app.wait(()=>!!link(app));
-    app.click('☰Lessons');await app.wait(()=>app.has('Content coverage')&&!!link(app));
+    app.click('Practise');await app.wait(()=>!!link(app));
+    app.click('Lessons');await app.wait(()=>app.has('Content coverage')&&!!link(app));
     await open(app);assert.ok(app.has('स्वतःच्या अभ्यासाच्या सवयीबद्दल'));assert.ok(app.has('Draft content'));
     assert.equal(app.w.document.querySelector('.activity-panel').textContent.includes('Describing my study habit'),false);
     await step(app,'Notice');assert.ok(app.has('मी यांगूनला जाईन'));assert.ok(app.has('ग्रंथालयात एक मांजर आहे'));
@@ -57,7 +57,7 @@ test('place activity is discoverable, explains both contexts bilingually and pre
     assert.equal(data.entries[0].activityId,'my-location-destination');assert.equal(data.entries[0].lesson,'place_de_ni');assert.equal(data.entries[0].original,trip);assert.equal(data.entries[0].meaning,intended);
     assert.equal(app.button('Complete activity').disabled,true);
     assert.deepEqual(JSON.parse(app.w.localStorage.getItem('catalyst_settings')).activities['my:my-wh-questions'],olderActivity);
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (2)'));
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (2)'));
     const entry=[...app.w.document.querySelectorAll('details')].find(el=>el.querySelector('summary')?.textContent===trip);
     [...entry.querySelectorAll('button')].find(el=>el.textContent==='Revisit lesson →').click();await app.wait(()=>app.w.location.hash==='#place-de-ni'&&!!link(app));
     assert.deepEqual(app.errors,[]);
@@ -71,13 +71,13 @@ test('prepared offline destination review grades the correct marker from its con
   data=review.record(data,destination,{correct:false,response:'မှာ'},Date.now()-2*review.DAY);
   const indexedDB=new IDBFactory();let app=await mount({indexedDB,storage:{...storage,[reviewKey]:JSON.stringify(data)}});
   try{
-    app.click('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
     const saved=app.snapshot();app.dom.window.close();
     app=await mount({indexedDB,storage:saved,offline:true,setup(w){
       w.__mockDb.auth.getSession=async()=>{throw Error('Offline auth');};w.__mockDb.auth.getUser=async()=>{throw Error('Offline auth');};
       w.__mockDb.from=()=>({select(){return this;},limit:async()=>{throw Error('Offline content');}});w.fetch=async()=>{throw Error('Offline');};
     }});
-    app.click('◷My Learning');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
+    app.click('Notebook');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
     await app.wait(()=>app.buttons('ကို').length===1);assert.ok(app.has('तुम्ही यांगूनला जाण्याचे ठरवले आहे.'));assert.ok(app.has('ရန်ကုန်___ သွားမယ်။'));
     app.click('ကို');await app.wait(()=>app.has('✓ Correct'));
     const current=records(app);assert.equal(current[destination.id].lastAnswer,'ကို');assert.equal(current[destination.id].lastOutcome,'correct');

@@ -43,7 +43,7 @@ test('an existing due question keeps its ID/history and receives the separate Ma
   const app=await mount({storage:{...baseStorage,[reviewKey]:JSON.stringify(data)}});
   try{
     assert.deepEqual(JSON.parse(app.w.localStorage.getItem(reviewKey)),data);
-    app.click('◷My Learning');await app.wait(()=>app.has('1 checks due'));
+    app.click('Notebook');await app.wait(()=>app.has('1 checks due'));
     app.click('Review 1 due checks →');await app.wait(()=>app.buttons(meaning).length===1);
     assert.equal(notes(app).length,0);app.click(meaning);await app.wait(()=>app.has('✓ Correct'));
     assert.equal(notes(app).length,1);assert.match(notes(app)[0].textContent,/क्षमता विचारलेली नाही/);

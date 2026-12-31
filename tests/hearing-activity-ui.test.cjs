@@ -22,8 +22,8 @@ test('Japanese hearing explains authored forms bilingually, grades context separ
   const old={id:'old',original:'ここは静かです。',lesson:'',meaning:'हे ठिकाण शांत आहे.',meaningLanguage:'mr',createdAt:'2026-11-27',corrections:[{text:'Keep my separate note',source:'user-entered',createdAt:'2026-11-27'}]};
   const app=await mount({storage:{...storage,[notebookKey]:JSON.stringify({version:1,entries:[old]})}});
   try{
-    app.click('☀Today');await app.wait(()=>!!link(app));
-    app.click('☰Lessons');await app.wait(()=>app.has('Content coverage')&&!!link(app));
+    app.click('Practise');await app.wait(()=>!!link(app));
+    app.click('Lessons');await app.wait(()=>app.has('Content coverage')&&!!link(app));
     await open(app);assert.ok(app.has('Draft content'));assert.ok(app.has('तुम्ही शांत खोलीत आहात'));
     const reading=app.w.document.querySelector('.activity-body .activity-reading');assert.equal(reading.lang,'ja');assert.equal(reading.textContent,'そと から とり の こえ が きこえます');
     await step(app,'Notice');const guides=[...app.w.document.querySelectorAll('.activity-form-guide')];assert.equal(guides.length,2);
@@ -56,7 +56,7 @@ test('Japanese hearing explains authored forms bilingually, grades context separ
     const data=JSON.parse(app.w.localStorage.getItem(notebookKey));assert.equal(data.entries.length,2);assert.deepEqual(data.entries[1],old);
     assert.equal(data.entries[0].activityId,'ja-hearing-possibility');assert.equal(data.entries[0].lesson,'ability');assert.equal(data.entries[0].original,locked);assert.equal(data.entries[0].meaning,intended);
     assert.equal(app.button('Complete activity').disabled,true);
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (2)'));
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (2)'));
     const entry=[...app.w.document.querySelectorAll('details')].find(el=>el.querySelector('summary')?.textContent===locked);
     [...entry.querySelectorAll('button')].find(el=>el.textContent==='Revisit lesson →').click();await app.wait(()=>app.w.location.hash==='#ability'&&!!link(app));
     await open(app);app.w.__changeUser('u2');await app.wait(()=>!!link(app));await open(app);await step(app,'Use');
@@ -73,13 +73,13 @@ test('offline hearing review distinguishes no recording access from inaudibility
   data=review.record(data,password,{correct:false,response:'聞こえません'},Date.now()-2*review.DAY);
   const indexedDB=new IDBFactory();let app=await mount({indexedDB,storage:{...storage,[reviewKey]:JSON.stringify(data)}});
   try{
-    app.click('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('2/2 word sources refreshed'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('2/2 word sources refreshed'));
     const saved=app.snapshot();app.dom.window.close();
     app=await mount({indexedDB,storage:saved,offline:true,setup(w){
       w.__mockDb.auth.getSession=async()=>{throw Error('Offline auth');};w.__mockDb.auth.getUser=async()=>{throw Error('Offline auth');};
       w.__mockDb.from=()=>({select(){return this;},limit:async()=>{throw Error('Offline content');}});w.fetch=async()=>{throw Error('Offline');};
     }});
-    app.click('◷My Learning');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
+    app.click('Notebook');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
     await app.wait(()=>app.buttons('聞けません').length===1);assert.ok(app.has('ध्वनिमुद्रण उघडण्यासाठी पासवर्ड आवश्यक आहे.'));assert.ok(app.has('パスワードがないので、録音が___。'));
     app.click('聞けません');await app.wait(()=>app.has('✓ Correct'));
     const current=records(app);assert.equal(current[password.id].lastAnswer,'聞けません');assert.equal(current[password.id].lastOutcome,'correct');
@@ -104,7 +104,7 @@ test('bundled hearing activity remains available with an older online ability le
     await open(app);assert.ok(app.has('Synthetic older online ability summary'));assert.ok(app.has(birds));
     await step(app,'Notice');assert.ok(app.has('聞こえる → 聞こえます / 聞こえません'));
     app.click('Close activity');await app.wait(()=>!app.w.document.querySelector('.activity-panel'));assert.ok(app.has('Example 1 of 2'));
-    app.click('☰Lessons');await app.wait(()=>app.has('Showing online lessons.'));
+    app.click('Lessons');await app.wait(()=>app.has('Showing online lessons.'));
     const coverage=app.w.document.querySelector('[aria-labelledby="coverage-title"]');
     const metric=label=>[...coverage.querySelectorAll('dl div')].find(el=>el.querySelector('dt')?.textContent===label).querySelector('dd').textContent;
     assert.equal(metric('Examples'),'2');assert.equal(metric('Guided activities'),'7');assert.ok(link(app));assert.deepEqual(app.errors,[]);

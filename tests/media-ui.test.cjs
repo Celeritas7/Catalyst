@@ -25,12 +25,12 @@ async function appFixture({missing=false,staleStatus=false}={}){
 }
 test('compiled audio panel shows missing recordings honestly and keeps text readiness',async()=>{
   const {app}=await appFixture({missing:true});try{
-    app.click('Ready offline');await app.wait(()=>app.has('Recorded lesson audio'));app.click('Check available recordings');await app.wait(()=>app.has('No recorded lesson audio has been published'));assert.ok(app.has('App and text ready offline'));assert.ok(app.has('Recorded audio not downloaded'));assert.equal(app.buttons('Download audio').length,0);assert.deepEqual(app.errors,[]);
+    await app.openOffline('Ready offline');await app.wait(()=>app.has('Recorded lesson audio'));app.click('Check available recordings');await app.wait(()=>app.has('No recorded lesson audio has been published'));assert.ok(app.has('App and text ready offline'));assert.ok(app.has('Recorded audio not downloaded'));assert.equal(app.buttons('Download audio').length,0);assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
 test('compiled audio panel downloads a verified pack, reports size and voice, and previews selective removal',async()=>{
   const {app,manager}=await appFixture({staleStatus:true});try{
-    app.click('Ready offline');await app.wait(()=>app.has('Recorded lesson audio'));app.click('Check available recordings');await app.wait(()=>app.buttons('Download audio').length===1&&app.button('Download audio').disabled===false);app.click('Download audio');await app.wait(()=>app.has('Saved recordings ready offline'));assert.ok(app.has('Synthetic voice'));assert.ok(app.has('1/1 files'));
+    await app.openOffline('Ready offline');await app.wait(()=>app.has('Recorded lesson audio'));app.click('Check available recordings');await app.wait(()=>app.buttons('Download audio').length===1&&app.button('Download audio').disabled===false);app.click('Download audio');await app.wait(()=>app.has('Saved recordings ready offline'));assert.ok(app.has('Synthetic voice'));assert.ok(app.has('1/1 files'));
     app.click('Remove this voice’s audio');await app.wait(()=>app.has('Remove downloaded Burmese female recordings'));app.click('Keep audio');await app.wait(()=>!app.buttons('Keep audio').length);assert.equal((await manager.status('my','f')).activeHealthy,true);
     app.click('Remove this voice’s audio');await app.wait(()=>app.buttons('Remove selected audio').length===1);app.click('Remove selected audio');await app.wait(()=>app.has('Recorded audio not downloaded'));assert.equal((await manager.status('my','f')).activeHealthy,false);assert.ok(app.has('App and text ready offline'));assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
