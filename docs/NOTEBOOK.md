@@ -112,3 +112,12 @@ then compare it with the natural version and see which of your phrase fixes it
 uses. Your latest rewrite of each message is kept on this device (shown as "Last
 time you wrote") and in recovery files, never in the notebook, notebook exports or
 account sync.
+
+## My practice prompts
+
+Below My sentence notebook on the Notebook tab, **My practice prompts** keeps your
+starter messages for practice chats. Add a title, the prompt text and an optional
+"where I am" line (for example "Continue from stage 4."); **Copy** puts the text and
+that line on the clipboard to paste into the chat. Prompts can be edited or removed,
+are included in recovery files, and sync with your account while **Keep my notebook
+in my account** is on (after `sql/catalyst-prompts.sql` has been run once).

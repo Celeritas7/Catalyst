@@ -213,6 +213,10 @@ offline-capable. 8A adds the table, a read-only check and isolated database
 tests; nothing uploads until 8C. This lifts Phase 7's no-schema/no-server rule
 for the notebook only.
 
+8E adds **My practice prompts** on the Notebook tab: editable starter messages for
+practice chats, in recovery files and synced with a second own-account table
+(`sql/catalyst-prompts.sql`) while notebook sync is on.
+
 ## Source review boundaries
 
 The Language_package inventory covered approximately 3,956 files outside quarantine. Fifteen core files were examined; larger files were sampled. The full archive has not been read or linguistically validated. It is private source material, not an authorization to publish those files. Relevant findings: Marathi-supported Japanese comparisons, supporting-word sentence chunks, separate reading/recall directions, and guidance to test sample layouts before expanding. The new conjunction list includes ところで. Chinese-labelled files contain Japanese template material, so filename alone cannot identify content language.

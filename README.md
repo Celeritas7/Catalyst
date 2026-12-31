@@ -106,6 +106,8 @@ sql/catalyst-generation-v2.sql  selected-language metadata and atomic request qu
 sql/catalyst-preflight.sql  read-only backend prerequisite inspection
 sql/catalyst-notebook.sql   own-account notebook table (Phase 8A; run once)
 sql/catalyst-notebook-verify.sql  read-only check for the notebook table
+sql/catalyst-prompts.sql    own-account practice prompts table (Phase 8E; run once)
+sql/catalyst-prompts-verify.sql   read-only check for the prompts table
 sql/catalyst-initial-install.sql  guarded atomic first install; generation paused
 supabase/functions/catalyst-sentence/   Edge Function: core.ts (logic), index.ts (wiring)
 tests/sentence.test.ts     tests for core.ts
