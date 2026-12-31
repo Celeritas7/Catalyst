@@ -178,3 +178,38 @@ mark.gc{background:var(--lit);color:inherit}
 .wc-g{color:var(--grammar);text-underline-offset:.3em;text-decoration-skip-ink:none}
 .wc-n,.word-note,.word-legend{color:var(--muted)}
 .wc-lit{background:var(--lit)}
+
+/* Home: secondary start link */
+.start-alt{display:block;margin-top:10px;min-height:44px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.start-alt:hover{color:var(--ink)}
+
+/* Speaking session (R2) */
+.speak-session{display:flex;flex-direction:column;min-height:calc(100vh - 56px - 76px - 3rem);max-width:40rem;margin:0 auto}
+.speak-top{display:flex;align-items:center;gap:12px}
+.speak-progress{flex:1;margin:0}
+.speak-count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:3rem;text-align:right}
+.speak-body{flex:1;display:flex;flex-direction:column;gap:10px;padding-top:28px}
+.speak-ask{font-size:15px;color:var(--muted)}
+.speak-meaning{font-size:30px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.speak-english{font-size:16px;color:var(--muted)}
+.speak-hint{align-self:flex-start;background:var(--sunken);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+.speak-target{font-size:30px;line-height:2;overflow-wrap:anywhere}
+.speak-target.font-japanese,.speak-target.font-chinese{line-height:1.6}
+.speak-target mark.gc{background:transparent;color:var(--grammar);text-decoration:underline 3px;text-underline-offset:.35em;text-decoration-skip-ink:none;padding:0}
+.speak-reading{font-size:16px;color:var(--muted)}
+.speak-dev{font-size:17px;color:var(--muted);font-family:'Noto Sans Devanagari',sans-serif}
+.speak-session .sentence-audio{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.speak-session .sentence-audio .quiet-btn{flex:1;min-height:48px;font-weight:600}
+.speak-note{font-size:14px;color:var(--muted);background:var(--sunken);border-radius:12px;padding:10px 12px}
+.speak-actions{margin-top:auto;padding:16px 0 8px;display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.speak-actions .big-btn{max-width:none;margin-top:0}
+.speak-actions .speak-ask{text-align:center}
+.speak-secondary{width:100%;min-height:48px;font-weight:600}
+.speak-rate{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.speak-rate button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:16px;font-size:16px;font-weight:700}
+.speak-rate small{font-size:12px;font-weight:500;opacity:.8}
+.speak-done{text-align:center;max-width:32rem;margin:0 auto;padding-top:48px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.speak-done-title{font-size:26px;font-weight:700}
+.speak-done-tally{font-size:18px}
+.speak-done .big-btn{margin-top:24px}
+.speak-wait{color:var(--muted);text-align:center;padding:48px 0}

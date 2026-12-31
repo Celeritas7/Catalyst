@@ -38,7 +38,7 @@ test('Home starts practice in one tap and Me holds theme and Study offline',asyn
   const app=await mount();
   try{
     app.click('Practise');await app.wait(()=>!!q(app,'.start-card'));
-    assert.match(q(app,'.start-card').textContent,/Five quick questions in Burmese/);
+    assert.match(q(app,'.start-card').textContent,/Say 5 Burmese sentences out loud/);
     assert.ok(!q(app,'.offline-launch'),'Study offline is not in the header');
     app.click('Me');await app.wait(()=>app.buttons('Study offline').length===1);
     const dark=qa(app,'[aria-label="Theme"] [role="radio"]').find(b=>b.textContent==='Dark');dark.click();
