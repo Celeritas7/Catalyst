@@ -241,3 +241,23 @@ mark.gc{background:var(--lit);color:inherit}
 @media(min-width:1024px){.speak-sticky{bottom:96px}}
 .lesson-page .pattern-box{padding:16px 18px}
 .lesson-page .pattern-box p{margin-top:8px;font-size:15.5px}
+
+/* Lessons list (R4) */
+.lessons-head .study-title{font-size:26px}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filter-chips::-webkit-scrollbar{display:none}
+.filter-chips button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px;font-weight:600}
+.filter-chips button.selected{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lessons-list{display:grid;gap:18px}
+@media(min-width:900px){.lessons-list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.lessons-group{padding:4px 16px;border-radius:18px}
+.lessons-group-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);padding:14px 0 6px}
+.lessons-group-title span{color:var(--muted);font-weight:600}
+.lessons-group .lesson-link{padding:12px 0;min-height:64px;gap:12px}
+.lessons-group .lesson-link:hover{background:transparent}
+.lessons-group .lesson-link strong{font-size:16px;font-weight:600;line-height:1.35}
+.lessons-group .lesson-link small{font-size:13px;margin-top:2px}
+.lesson-ring{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;border:2px solid var(--line-strong);color:var(--muted)}
+.lesson-ring.done{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.lesson-ring.now{border-color:var(--my);color:var(--my)}
+input[type=search].search-input{min-height:48px;font-size:16px}
