@@ -261,3 +261,18 @@ mark.gc{background:var(--lit);color:inherit}
 .lesson-ring.done{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .lesson-ring.now{border-color:var(--my);color:var(--my)}
 input[type=search].search-input{min-height:48px;font-size:16px}
+
+/* Notebook (R5) */
+.notebook-page{display:flex;flex-direction:column;gap:14px}
+.notebook-page>:empty,.notebook-page>.draft-recovery:not(:has(*)){display:none}
+.notebook-page>*{margin-top:0}
+.notebook-sub{color:var(--muted);font-size:14.5px;margin-top:-6px}
+.notebook-add{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.notebook-add>summary{min-height:56px;display:flex;align-items:center;gap:10px;padding:0 18px;font-weight:700;font-size:16px;color:var(--brand);cursor:pointer;list-style:none}
+.notebook-add>summary::-webkit-details-marker{display:none}
+.notebook-add[open]>summary{border-bottom:1px solid var(--line)}
+.notebook-add-body{padding:2px 18px 18px}
+.notebook-saved,.notebook-backup{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.notebook-saved-title{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.notebook-saved .activity-detail summary{min-height:48px;display:flex;align-items:center;font-size:17px;padding:6px 0}
+.notebook-saved .activity-detail{padding:2px 0}

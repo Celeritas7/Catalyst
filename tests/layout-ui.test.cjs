@@ -74,3 +74,15 @@ test('the sentences tab follows the language being learned',async()=>{
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
+
+test('Notebook opens on saved sentences; the writing form is folded until used',async()=>{
+  const app=await mount();
+  try{
+    app.click('Notebook');await app.wait(()=>app.has('My sentence notebook'));
+    const add=q(app,'.notebook-add');assert.ok(add&&!add.open,'form folded');
+    assert.ok(add.compareDocumentPosition(q(app,'.notebook-saved'))&app.w.Node.DOCUMENT_POSITION_FOLLOWING,'saved list after the add button');
+    assert.ok(q(app,'.notebook-saved').compareDocumentPosition(q(app,'.notebook-backup'))&app.w.Node.DOCUMENT_POSITION_FOLLOWING,'backup last');
+    assert.match(q(app,'.notebook-backup').textContent,/Export notebook/);
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});
