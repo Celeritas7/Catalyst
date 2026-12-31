@@ -1101,7 +1101,7 @@
         {screen==='speak' && <SpeakSession concepts={concepts} settings={settings}/>}
         {screen==='practice' && <Practice concepts={concepts} settings={settings} update={update} onClose={()=>go(null)}/>}
         {screen==='me' && <MePage concepts={concepts} settings={settings} update={update} openSettings={openSettings} openOffline={openOffline}/>}
-        {screen==='learning' && <><SentenceNotebook key={`${settings.targetLanguage}-${settings.meaningLanguage}`} concepts={concepts} settings={settings}/><ReviewQueue concepts={concepts} settings={settings}/><VocabularyPanel settings={settings}/><MyLearning concepts={concepts} settings={settings}/></>}
+        {screen==='learning' && <><SentenceNotebook key={`${settings.targetLanguage}-${settings.meaningLanguage}`} concepts={concepts} settings={settings}/><PracticePrompts settings={settings}/><ReviewQueue concepts={concepts} settings={settings}/><VocabularyPanel settings={settings}/><MyLearning concepts={concepts} settings={settings}/></>}
         {screen==='explore' && <><div className="lessons-head"><h1 className="study-title">Lessons</h1><p className="text-sm text-slate-500 mt-1">{concepts.length} grammar lessons in {LANG[settings.targetLanguage].name}. Tap any lesson to open it.</p></div>
           <input aria-label="Search lessons" type="search" className="search-input w-full" value={q} onChange={e=>setQ(e.target.value)} placeholder="Find a pattern: は, ကို, past…"/>
           <div className="filter-chips" role="group" aria-label="Show lessons">{[['all',`All ${concepts.length}`],['new','Not started'],['tricky','Tricky matches']].map(([k,label])=><button key={k} className={filter===k?'selected':''} aria-pressed={filter===k} onClick={()=>setFilter(k)}>{label}</button>)}</div>
@@ -1260,6 +1260,66 @@
         <p role={state.phase==='error'?'alert':'status'} className="text-sm mt-3 break-words">{state.message}</p>
       </div>;
       return {enabled:!!uid&&enabled,panel};
+    }
+
+    // My practice prompts: the learner's own starter messages for practice chats (js/catalyst-prompts.js).
+    // Editable and removable; per account on this device, in recovery files, and synced with the
+    // account copy while "Keep my notebook in my account" is on.
+    function PracticePrompts({settings}) {
+      const {scope}=React.useContext(ReviewContext),identity=React.useContext(StudyAccountContext),api=window.CatalystPrompts;
+      const lang=settings.targetLanguage,name=LANG[lang].name,key=scope==='loading'?null:api.key(scope);
+      const uid=identity?.owner&&identity.owner.id===scope?scope:null;
+      const read=()=>{if(!key)return {data:api.empty(),error:''};try{return {data:api.parse(localStorage.getItem(key)),error:''};}catch(e){return {data:api.empty(),error:'Your prompts could not be read. They have not been overwritten.'};}};
+      const [state,setState]=useState(read),[form,setForm]=useState(null),[confirm,setConfirm]=useState(null),[status,setStatus]=useState(''),[account,setAccount]=useState(''),[changes,setChanges]=useState(0);
+      const [online,setOnline]=useState(typeof navigator==='undefined'||navigator.onLine!==false);
+      useEffect(()=>{setState(read());setForm(null);setConfirm(null);},[key]);
+      useEffect(()=>{const sync=e=>{if(e.key===key)setState(read());};window.addEventListener('storage',sync);return()=>window.removeEventListener('storage',sync);},[key]);
+      useEffect(()=>{const on=()=>setOnline(true),off=()=>setOnline(false);window.addEventListener('online',on);window.addEventListener('offline',off);return()=>{window.removeEventListener('online',on);window.removeEventListener('offline',off);};},[]);
+      const syncing=!!(sb&&uid&&identity.online&&online&&notebookSyncOn(uid));
+      useEffect(()=>{
+        if(!syncing)return;
+        let alive=true;
+        api.sync({client:sb,storage:localStorage,scope:uid,userId:uid})
+          .then(r=>{if(!alive)return;if(r.downloaded)setState(read());
+            setAccount(r.setup?`In your account: ${count(r.accountPrompts,'prompt','prompts')} (including removed ones).`:'Saved on this device. Your account copy is not set up yet (sql/catalyst-prompts.sql).');})
+          .catch(e=>{if(alive)setAccount(e.message+' Your prompts on this device are kept.');});
+        return()=>{alive=false;};
+      },[syncing,changes,uid]);
+      const commit=(change,message)=>{try{const next=api.commit(localStorage,scope,change);setState({data:next,error:''});setStatus(message);setChanges(c=>c+1);return true;}
+        catch(e){setStatus(e.message==='Invalid practice prompt.'?'Give the prompt a title and some text.':e.message);return false;}};
+      const save=()=>{if(commit(d=>api.save(d,{...form,language:form.onlyThis?lang:''},new Date().toISOString()),form.id?'Prompt updated.':'Prompt saved.'))setForm(null);};
+      const copy=async p=>{
+        const text=api.copyText(p);
+        try{await navigator.clipboard.writeText(text);setStatus(`Copied “${p.title}”. Paste it into your practice chat.`);}
+        catch(e){setStatus('Copy is not available here. Open the prompt with Edit and copy the text by hand.');}
+      };
+      const prompts=api.visible(state.data,lang);
+      const field=(label,k,props)=><label className="block mt-3">{label}{props.rows?<textarea className="search-input block w-full mt-2" value={form[k]} onChange={e=>setForm({...form,[k]:e.target.value})} {...props}/>:<input className="search-input block w-full mt-2" value={form[k]} onChange={e=>setForm({...form,[k]:e.target.value})} {...props}/>}</label>;
+      return <section className="study-panel w-full practice-prompts"><span className="eyebrow">PRACTICE CHATS</span><h2 className="study-title mt-2">My practice prompts</h2>
+        <p className="mt-3">Starter messages for practice chats, such as a conversation partner in another app. Copy one, paste it there, and keep the "where I am" line up to date. {uid&&notebookSyncOn(uid)?'Saved on this device and in your account.':'Saved on this device.'}</p>
+        {state.error&&<p role="alert" className="review-notice">{state.error}</p>}
+        {scope!=='loading'&&!form&&<button className="primary-btn mt-4" disabled={!!state.error} onClick={()=>{setForm({id:null,title:'',body:'',progress:'',onlyThis:true});setConfirm(null);setStatus('');}}>Add a prompt</button>}
+        {form&&<div className="notebook-transfer">
+          <h3 className="font-bold">{form.id?'Edit prompt':'New prompt'}</h3>
+          {field('Title','title',{maxLength:api.MAX_TITLE,placeholder:'Japanese conversation practice'})}
+          {field('Where I am (optional, added when you copy)','progress',{maxLength:api.MAX_PROGRESS,placeholder:'Continue from stage 4.'})}
+          {field('Prompt text','body',{rows:10,maxLength:api.MAX_BODY})}
+          <label className="flex gap-2 items-start mt-3"><input type="checkbox" checked={form.onlyThis} onChange={e=>setForm({...form,onlyThis:e.target.checked})}/><span>Show only when {name} is my learning language</span></label>
+          <div className="notebook-actions mt-4"><button className="primary-btn" disabled={!form.title.trim()||!form.body.trim()} onClick={save}>{form.id?'Save changes':'Save prompt'}</button><button className="quiet-btn" onClick={()=>setForm(null)}>Cancel</button></div>
+        </div>}
+        <p role="status" className="text-sm mt-3 break-words">{status}</p>
+        {!prompts.length&&!form&&scope!=='loading'&&<p className="mt-3 text-slate-500">No prompts yet. Add the message you use to start a practice chat.</p>}
+        {prompts.map(p=><div className="activity-detail" key={p.id}>
+          <div className="notebook-actions"><h3 className="font-bold break-words">{p.title}</h3><span className="text-xs text-slate-500">{p.language?LANG[p.language]?.name||p.language:'All languages'}</span></div>
+          {p.progress&&<p className="mt-2 break-words"><strong>Where I am:</strong> {p.progress}</p>}
+          <p className="text-sm mt-2 whitespace-pre-wrap break-words prompt-preview">{p.body.length>240?p.body.slice(0,240)+'…':p.body}</p>
+          <p className="text-xs text-slate-500 mt-2">Updated {new Date(p.updatedAt).toLocaleString()}</p>
+          <div className="notebook-actions mt-3"><button className="primary-btn" onClick={()=>copy(p)}>Copy</button><button className="quiet-btn" onClick={()=>{setForm({id:p.id,title:p.title,body:p.body,progress:p.progress,onlyThis:!!p.language});setConfirm(null);setStatus('');}}>Edit</button>
+            {confirm===p.id?<><button className="quiet-btn" onClick={()=>{if(commit(d=>api.remove(d,p.id,new Date().toISOString()),`Removed “${p.title}”.`))setConfirm(null);}}>Yes, remove it</button><button className="quiet-btn" onClick={()=>setConfirm(null)}>Keep it</button></>:
+              <button className="quiet-btn" onClick={()=>setConfirm(p.id)}>Remove</button>}</div>
+        </div>)}
+        {account&&<p className="text-xs mt-3 break-words">{account}</p>}
+      </section>;
     }
 
     function SentenceNotebook({concepts,settings}) {
