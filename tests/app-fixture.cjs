@@ -48,11 +48,13 @@ async function mount({storage={},setup,offline=false,indexedDB}={}){
   const wait=async(predicate)=>{for(let i=0;i<200;i++){if(predicate())return;await new Promise(resolve=>setTimeout(resolve,10));}throw new Error('UI condition timed out: '+w.document.body.textContent.slice(-2500));};
   const select=(label,value)=>{const el=[...w.document.querySelectorAll('label')].find(el=>el.textContent.startsWith(label))?.querySelector('select');if(!el)throw new Error('No select '+label);el.value=value;el.dispatchEvent(new w.Event('change',{bubbles:true}));};
   const snapshot=()=>Object.fromEntries(Array.from({length:w.localStorage.length},(_,i)=>{const k=w.localStorage.key(i);return [k,w.localStorage.getItem(k)];}));
-  await wait(()=>buttons('✨ Your words').length===1);
+  await wait(()=>!!w.document.querySelector('[aria-label="Lesson mode"]'));
   w.document.querySelector('[aria-label="Settings"]').click();await wait(()=>has(offline?'Offline study account:':'Signed in as'));
   w.document.querySelector('[aria-label="Close settings"]').click();await wait(()=>!w.document.querySelector('[aria-label="Close settings"]'));
   // Study offline lives on the Me tab. Open it there, then return to the page the test was on; the dialog stays open over it.
   const openOffline=async label=>{const back=w.location.hash;[...w.document.querySelectorAll('nav[aria-label="Main navigation"] button')].find(el=>el.textContent==='Me').click();await wait(()=>buttons(label).length===1);button(label).click();w.location.hash=back;await new Promise(resolve=>setTimeout(resolve,30));};
-  return {w,dom,errors,has,buttons,button,wait,select,snapshot,openOffline,click:label=>button(label).click()};
+  // Sentences, Your words and the quiz sit under a lesson's Speak tab.
+  const lessonMode=async label=>{const sub=()=>[...w.document.querySelectorAll('[aria-label="Speak mode"] button')].find(el=>el.textContent.includes(label));if(!sub()){[...w.document.querySelectorAll('[aria-label="Lesson mode"] button')].find(el=>el.textContent==='Speak').click();await wait(()=>!!sub());}sub().click();await wait(()=>sub()?.getAttribute('aria-current')==='page');};
+  return {w,dom,errors,has,buttons,button,wait,select,snapshot,openOffline,lessonMode,click:label=>button(label).click()};
 }
 module.exports={mount,initialize};

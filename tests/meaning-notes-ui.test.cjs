@@ -19,7 +19,7 @@ test('new meaning and note stay behind reveal/answer, options contain natural me
     assert.equal(app.has('Translation not available in your meaning language yet.'),false);
     app.click('Hide meaning');await app.wait(()=>notes(app).length===0);assert.equal(app.has(meaning),false);
     assert.deepEqual(JSON.parse(app.w.localStorage.getItem('catalyst_settings')).learned,['because']);
-    app.click('02 / Try it yourself →');await app.wait(()=>app.buttons('Start 1 questions →').length===1);
+    await app.lessonMode('Quiz');await app.wait(()=>app.buttons('Start 1 questions →').length===1);
     app.click('Start 1 questions →');await app.wait(()=>app.w.document.querySelectorAll('.answer-btn').length===3);
     assert.equal(notes(app).length,0);
     const options=[...app.w.document.querySelectorAll('.answer-btn')];

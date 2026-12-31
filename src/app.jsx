@@ -664,22 +664,21 @@
       return <div className="example-card"><Example ex={{...ex,e:reveal?(ex.e || (lang==='en'?ex.t:'')):''}} lang={lang} settings={settings} conv={conv} size="lg"/>
         <button className="quiet-btn reveal-btn" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide meaning':'Think of the meaning, then reveal'}</button></div>;
     }
-    function Lesson({concept,langs,settings,conv,onPractice,wide}) {
+    function Lesson({concept,langs,settings,conv,wide}) {
       const [lang,setLang]=useState(langs[0]); const [n,setN]=useState(0); const [reveal,setReveal]=useState(false);
       const active=langs.includes(lang)?lang:langs[0],entry=concept.entries[active];
       const examples=entry?.ex||[],ex=examples[n]||examples[0];
       const pills=<div className="flex gap-2 flex-wrap mt-5">{langs.map(l=><button className={`language-pill ${active===l?'selected':''}`} key={l} onClick={()=>{setLang(l);setN(0);setReveal(false);}}>{LANG[l].name}{l===settings.targetLanguage?' · learning':l===settings.anchor?' · reference':''}</button>)}</div>;
       const pattern=<div className="pattern-box"><div className={`text-2xl font-bold ${LANG[active].font}`}>{entry?.form||'No entry yet'}</div><p className="mt-3 text-slate-600">{entry?.note}</p></div>;
-      const eyebrow=<div className="flex items-center justify-between gap-2"><span className="eyebrow">01 / Explore the pattern</span><span className="text-2xl">{GROUP_ICON[concept.group]}</span></div>;
+      const eyebrow=<div className="flex items-center justify-between gap-2"><span className="eyebrow">The pattern</span></div>;
       // Desktop: the pattern stays on the left while every example sits on the right, each with its own reveal.
-      if (wide) return <div className="study-panel lesson-wide"><div className="lesson-pattern-col">{eyebrow}{pills}{pattern}<button className="primary-btn w-full" onClick={onPractice}>02 / Try it yourself →</button></div>
+      if (wide) return <div className="study-panel lesson-wide"><div className="lesson-pattern-col">{eyebrow}{pills}{pattern}</div>
         <div className="lesson-examples-col"><div className="flex justify-between items-center text-sm text-slate-500"><span>{examples.length} {examples.length===1?'example':'examples'}</span><span>Read · listen · recall</span></div>
           {examples.map((x,k)=><RevealExample key={`${active}:${k}`} ex={x} lang={active} settings={settings} conv={conv}/>)}</div></div>;
       return <div className="study-panel">{eyebrow}{pills}{pattern}
-        {ex && <><div className="flex justify-between items-center text-sm text-slate-500"><span>Example {Math.min(n+1,examples.length)} of {examples.length}</span><span>Read · listen · recall</span></div><Example key={`${active}:${n}`} ex={{...ex,e:reveal?(ex.e || (active==='en'?ex.t:'')):''}} lang={active} settings={settings} conv={conv}/>
+        {ex && <><div className="flex justify-between items-center text-sm text-slate-500"><span>Example {Math.min(n+1,examples.length)} of {examples.length}</span><span>Read · listen · recall</span></div><Example key={`${active}:${n}`} ex={{...ex,e:reveal?(ex.e || (active==='en'?ex.t:'')):''}} lang={active} settings={settings} conv={conv} size="lg"/>
           <button className="quiet-btn w-full mt-2" aria-expanded={reveal} onClick={()=>setReveal(v=>!v)}>{reveal?'Hide meaning':'Think of the meaning, then tap to reveal'}</button>
           <div className="flex gap-3 mt-5"><button className="quiet-btn flex-1" disabled={n===0} onClick={()=>{setN(i=>i-1);setReveal(false);}}>← Previous</button><button className="quiet-btn flex-1" disabled={n>=examples.length-1} onClick={()=>{setN(i=>i+1);setReveal(false);}}>Next example →</button></div></>}
-        <button className="primary-btn w-full mt-5" onClick={onPractice}>02 / Try it yourself →</button>
       </div>;
     }
     // Fixed, hand-written practice sentences (js/catalyst-bank.js). Bundled with the app; no model, quota or database.
@@ -734,22 +733,31 @@
     function ConceptPage({ concept, concepts, settings, update, conv, session, openSettings }) {
       const [pick,setPick]=useState(null); const [chosenMode,setMode]=useState('learn'); const wide=useWide();
       const langs=window.CatalystPreferences.languages(settings);
-      const i=concepts.findIndex(c=>c.id===concept.id),next=concepts[i+1];
+      const i=concepts.findIndex(c=>c.id===concept.id),prev=concepts[i-1],next=concepts[i+1];
       const learned=settings.learned.includes(concept.id);
       const banked=bankFor(concept,settings),bank=langs.includes(banked.lang)?banked.list:[],bankName=LANG[banked.lang]?.name||banked.lang;
-      // If the sentences tab goes away (a language with no bank yet), go back to Learn.
-      const mode=chosenMode==='sentences'&&!bank.length?'learn':chosenMode;
-      const tabs=[['learn','📖 Learn'],...(bank.length?[['sentences',`🗣 ${bankName} sentences (${bank.length})`]]:[]),['practice','🎯 Practice'],['compare','🌏 Compare'],['create','✨ Your words']];
-      const heading=<div className="lesson-heading"><div className="eyebrow">{concept.group} · Lesson {i+1} of {concepts.length}</div><h1 className="study-title mt-2">{concept.title}</h1><p className="text-slate-500 mt-3 max-w-2xl">{concept.summary}</p></div>;
-      const page=<div className="space-y-5">{wide?<div className="lesson-headrow">{heading}<div className="lesson-options"><LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/></div></div>:<>{heading}
-        <LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/></>}<nav className="study-tabs" aria-label="Lesson mode">{tabs.map(([m,label])=><button key={m} className={mode===m?'selected':''} onClick={()=>setMode(m)} aria-current={mode===m?'page':undefined}>{label}</button>)}</nav>
-        {mode==='learn' && <><Lesson concept={concept} langs={langs} settings={settings} conv={conv} wide={wide} onPractice={()=>setMode('practice')}/><WorkGrammarLinks key={`${concept.id}:${settings.targetLanguage}`} concept={concept} settings={settings}/>{bank.length>0&&<button className="lesson-link study-panel bank-teaser" onClick={()=>setMode('sentences')}><span className="lesson-number" aria-hidden="true">🗣</span><span className="flex-1"><strong>{bank.length} more {bankName} sentences for this lesson</strong><small>Built from your KG Chart words · tap to open</small></span><span className="lesson-open">Open ›</span></button>}<ActivityLibrary settings={settings} update={update} conceptId={concept.id}/></>}
-        {mode==='sentences' && <BankSentences key={`${concept.id}:${banked.lang}`} concept={concept} langs={langs} settings={settings} conv={conv} wide={wide}/>}
-        {mode==='practice' && <Practice concepts={concepts} focus={concept.id} settings={settings} update={update} onClose={()=>setMode('learn')}/>}
+      const spoken=useMemo(()=>window.CatalystSpeak.pool(settings.targetLanguage,[concept],window.CatalystBank).length,[concept.id,settings.targetLanguage]);
+      const subs=[...(bank.length?[['sentences',`${bankName} sentences (${bank.length})`]]:[]),['create','Your words'],['practice','Quiz']];
+      const [chosenSub,setSub]=useState(null);
+      const sub=subs.some(([k])=>k===chosenSub)?chosenSub:subs[0][0];
+      // Older links to the sentences, practice or "your words" modes open inside Speak.
+      const mode=['sentences','practice','create'].includes(chosenMode)?'speak':chosenMode;
+      const openSub=k=>{setSub(k);setMode('speak');};
+      const speakLesson=()=>{speakFocus=concept.id;go('speak');};
+      const tabs=[['learn','Learn'],['speak','Speak'],['compare','Compare']];
+      const options=<><LearningState id={concept.id}/><EnglishOption settings={settings} update={update}/></>;
+      const heading=<div className="lesson-heading">{!wide&&<div className="lesson-step"><button className="app-icon-button" aria-label="Previous lesson" disabled={!prev} onClick={()=>prev&&go(prev.id)}><Icon name="back"/></button><span className="eyebrow lesson-where">{concept.group} · Lesson {i+1} of {concepts.length}</span><button className="app-icon-button lesson-next-icon" aria-label="Next lesson" disabled={!next} onClick={()=>next&&go(next.id)}><Icon name="back"/></button></div>}{wide&&<div className="eyebrow">{concept.group} · Lesson {i+1} of {concepts.length}</div>}<h1 className="study-title lesson-title">{concept.title}</h1><p className="lesson-summary">{concept.summary}</p></div>;
+      const page=<div className="lesson-page space-y-5">{wide?<div className="lesson-headrow">{heading}<div className="lesson-options">{options}</div></div>:<>{heading}
+        <details className="lesson-display"><summary>Display and learning state</summary><div className="lesson-display-body">{options}</div></details></>}<nav className="study-tabs lesson-tabs" aria-label="Lesson mode">{tabs.map(([m,label])=><button key={m} className={mode===m?'selected':''} onClick={()=>setMode(m)} aria-current={mode===m?'page':undefined}>{label}</button>)}</nav>
+        {mode==='learn' && <><Lesson concept={concept} langs={langs} settings={settings} conv={conv} wide={wide}/><WorkGrammarLinks key={`${concept.id}:${settings.targetLanguage}`} concept={concept} settings={settings}/>{bank.length>0&&<button className="lesson-link study-panel bank-teaser" onClick={()=>openSub('sentences')}><span className="lesson-number" aria-hidden="true">🗣</span><span className="flex-1"><strong>{bank.length} more {bankName} sentences for this lesson</strong><small>Built from your KG Chart words · tap to open</small></span><span className="lesson-open">Open ›</span></button>}<ActivityLibrary settings={settings} update={update} conceptId={concept.id}/></>}
+        {mode==='speak' && <><nav className="lesson-subtabs" aria-label="Speak mode">{subs.map(([k,label])=><button key={k} className={sub===k?'selected':''} aria-current={sub===k?'page':undefined} onClick={()=>setSub(k)}>{label}</button>)}</nav>
+          {sub==='sentences' && <BankSentences key={`${concept.id}:${banked.lang}`} concept={concept} langs={langs} settings={settings} conv={conv} wide={wide}/>}
+          {sub==='practice' && <Practice concepts={concepts} focus={concept.id} settings={settings} update={update} onClose={()=>setMode('learn')}/>}
+          {sub==='create' && <YourSentences key={`${concept.id}:${session?.user?.id||'guest'}:${settings.targetLanguage}:${settings.meaningLanguage}`} concept={concept} settings={settings} conv={conv} session={session} openSettings={openSettings}/>}</>}
         {mode==='compare' && <><Closeness concept={concept} langs={langs} pick={pick} setPick={setPick}/><div className="flex gap-2">{[['lang','By language'],['sentence','By sentence']].map(([v,label])=><button key={v} className={`language-pill ${settings.view===v?'selected':''}`} onClick={()=>update({view:v})}>{label}</button>)}</div>{settings.view==='sentence'?<SentenceView concept={concept} langs={langs} settings={settings} conv={conv}/>:<div className="grid gap-3 md:grid-cols-2">{langs.map(l=><EntryCard key={l} concept={concept} lang={l} langs={langs} settings={settings} conv={conv} pick={pick} setPick={setPick} anchor={l===settings.anchor}/>)}</div>}</>}
-        {mode==='create' && <YourSentences key={`${concept.id}:${session?.user?.id||'guest'}:${settings.targetLanguage}:${settings.meaningLanguage}`} concept={concept} settings={settings} conv={conv} session={session} openSettings={openSettings}/>}
         <div className="flex flex-wrap gap-3"><button className={`quiet-btn flex-1 ${learned?'text-emerald-700':''}`} onClick={()=>update(s=>({learned:learned?s.learned.filter(x=>x!==concept.id):[...s.learned,concept.id]}))}>{learned?'✓ Learned · tap to undo':'✓ Mark as learned'}</button>{next && <button className="quiet-btn flex-1" onClick={()=>go(next.id)}>Next lesson →</button>}</div>
         <p className="text-xs text-slate-500">Learning progress is saved on this device. Examples await native-speaker review.</p>
+        {spoken>0&&<div className="speak-sticky"><button className="big-btn" onClick={speakLesson}><span aria-hidden="true">▶</span> Speak this pattern · {spoken} {spoken===1?'sentence':'sentences'}</button></div>}
       </div>;
       // Desktop: the lesson list stays beside the lesson so you can move between lessons without going back.
       return wide?<div className="lesson-desktop"><LessonSidebar concepts={concepts} current={concept.id} settings={settings}/><div className="lesson-main">{page}</div></div>:page;
@@ -1027,16 +1035,19 @@
         <p className="text-xs text-slate-500 text-center">Recovery files, downloads and backups are under Study offline.</p>
       </div>;
     }
+    // A lesson's "Speak this pattern" limits the next session to that lesson; Home's button clears it.
+    let speakFocus=null;
     // Redesign R2: see the meaning, say the sentence out loud, check it, rate yourself (js/catalyst-speak.js).
     function SpeakSession({concepts,settings}) {
       const api=window.CatalystSpeak,drill=window.CatalystDrill,{scope}=React.useContext(ReviewContext),lang=settings.targetLanguage,L=LANG[lang];
       const meaningLang=window.CatalystMeanings.language(settings);
-      const items=useMemo(()=>api.pool(lang,concepts,window.CatalystBank),[lang,concepts]);
+      const [focus]=useState(()=>speakFocus),focusConcept=concepts.find(c=>c.id===focus);
+      const items=useMemo(()=>api.pool(lang,focusConcept?[focusConcept]:concepts,window.CatalystBank),[lang,concepts,focusConcept]);
       const read=()=>{if(scope==='loading')return {data:drill.empty(),error:''};try{return {data:drill.parse(localStorage.getItem(drill.key(scope,lang))),error:''};}catch{return {data:drill.empty(),error:'Speaking progress could not be read. It has not been overwritten; export a recovery file under Me → Study offline.'};}};
       const [state,setState]=useState(read),[set,setSet]=useState(null),[index,setIndex]=useState(0),[stage,setStage]=useState('prompt'),[hint,setHint]=useState(false),[tally,setTally]=useState({good:0,almost:0,again:0});
       const begin=()=>{const fresh=read();setState(fresh);setSet(api.choose(items,fresh.data,Date.now()));setIndex(0);setStage('prompt');setHint(false);setTally({good:0,almost:0,again:0});};
       useEffect(()=>{if(!set&&scope!=='loading'&&items.length)begin();},[scope,items.length]);
-      const close=()=>{window.CatalystAudio.stop();go(null);};
+      const close=()=>{window.CatalystAudio.stop();if(focusConcept)go(focusConcept.id);else go(null);};
       const notice=state.error&&<p className="review-notice" role="alert">{state.error}</p>;
       if(!items.length)return <section className="study-panel"><h1 className="study-title">Speaking practice</h1><p className="mt-3">There are no practice sentences for {L.name} yet.</p><button className="quiet-btn mt-4" onClick={close}>Back to Home</button></section>;
       if(!set)return <p role="status" className="speak-wait">Getting your sentences ready…</p>;
@@ -1082,7 +1093,7 @@
       const risky=c=>Object.keys(c.pairNotes||{}).some(k=>k.split('-').every(l=>selected.includes(l))&&c.levels[k]!=='close');
       const list=concepts.filter(c=>(!onlyFalse||risky(c))&&[c.title,c.group,c.summary,...Object.values(c.entries).map(e=>e.form)].join(' ').toLowerCase().includes(q.toLowerCase()));
       return <div className="space-y-6">{['today','explore'].includes(screen)&&<LanguageTabs concepts={concepts} settings={settings} update={update}/>}{screen==='today' && <>
-        <section className={`start-card tint-${settings.targetLanguage}`}><div className="eyebrow start-eyebrow">Speak · about 5 minutes</div><h1 className="start-title">Say 5 {LANG[settings.targetLanguage].name} sentences out loud</h1><p className="start-copy">You see the meaning, say it in {LANG[settings.targetLanguage].name}, then check and listen.</p><button className="big-btn" onClick={()=>go('speak')}><span aria-hidden="true">▶</span> Start speaking</button><button className="start-alt" onClick={()=>go('practice')}>Or answer five quick questions</button></section>
+        <section className={`start-card tint-${settings.targetLanguage}`}><div className="eyebrow start-eyebrow">Speak · about 5 minutes</div><h1 className="start-title">Say 5 {LANG[settings.targetLanguage].name} sentences out loud</h1><p className="start-copy">You see the meaning, say it in {LANG[settings.targetLanguage].name}, then check and listen.</p><button className="big-btn" onClick={()=>{speakFocus=null;go('speak');}}><span aria-hidden="true">▶</span> Start speaking</button><button className="start-alt" onClick={()=>go('practice')}>Or answer five quick questions</button></section>
         <div className="home-tiles"><button className="home-tile" onClick={()=>go('learning')}><span>Due to review</span><strong>{due.length}</strong><small>{mistakes.length} open {mistakes.length===1?'mistake':'mistakes'}</small></button><div className="home-tile"><span>Today</span><strong>{today}<small> / 5</small></strong><small>{p.answers?`${Math.round(p.correct/p.answers*100)}% correct overall`:'No answers yet'}</small></div></div>
         <section className="home-list">{next&&<button className="home-row" disabled={!next} onClick={()=>go(next.id)}><span className={`home-dot dot-${settings.targetLanguage}`} aria-hidden="true"/><span className="flex-1 min-w-0"><strong>{learned===concepts.length&&concepts.length?'Revisit':learned?'Continue':'Start'}: {next.title}</strong><small>Lesson {concepts.indexOf(next)+1} of {concepts.length} · {learned} marked learned</small></span><span className="home-chev" aria-hidden="true">›</span></button>}<button className="home-row" onClick={()=>go('explore')}><span className="home-dot" aria-hidden="true"/><span className="flex-1 min-w-0"><strong>All lessons</strong><small>{concepts.length} grammar lessons</small></span><span className="home-chev" aria-hidden="true">›</span></button></section></>}
         {screen==='today'&&<ActivityLibrary settings={settings} update={update}/>}
@@ -1447,7 +1458,7 @@
           <header className="app-top sticky top-0 z-40">
             <div className="app-header max-w-6xl mx-auto px-4">
               <div className="app-header-brand">
-              {concept||signInPage
+              {signInPage
                 ? <button onClick={() => go(null)} className="app-icon-button" aria-label="Back"><Icon name="back"/></button>
                 : null}
               <button onClick={() => go(null)} className="app-title">Catalyst</button>

@@ -1,17 +1,25 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {mount}=require('./app-fixture.cjs');
 const q=(app,s)=>app.w.document.querySelector(s),qa=(app,s)=>[...app.w.document.querySelectorAll(s)];
-const tab=(app,text)=>qa(app,'[aria-label="Lesson mode"] button').find(b=>b.textContent.includes(text));
+const tab=(app,text)=>qa(app,'[aria-label="Lesson mode"] button, [aria-label="Speak mode"] button').find(b=>b.textContent.includes(text));
 
-test('lesson shows the pattern first and gives the Burmese sentences their own tab',async()=>{
+test('lesson shows the pattern first; Burmese sentences, your words and the quiz sit under Speak',async()=>{
   const app=await mount();
   try{
-    assert.ok(tab(app,'Burmese sentences (3)'),'Burmese sentences tab');
+    assert.deepEqual(qa(app,'[aria-label="Lesson mode"] button').map(b=>b.textContent),['Learn','Speak','Compare']);
     const teaser=q(app,'.bank-teaser');assert.ok(teaser,'pointer card in Learn');
     assert.ok(q(app,'.pattern-box').compareDocumentPosition(teaser)&app.w.Node.DOCUMENT_POSITION_FOLLOWING,'pattern before pointer card');
     assert.ok(!q(app,'[aria-label="More Burmese sentences"]'),'sentences not in Learn');
     teaser.click();await app.wait(()=>!!q(app,'[aria-label="More Burmese sentences"]'));
-    assert.ok(app.has('Sentence 1 of 3'));assert.equal(tab(app,'Burmese sentences').getAttribute('aria-current'),'page');
+    assert.ok(app.has('Sentence 1 of 3'));assert.equal(tab(app,'Burmese sentences (3)').getAttribute('aria-current'),'page');
+    assert.equal(tab(app,'Speak').getAttribute('aria-current'),'page');
+    assert.deepEqual(qa(app,'[aria-label="Speak mode"] button').map(b=>b.textContent),['Burmese sentences (3)','Your words','Quiz']);
+    assert.ok(q(app,'[aria-label="Previous lesson"]').disabled,'first lesson has no previous');
+    q(app,'[aria-label="Next lesson"]').click();await app.wait(()=>app.has('Lesson 2 of 24'));
+    assert.match(q(app,'.speak-sticky').textContent,/Speak this pattern · 3 sentences/);
+    q(app,'.speak-sticky button').click();await app.wait(()=>app.has('Say this in Burmese, out loud'));
+    assert.ok(app.has('1 / 3'),'a lesson session uses only that lesson\'s sentences');
+    app.click('✕');await app.wait(()=>app.has('Lesson 2 of 24'));
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
@@ -54,10 +62,10 @@ test('Home starts practice in one tap and Me holds theme and Study offline',asyn
 test('the sentences tab follows the language being learned',async()=>{
   const app=await mount({storage:{catalyst_settings:JSON.stringify({targetLanguage:'ja',anchor:'mr',meaningLanguage:'mr',showEnglish:false,comparisonLanguages:[]})}});
   try{
-    assert.ok(tab(app,'Japanese sentences (3)'),'Japanese sentences tab');
-    assert.ok(!tab(app,'Burmese sentences'),'no Burmese tab while learning Japanese');
     assert.match(q(app,'.bank-teaser').textContent,/3 more Japanese sentences/);
-    tab(app,'Japanese sentences').click();await app.wait(()=>!!q(app,'[aria-label="More Japanese sentences"]'));
+    await app.lessonMode('Japanese sentences (3)');
+    assert.ok(!tab(app,'Burmese sentences'),'no Burmese tab while learning Japanese');
+    await app.wait(()=>!!q(app,'[aria-label="More Japanese sentences"]'));
     assert.ok(app.has('私は魚を食べます。'),'first Japanese sentence');assert.ok(app.has('Sentence 1 of 3'));
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}

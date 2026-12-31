@@ -9,7 +9,7 @@ test('compiled UI prepares account and learned words, then reopens and saves int
     await app.wait(()=>app.has('3 words · saved'));const storage=app.snapshot();assert.ok(!storage.catalyst_offline_owner_v1.includes('FAKE_TEST_TOKEN'));app.dom.window.close();
     app=await mount({storage,indexedDB,offline:true,setup:w=>{w.__mockDb.auth.getSession=async()=>{throw Error('must not need SDK refresh offline');};w.__mockDb.auth.getUser=async()=>{throw Error('must not verify offline');};}});
     await app.wait(()=>app.has('Offline study: test@example.invalid'));
-    app.click('✨ Your words');await app.wait(()=>app.buttons('Make practice sentence').length===1);assert.ok(app.has('Offline · saved words'));app.click('Make practice sentence');
+    await app.lessonMode('Your words');await app.wait(()=>app.buttons('Make practice sentence').length===1);assert.ok(app.has('Offline · saved words'));app.click('Make practice sentence');
     await app.wait(()=>app.buttons('Save pattern to notebook').length===1);app.click('Save pattern to notebook');await app.wait(()=>app.has('Saved to My Learning'));
     assert.equal(JSON.parse(app.w.localStorage.getItem('catalyst_notebook_v1:u1:my')).entries.length,1);assert.equal(app.w.localStorage.getItem('catalyst_notebook_v1:guest:my'),null);
     app.click('Notebook');await app.wait(()=>app.w.document.querySelector('textarea'));const field=app.w.document.querySelector('textarea');input(app,field,'Offline original');await app.wait(()=>app.has('Recovery draft saved'));
