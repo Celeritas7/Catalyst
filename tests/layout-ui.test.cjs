@@ -31,7 +31,11 @@ test('Lessons tab lists lessons first and one tap switches the learning language
     await app.wait(()=>app.has('Tap any lesson to open it.'));
     const first=qa(app,'.course-card .lesson-link')[0],coverage=q(app,'[aria-labelledby="coverage-title"]');
     assert.ok(first.compareDocumentPosition(coverage)&app.w.Node.DOCUMENT_POSITION_FOLLOWING,'lessons before coverage');
-    assert.match(first.textContent,/Lesson 1/);assert.match(first.textContent,/Open ›/);
+    assert.match(first.textContent,/Lesson 1 · In progress/);
+    assert.deepEqual(qa(app,'[aria-label="Show lessons"] button').map(b=>b.textContent),['All 24','Not started','Tricky matches']);
+    qa(app,'.lessons-group .lesson-link')[0].click();await app.wait(()=>app.has('Lesson 1 of 24'));app.click('Lessons');await app.wait(()=>app.has('Tap any lesson to open it.'));
+    qa(app,'[aria-label="Show lessons"] button')[1].click();await app.wait(()=>!qa(app,'.lessons-group .lesson-link').some(b=>b.textContent.includes('Verb at the end')));
+    assert.ok(qa(app,'.lessons-group .lesson-link').length>0,'other lessons still listed');qa(app,'[aria-label="Show lessons"] button')[0].click();
     const tabs=qa(app,'.lang-tabs .lang-tab');assert.equal(tabs.length,3);
     assert.equal(tabs.find(t=>t.textContent.includes('Burmese')).getAttribute('aria-pressed'),'true');
     tabs.find(t=>t.textContent.includes('Japanese')).click();
