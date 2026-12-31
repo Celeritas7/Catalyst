@@ -1027,6 +1027,50 @@
         <p className="text-xs text-slate-500 text-center">Recovery files, downloads and backups are under Study offline.</p>
       </div>;
     }
+    // Redesign R2: see the meaning, say the sentence out loud, check it, rate yourself (js/catalyst-speak.js).
+    function SpeakSession({concepts,settings}) {
+      const api=window.CatalystSpeak,drill=window.CatalystDrill,{scope}=React.useContext(ReviewContext),lang=settings.targetLanguage,L=LANG[lang];
+      const meaningLang=window.CatalystMeanings.language(settings);
+      const items=useMemo(()=>api.pool(lang,concepts,window.CatalystBank),[lang,concepts]);
+      const read=()=>{if(scope==='loading')return {data:drill.empty(),error:''};try{return {data:drill.parse(localStorage.getItem(drill.key(scope,lang))),error:''};}catch{return {data:drill.empty(),error:'Speaking progress could not be read. It has not been overwritten; export a recovery file under Me → Study offline.'};}};
+      const [state,setState]=useState(read),[set,setSet]=useState(null),[index,setIndex]=useState(0),[stage,setStage]=useState('prompt'),[hint,setHint]=useState(false),[tally,setTally]=useState({good:0,almost:0,again:0});
+      const begin=()=>{const fresh=read();setState(fresh);setSet(api.choose(items,fresh.data,Date.now()));setIndex(0);setStage('prompt');setHint(false);setTally({good:0,almost:0,again:0});};
+      useEffect(()=>{if(!set&&scope!=='loading'&&items.length)begin();},[scope,items.length]);
+      const close=()=>{window.CatalystAudio.stop();go(null);};
+      const notice=state.error&&<p className="review-notice" role="alert">{state.error}</p>;
+      if(!items.length)return <section className="study-panel"><h1 className="study-title">Speaking practice</h1><p className="mt-3">There are no practice sentences for {L.name} yet.</p><button className="quiet-btn mt-4" onClick={close}>Back to Home</button></section>;
+      if(!set)return <p role="status" className="speak-wait">Getting your sentences ready…</p>;
+      const meaningOf=x=>meaningLang==='mr'?(x.mr||window.CatalystMeanings.translate(x.e,'mr')):x.e;
+      const rateIt=rating=>{
+        const item=set[index];
+        if(scope!=='loading'&&!state.error){
+          try{const data=drill.commit(localStorage,scope,lang,d=>api.rate(d,item,rating,Date.now()));setState({data,error:''});}
+          catch(e){setState(s=>({...s,error:'Your rating could not be saved. Earlier progress is kept. '+e.message}));return;}
+        }
+        window.CatalystAudio.stop();setTally(t=>({...t,[rating]:t[rating]+1}));setIndex(i=>i+1);setStage('prompt');setHint(false);
+      };
+      if(index>=set.length)return <section className="speak-done">{notice}<h1 className="speak-done-title">{set.length} sentences spoken</h1><p className="speak-done-tally">{tally.good} Got it · {tally.almost} Almost · {tally.again} Again</p><p className="text-slate-500 mt-2">{tally.again+tally.almost?'The ones you marked Again or Almost come back tomorrow.':'Each sentence comes back after a longer gap.'}</p><button className="big-btn" onClick={begin}>Another 5</button><button className="quiet-btn speak-secondary" onClick={close}>Done</button></section>;
+      const item=set[index],meaning=meaningOf(item),dev=item.dev||(STUDY.includes(lang)?window.CatalystScripts.devanagari(item,lang):'');
+      return <section className="speak-session" aria-label="Speaking practice">
+        <div className="speak-top"><button className="app-icon-button" aria-label="Close speaking practice" onClick={close}>✕</button><div className="progress-track speak-progress" role="progressbar" aria-valuemin={0} aria-valuemax={set.length} aria-valuenow={index}><div style={{width:`${index/set.length*100}%`}}/></div><span className="speak-count">{index+1} / {set.length}</span></div>
+        {notice}
+        {stage==='prompt'?<div className="speak-body">
+          <p className="speak-ask">Say this in {L.name}, out loud</p>
+          <p className="speak-meaning" lang={meaningLang}>{meaning||item.e}</p>
+          {meaningLang!=='en'&&(settings.showEnglish||!meaning)&&item.e&&<p className="speak-english" lang="en">{item.e}</p>}
+          {hint?<p className="speak-hint">Lesson: {item.title}{item.form?` · ${item.form}`:''}</p>:null}
+          <div className="speak-actions"><button className="big-btn" onClick={()=>setStage('check')}>I said it · show the answer</button>{!hint&&<button className="quiet-btn speak-secondary" onClick={()=>setHint(true)}>Show a hint</button>}</div>
+        </div>:<div className="speak-body">
+          <p className="speak-ask" lang={meaningLang}>{meaning||item.e}</p>
+          <p lang={lang} className={`speak-target ${L.font}`}><Highlight text={item.t} parts={item.h}/></p>
+          {item.r&&<p className="speak-reading">{item.r}</p>}
+          {dev&&<p className="speak-dev">{dev}</p>}
+          <SentenceAudio text={item.t} lang={lang}/>
+          <p className="speak-note">From the lesson “{item.title}”. Sentences are drafts awaiting native-speaker review.</p>
+          <div className="speak-actions"><p className="speak-ask">How did it go?</p><div className="speak-rate"><button className="quiet-btn" onClick={()=>rateIt('again')}>Again<small>see it soon</small></button><button className="quiet-btn" onClick={()=>rateIt('almost')}>Almost<small>small slip</small></button><button className="primary-btn" onClick={()=>rateIt('good')}>Got it<small>next one</small></button></div></div>
+        </div>}
+      </section>;
+    }
     function Home({concepts,settings,update,screen,source,openSettings,openOffline}) {
       const [q,setQ]=useState('');
       const [onlyFalse,setOnlyFalse]=useState(false);
@@ -1038,10 +1082,11 @@
       const risky=c=>Object.keys(c.pairNotes||{}).some(k=>k.split('-').every(l=>selected.includes(l))&&c.levels[k]!=='close');
       const list=concepts.filter(c=>(!onlyFalse||risky(c))&&[c.title,c.group,c.summary,...Object.values(c.entries).map(e=>e.form)].join(' ').toLowerCase().includes(q.toLowerCase()));
       return <div className="space-y-6">{['today','explore'].includes(screen)&&<LanguageTabs concepts={concepts} settings={settings} update={update}/>}{screen==='today' && <>
-        <section className={`start-card tint-${settings.targetLanguage}`}><div className="eyebrow start-eyebrow">Practise · about 5 minutes</div><h1 className="start-title">Five quick questions in {LANG[settings.targetLanguage].name}</h1><p className="start-copy">Recall a meaning, recognise a form or compare languages. Due checks and mistakes come first.</p><button className="big-btn" onClick={()=>go('practice')}><span aria-hidden="true">▶</span> Start practice</button></section>
+        <section className={`start-card tint-${settings.targetLanguage}`}><div className="eyebrow start-eyebrow">Speak · about 5 minutes</div><h1 className="start-title">Say 5 {LANG[settings.targetLanguage].name} sentences out loud</h1><p className="start-copy">You see the meaning, say it in {LANG[settings.targetLanguage].name}, then check and listen.</p><button className="big-btn" onClick={()=>go('speak')}><span aria-hidden="true">▶</span> Start speaking</button><button className="start-alt" onClick={()=>go('practice')}>Or answer five quick questions</button></section>
         <div className="home-tiles"><button className="home-tile" onClick={()=>go('learning')}><span>Due to review</span><strong>{due.length}</strong><small>{mistakes.length} open {mistakes.length===1?'mistake':'mistakes'}</small></button><div className="home-tile"><span>Today</span><strong>{today}<small> / 5</small></strong><small>{p.answers?`${Math.round(p.correct/p.answers*100)}% correct overall`:'No answers yet'}</small></div></div>
         <section className="home-list">{next&&<button className="home-row" disabled={!next} onClick={()=>go(next.id)}><span className={`home-dot dot-${settings.targetLanguage}`} aria-hidden="true"/><span className="flex-1 min-w-0"><strong>{learned===concepts.length&&concepts.length?'Revisit':learned?'Continue':'Start'}: {next.title}</strong><small>Lesson {concepts.indexOf(next)+1} of {concepts.length} · {learned} marked learned</small></span><span className="home-chev" aria-hidden="true">›</span></button>}<button className="home-row" onClick={()=>go('explore')}><span className="home-dot" aria-hidden="true"/><span className="flex-1 min-w-0"><strong>All lessons</strong><small>{concepts.length} grammar lessons</small></span><span className="home-chev" aria-hidden="true">›</span></button></section></>}
         {screen==='today'&&<ActivityLibrary settings={settings} update={update}/>}
+        {screen==='speak' && <SpeakSession concepts={concepts} settings={settings}/>}
         {screen==='practice' && <Practice concepts={concepts} settings={settings} update={update} onClose={()=>go(null)}/>}
         {screen==='me' && <MePage concepts={concepts} settings={settings} update={update} openSettings={openSettings} openOffline={openOffline}/>}
         {screen==='learning' && <><SentenceNotebook key={`${settings.targetLanguage}-${settings.meaningLanguage}`} concepts={concepts} settings={settings}/><ReviewQueue concepts={concepts} settings={settings}/><VocabularyPanel settings={settings}/><MyLearning concepts={concepts} settings={settings}/></>}
@@ -1394,7 +1439,7 @@
       const concept = concepts.find(c => c.id === id);
       const signInPage = id === 'sign_in';
       useEffect(()=>()=>window.CatalystAudio.stop(),[id,settings.targetLanguage]);
-      const screen = ['explore','practice','learning','me'].includes(id) ? id : 'today';
+      const screen = ['explore','practice','learning','me','speak'].includes(id) ? id : 'today';
       useTheme(settings.theme);
       useEffect(() => { if (concept && settings.lastConcept !== concept.id) update({lastConcept:concept.id}); }, [concept?.id]);
       return (
@@ -1424,7 +1469,7 @@
               ? <ConceptPage key={`${concept.id}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concept={concept} concepts={concepts} settings={settings} update={update} conv={conv} session={session} openSettings={() => setSheet(true)} />
               : <Home key={`${screen}-${settings.targetLanguage}-${settings.meaningLanguage}-${settings.anchor}-${settings.comparisonLanguages.join('-')}`} concepts={concepts} settings={settings} update={update} screen={screen} source={source} openSettings={() => setSheet(true)} openOffline={()=>setOfflinePanel(true)} />}
           </main>
-          <nav className="app-navigation" aria-label="Main navigation">{[['today','Practise','home'],['explore','Lessons','lessons'],['learning','Notebook','notebook'],['me','Me','me']].map(([key,label,icon])=><button key={key} aria-current={!concept && !signInPage && (screen===key||key==='today'&&screen==='practice')?'page':undefined} onClick={()=>go(key==='today'?null:key)}><span className="nav-icon"><Icon name={icon}/></span>{label}</button>)}</nav>
+          <nav className="app-navigation" aria-label="Main navigation">{[['today','Practise','home'],['explore','Lessons','lessons'],['learning','Notebook','notebook'],['me','Me','me']].map(([key,label,icon])=><button key={key} aria-current={!concept && !signInPage && (screen===key||key==='today'&&(screen==='practice'||screen==='speak'))?'page':undefined} onClick={()=>go(key==='today'?null:key)}><span className="nav-icon"><Icon name={icon}/></span>{label}</button>)}</nav>
           <NotebookBackgroundSync language={settings.targetLanguage}/>
           {offlinePanel&&<OfflinePanel key={scope} scope={scope} language={settings.targetLanguage} onClose={()=>setOfflinePanel(false)}/>}
           {offline.locked&&ReactDOM.createPortal(<div className="update-lock" role="status">Checking open Catalyst tabs before updating…</div>,document.body)}
