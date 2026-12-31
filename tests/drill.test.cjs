@@ -116,7 +116,7 @@ test('Practice: a set of 10 with reveal, compare, Again/Good; notebook unchanged
   const stored=JSON.stringify(notebook());
   const app=await mount({storage:{[jaNotebook]:stored},setup:japanese});
   try{
-    app.click('✦Practice');await app.wait(()=>app.has('Say it naturally'));
+    app.w.location.hash='practice';await app.wait(()=>app.has('Say it naturally'));
     const requestsBefore=app.w.__qa.requests.length;
     modeCard(app).click();
     await app.wait(()=>app.has('0 due · 12 not seen yet · 12 phrases'));
@@ -147,7 +147,7 @@ test('Practice: early practice is not recorded; other languages show no drill',a
   const progress=JSON.stringify(data);
   const app=await mount({storage:{[jaNotebook]:JSON.stringify(nb),[jaDrill]:progress},setup:japanese});
   try{
-    app.click('✦Practice');await app.wait(()=>app.has('Say it naturally'));
+    app.w.location.hash='practice';await app.wait(()=>app.has('Say it naturally'));
     modeCard(app).click();
     await app.wait(()=>app.has('Nothing is due.'));
     app.click('Practise 2 early');await app.wait(()=>app.has('EARLY PRACTICE · 1 / 2'));
@@ -156,5 +156,5 @@ test('Practice: early practice is not recorded; other languages show no drill',a
     assert.equal(app.w.localStorage.getItem(jaDrill),progress,'early marks are not saved');
   }finally{app.w.close();}
   const my=await mount({storage:{'catalyst_notebook_v1:u1:my':JSON.stringify(notebook())}});
-  try{my.click('✦Practice');await my.wait(()=>my.has('Make it stick.'));assert.ok(!my.has('Say it naturally'));}finally{my.w.close();}
+  try{my.w.location.hash='practice';await my.wait(()=>my.has('Make it stick.'));assert.ok(!my.has('Say it naturally'));}finally{my.w.close();}
 });

@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {mount}=require('./app-fixture.cjs');
 function input(app,element,value){Object.getOwnPropertyDescriptor(app.w.HTMLTextAreaElement.prototype,'value').set.call(element,value);element.dispatchEvent(new app.w.Event('input',{bubbles:true}));}
-async function notebook(app){app.click('◷My Learning');await app.wait(()=>app.has('My sentence notebook'));return [...app.w.document.querySelectorAll('textarea')];}
+async function notebook(app){app.click('Notebook');await app.wait(()=>app.has('My sentence notebook'));return [...app.w.document.querySelectorAll('textarea')];}
 
 test('mounted notebook recovers original, meaning and correction drafts after reload without saving a duplicate original',async()=>{
   const saved={version:1,entries:[{id:'old',original:'Saved original',meaning:'Saved meaning',meaningLanguage:'mr',lesson:'',createdAt:'2026-11-24',corrections:[]}]};
@@ -26,14 +26,14 @@ test('mounted draft save failure remains visible and settings corruption cannot 
     app.w.localStorage.setItem('catalyst_settings','{damaged');app.w.dispatchEvent(new app.w.StorageEvent('storage',{key:'catalyst_settings'}));await app.wait(()=>app.has('Settings or history could not be read'));
     assert.equal(app.w.document.querySelector('textarea').value,'Keep this text','A bad settings event must not remount and hide unfinished writing');
     app.click('Retry settings');await app.wait(()=>app.has('Settings or history could not be read'));assert.equal(app.w.localStorage.getItem('catalyst_settings'),'{damaged');
-    app.click('Study offline');await app.wait(()=>app.has('Protect your saved work'));app.click('Preview recovery export');await app.wait(()=>app.buttons('Download recovery file').length===1);assert.equal(app.w.localStorage.getItem('catalyst_settings'),'{damaged');assert.deepEqual(app.errors,[]);
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Protect your saved work'));app.click('Preview recovery export');await app.wait(()=>app.buttons('Download recovery file').length===1);assert.equal(app.w.localStorage.getItem('catalyst_settings'),'{damaged');assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
 
 test('offline status report excludes private data and offers manual copy when clipboard fails',async()=>{
   const app=await mount();
   try{
-    app.click('Study offline');await app.wait(()=>app.has('Share offline status'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Share offline status'));
     const before=app.snapshot(),requests=app.w.__qa.requests.length;
     app.click('Preview status report');
     await app.wait(()=>app.w.document.querySelector('.offline-status-report'));
@@ -60,7 +60,7 @@ test('ready status remains distinct from device acceptance and refreshes a chang
     const build='a'.repeat(20),next='b'.repeat(20);
     let state={supported:true,appBuild:build,controlled:true,persisted:true,phase:'ready',active:{workerBuild:build,activeBuild:build},candidate:{candidateBuild:build,totalBytes:100,bytes:100,files:2,totalFiles:2}};
     app.w.CatalystOffline={subscribe:()=>()=>{},getSnapshot:()=>state,open:()=>{},ready:()=>state.active.workerBuild===state.appBuild};
-    app.click('Study offline');await app.wait(()=>app.has('Share offline status'));
+    await app.openOffline('Ready offline');await app.wait(()=>app.has('Share offline status'));
     app.click('Preview status report');await app.wait(()=>app.w.document.querySelector('.offline-status-report'));
     assert.match(app.w.document.querySelector('.offline-status-report').value,/App and text ready: yes/);
     assert.match(app.w.document.querySelector('.offline-status-report').value,/Candidate bytes remaining: 0/);
@@ -68,7 +68,7 @@ test('ready status remains distinct from device acceptance and refreshes a chang
     app.w.document.querySelector('[aria-label="Close offline settings"]').click();
     await app.wait(()=>!app.w.document.querySelector('[role="dialog"]'));
     state={...state,active:{workerBuild:next,activeBuild:next},candidate:null};
-    app.click('Ready offline');await app.wait(()=>app.has('Share offline status'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Share offline status'));
     app.click('Preview status report');await app.wait(()=>app.w.document.querySelector('.offline-status-report'));
     const report=app.w.document.querySelector('.offline-status-report').value;
     assert.match(report,/App and text ready: no/);assert.match(report,/Candidate bytes remaining: unknown/);

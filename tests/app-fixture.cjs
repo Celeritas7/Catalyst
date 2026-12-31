@@ -51,6 +51,8 @@ async function mount({storage={},setup,offline=false,indexedDB}={}){
   await wait(()=>buttons('✨ Your words').length===1);
   w.document.querySelector('[aria-label="Settings"]').click();await wait(()=>has(offline?'Offline study account:':'Signed in as'));
   w.document.querySelector('[aria-label="Close settings"]').click();await wait(()=>!w.document.querySelector('[aria-label="Close settings"]'));
-  return {w,dom,errors,has,buttons,button,wait,select,snapshot,click:label=>button(label).click()};
+  // Study offline lives on the Me tab. Open it there, then return to the page the test was on; the dialog stays open over it.
+  const openOffline=async label=>{const back=w.location.hash;[...w.document.querySelectorAll('nav[aria-label="Main navigation"] button')].find(el=>el.textContent==='Me').click();await wait(()=>buttons(label).length===1);button(label).click();w.location.hash=back;await new Promise(resolve=>setTimeout(resolve,30));};
+  return {w,dom,errors,has,buttons,button,wait,select,snapshot,openOffline,click:label=>button(label).click()};
 }
 module.exports={mount,initialize};

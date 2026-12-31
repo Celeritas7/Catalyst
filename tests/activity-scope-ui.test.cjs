@@ -112,7 +112,7 @@ test('meaning-language switches retain their own writing and meanings without re
 test('prepared account reopens its saved activity offline and recovery preview includes the new activity record',async()=>{
   const indexedDB=new IDBFactory();let app=await mount({indexedDB});
   try{
-    app.click('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
     app.w.document.querySelector('[aria-label="Close offline settings"]').click();await app.wait(()=>!app.w.document.querySelector('[aria-label="Close offline settings"]'));
     await open(app);await use(app);input(app,app.w.document.querySelector(draftId),'Keep for offline study');input(app,app.w.document.querySelector('.notebook-transfer textarea'),'Meaning kept offline');app.click('Save draft');await app.wait(()=>app.has('Draft saved on this device.'));
     const storage=app.snapshot();app.dom.window.close();app=await mount({indexedDB,storage,offline:true,setup(w){
@@ -120,7 +120,7 @@ test('prepared account reopens its saved activity offline and recovery preview i
       w.__mockDb.from=()=>({select(){return this;},limit:async()=>{throw Error('Offline content');}});w.fetch=async()=>{throw Error('Offline');};
     }});
     await open(app);assert.equal(app.w.document.querySelector(draftId).value,'Keep for offline study');assert.equal(app.w.document.querySelector('.notebook-transfer textarea').value,'Meaning kept offline');
-    app.click('Study offline');await app.wait(()=>app.has('Protect your saved work'));app.click('Preview recovery export');await app.wait(()=>app.has('1 activity sets'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Protect your saved work'));app.click('Preview recovery export');await app.wait(()=>app.has('1 activity sets'));
     const exported=app.w.CatalystSafety.exportRecovery(app.w.localStorage,'u1',{device:false});assert.equal(exported.records.filter(r=>r.type==='activity').length,1);
     assert.equal(app.w.localStorage.getItem('catalyst_activity_v1:guest:my'),null);assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}

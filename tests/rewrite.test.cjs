@@ -111,7 +111,7 @@ test('Practice: a set of 5 with rewrite, side-by-side reveal, phrase ticks and A
   const stored=JSON.stringify(notebook());
   const app=await mount({storage:{[jaNotebook]:stored},setup:japanese});
   try{
-    app.click('✦Practice');await app.wait(()=>app.has('Rewrite a message'));
+    app.w.location.hash='practice';await app.wait(()=>app.has('Rewrite a message'));
     assert.ok(app.has('Say it naturally'));
     const requestsBefore=app.w.__qa.requests.length;
     modeCard(app,'Rewrite a message').click();
@@ -149,7 +149,7 @@ test('Practice: last rewrite is shown; early practice keeps the rewrite but save
   const old=JSON.stringify(d.keepRewrite(d.emptyRewrites(),msg,'前回の見本の書き直し',Date.now()-3*DAY));
   const app=await mount({storage:{[jaNotebook]:JSON.stringify(nb),[jaDrill]:progress,[jaRewrite]:old},setup:japanese});
   try{
-    app.click('✦Practice');await app.wait(()=>app.has('Rewrite a message'));
+    app.w.location.hash='practice';await app.wait(()=>app.has('Rewrite a message'));
     modeCard(app,'Rewrite a message').click();
     await app.wait(()=>app.has('Nothing is due.'));
     app.click('Practise 1 early');await app.wait(()=>app.has('EARLY PRACTICE · 1 / 1'));
@@ -162,5 +162,5 @@ test('Practice: last rewrite is shown; early practice keeps the rewrite but save
   }finally{app.w.close();}
   const phrasesOnly={version:1,entries:notebook().entries.slice(0,2)};
   const p=await mount({storage:{[jaNotebook]:JSON.stringify(phrasesOnly)},setup:japanese});
-  try{p.click('✦Practice');await p.wait(()=>p.has('Say it naturally'));assert.ok(!p.has('Rewrite a message'));}finally{p.w.close();}
+  try{p.w.location.hash='practice';await p.wait(()=>p.has('Say it naturally'));assert.ok(!p.has('Rewrite a message'));}finally{p.w.close();}
 });

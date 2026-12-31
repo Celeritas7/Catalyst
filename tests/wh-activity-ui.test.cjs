@@ -46,7 +46,7 @@ test('information activity keeps bilingual meanings, assistance, intentions and 
     assert.equal(data.entries[0].activityId,'my-wh-questions');assert.equal(data.entries[0].lesson,'wh_question');assert.equal(data.entries[0].original,destination);assert.equal(data.entries[0].meaning,intended);
     assert.equal(app.button('Complete activity').disabled,true);
     assert.deepEqual(JSON.parse(app.w.localStorage.getItem('catalyst_settings')).activities['my:my-yes-no'],olderActivity);
-    app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (2)'));
+    app.click('Notebook');await app.wait(()=>app.has('Saved sentences (2)'));
     const entry=[...app.w.document.querySelectorAll('details')].find(el=>el.querySelector('summary')?.textContent===destination);
     [...entry.querySelectorAll('button')].find(el=>el.textContent==='Revisit lesson →').click();await app.wait(()=>app.w.location.hash==='#wh-question'&&!!link(app));
     assert.deepEqual(app.errors,[]);
@@ -60,13 +60,13 @@ test('prepared offline review shows the planned destination context and a reveal
   data=review.record(data,task,{correct:false,response:food},Date.now()-2*review.DAY);
   const indexedDB=new IDBFactory();let app=await mount({indexedDB,storage:{...storage,[reviewKey]:JSON.stringify(data)}});
   try{
-    app.click('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
+    await app.openOffline('Study offline');await app.wait(()=>app.has('Your account and words'));app.click('Prepare this account for offline study');await app.wait(()=>app.has('3/3 word sources refreshed'));
     const saved=app.snapshot();app.dom.window.close();
     app=await mount({indexedDB,storage:saved,offline:true,setup(w){
       w.__mockDb.auth.getSession=async()=>{throw Error('Offline auth');};w.__mockDb.auth.getUser=async()=>{throw Error('Offline auth');};
       w.__mockDb.from=()=>({select(){return this;},limit:async()=>{throw Error('Offline content');}});w.fetch=async()=>{throw Error('Offline');};
     }});
-    app.click('◷My Learning');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
+    app.click('Notebook');await app.wait(()=>app.has('1 checks due'));app.click('Review 1 due checks →');
     await app.wait(()=>app.buttons(destination).length===1);assert.ok(app.has('मित्र बाहेर जाण्याचे ठरवत आहे.'));
     app.click('Reveal answer');await app.wait(()=>app.has('Answer revealed · assisted practice'));
     const current=records(app);assert.equal(current[task.id].lastAnswer,destination);assert.equal(current[task.id].lastOutcome,'revealed');

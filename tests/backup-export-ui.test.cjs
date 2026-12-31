@@ -11,7 +11,7 @@ function downloads(w){
   const read=blob=>new Promise((resolve,reject)=>{const r=new w.FileReader();r.onload=()=>resolve(JSON.parse(r.result));r.onerror=reject;r.readAsText(blob);});
   return {blobs,clicks,revoked,timers,read,fail:value=>{fail=value;}};
 }
-async function notebook(app){app.click('◷My Learning');await app.wait(()=>app.has('Saved sentences (1)'));}
+async function notebook(app){app.click('Notebook');await app.wait(()=>app.has('Saved sentences (1)'));}
 
 test('notebook export retries failures, reads current saved notes, and gives distinct backup names without altering writing',async()=>{
  const app=await mount({storage:{[key]:JSON.stringify(saved)}});
@@ -46,7 +46,7 @@ test('unreadable notebook is not exported from an outdated rendered copy',async(
 test('recovery download failure preserves preview and cleanup permits retry without including credentials',async()=>{
  const app=await mount({storage:{[key]:JSON.stringify(saved)}});
  try{
-  const d=downloads(app.w);app.click('Study offline');await app.wait(()=>app.has('Protect your saved work'));
+  const d=downloads(app.w);await app.openOffline('Study offline');await app.wait(()=>app.has('Protect your saved work'));
   app.click('Preview recovery export');await app.wait(()=>app.buttons('Download recovery file').length===1);
   const before=app.snapshot();const click=app.w.HTMLAnchorElement.prototype.click;
   app.w.HTMLAnchorElement.prototype.click=function(){throw Error('Download blocked');};

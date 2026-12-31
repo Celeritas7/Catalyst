@@ -16,7 +16,7 @@ test('lesson shows the pattern first and gives the Burmese sentences their own t
   }finally{app.dom.window.close();}
 });
 
-test('Lessons tab lists lessons first and the language chip opens a short list',async()=>{
+test('Lessons tab lists lessons first and one tap switches the learning language',async()=>{
   const app=await mount();
   try{
     qa(app,'nav[aria-label="Main navigation"] button').find(b=>b.textContent.includes('Lessons')).click();
@@ -24,13 +24,29 @@ test('Lessons tab lists lessons first and the language chip opens a short list',
     const first=qa(app,'.course-card .lesson-link')[0],coverage=q(app,'[aria-labelledby="coverage-title"]');
     assert.ok(first.compareDocumentPosition(coverage)&app.w.Node.DOCUMENT_POSITION_FOLLOWING,'lessons before coverage');
     assert.match(first.textContent,/Lesson 1/);assert.match(first.textContent,/Open ›/);
-    const chip=q(app,'.lang-chip');assert.match(chip.textContent,/Burmese/);assert.ok(!q(app,'.lang-menu'));
-    chip.click();await app.wait(()=>!!q(app,'.lang-menu'));
-    const options=qa(app,'.lang-menu [role="option"]');assert.equal(options.length,3);
-    options.find(o=>o.textContent.includes('Japanese')).click();
+    const tabs=qa(app,'.lang-tabs .lang-tab');assert.equal(tabs.length,3);
+    assert.equal(tabs.find(t=>t.textContent.includes('Burmese')).getAttribute('aria-pressed'),'true');
+    tabs.find(t=>t.textContent.includes('Japanese')).click();
     await app.wait(()=>JSON.parse(app.w.localStorage.getItem('catalyst_settings')).targetLanguage==='ja');
-    await app.wait(()=>q(app,'.lang-chip')?.textContent.includes('Japanese')&&!q(app,'.lang-menu'));
-    q(app,'.header-language').click();await app.wait(()=>!!q(app,'[aria-label="Close settings"]'));
+    await app.wait(()=>q(app,'.lang-tab.lang-ja')?.getAttribute('aria-pressed')==='true');
+    assert.ok(app.has('24 grammar lessons in Japanese')||app.has('grammar lessons in Japanese'));
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});
+
+test('Home starts practice in one tap and Me holds theme and Study offline',async()=>{
+  const app=await mount();
+  try{
+    app.click('Practise');await app.wait(()=>!!q(app,'.start-card'));
+    assert.match(q(app,'.start-card').textContent,/Five quick questions in Burmese/);
+    assert.ok(!q(app,'.offline-launch'),'Study offline is not in the header');
+    app.click('Me');await app.wait(()=>app.buttons('Study offline').length===1);
+    const dark=qa(app,'[aria-label="Theme"] [role="radio"]').find(b=>b.textContent==='Dark');dark.click();
+    await app.wait(()=>JSON.parse(app.w.localStorage.getItem('catalyst_settings')).theme==='dark');
+    await app.wait(()=>app.w.document.documentElement.dataset.theme==='dark');
+    qa(app,'[aria-label="Theme"] [role="radio"]').find(b=>b.textContent==='Auto').click();
+    await app.wait(()=>!app.w.document.documentElement.dataset.theme);
+    app.click('Languages and display');await app.wait(()=>!!q(app,'[aria-label="Close settings"]'));
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });

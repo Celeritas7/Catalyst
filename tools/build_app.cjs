@@ -80,7 +80,7 @@ async function build(config = JSON.parse(text('release-config.json'))) {
   const tailwindConfig = require('../tailwind.config.cjs');
   const result = await postcss([tailwind({...tailwindConfig, content: tailwindConfig.content.map(file => path.join(ROOT, file))})])
     .process('@tailwind base;\n@tailwind components;\n@tailwind utilities;', {from: undefined});
-  const styles = asset('styles.css', fontCSS + '\n' + result.css + '\n' + text('src/base.css') + '\n' + text('js/study.css') + '\n' + text('src/offline.css'), 'style');
+  const styles = asset('styles.css', fontCSS + '\n' + result.css + '\n' + text('src/base.css') + '\n' + text('js/study.css') + '\n' + text('src/offline.css') + '\n' + text('src/theme.css'), 'style');
 
   const dataContext={window:{}};require('node:vm').runInNewContext(text('js/catalyst-data.js'),dataContext);
   const audio={version:1,languages:{}};

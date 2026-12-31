@@ -102,7 +102,7 @@ test('actual SDK and compiled release start at a nested path without external bo
       assert.match(w.CatalystScripts.devanagari({r:'nǐ hǎo'}, 'zh'), /[\u0900-\u097f]/);
       assert.equal(resources.length, 3); // local stylesheet, runtime, compiled UI
       assert.ok(requests.every(url => url.startsWith('https://') && !/unpkg|tailwind|googleapis|language-utils/.test(url)));
-      const learning = [...w.document.querySelectorAll('nav button')].find(button => button.textContent.includes('My Learning'));
+      const learning = [...w.document.querySelectorAll('nav button')].find(button => button.textContent.includes('Notebook'));
       learning.click();
       await wait(() => w.document.body.textContent.includes('Saved sentences (1)'));
       assert.ok(w.document.body.textContent.includes('Keep this correction'));
