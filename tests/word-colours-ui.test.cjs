@@ -55,7 +55,7 @@ test('desktop shows the lesson list beside the lesson and every example beside t
     cards[0].querySelector('.reveal-btn').click();
     await app.wait(()=>cards[0].textContent.includes('सफरचंद'));
     assert.ok(!cards[1].querySelector('[lang="mr"]'),'each example reveals on its own');
-    tab(app,'Burmese sentences').click();
+    await app.lessonMode('Burmese sentences');
     await app.wait(()=>!!q(app,'.bank-grid'));
     assert.equal(qa(app,'.bank-grid .example-card').length,3);
     lessons[1].click();

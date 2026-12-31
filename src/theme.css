@@ -213,3 +213,31 @@ mark.gc{background:var(--lit);color:inherit}
 .speak-done-tally{font-size:18px}
 .speak-done .big-btn{margin-top:24px}
 .speak-wait{color:var(--muted);text-align:center;padding:48px 0}
+
+/* Lesson page (R3) */
+.lesson-step{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -8px 4px}
+.lesson-where{flex:1;text-align:center;font-size:12.5px}
+.lesson-next-icon .ui-icon{transform:scaleX(-1)}
+.lesson-step .app-icon-button:disabled{opacity:.3}
+.lesson-title{font-size:27px;line-height:1.2;margin-top:2px}
+.lesson-summary{color:var(--muted);margin-top:8px;font-size:16px;max-width:42rem}
+.lesson-display{border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.lesson-display summary{min-height:48px;display:flex;align-items:center;padding:0 14px;font-size:14.5px;font-weight:600;color:var(--muted);cursor:pointer;list-style:none}
+.lesson-display summary::-webkit-details-marker{display:none}
+.lesson-display summary::after{content:'▾';margin-left:auto;font-size:13px}
+.lesson-display[open] summary::after{content:'▴'}
+.lesson-display-body{padding:0 14px 12px;border-top:1px solid var(--line)}
+.lesson-tabs{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:30rem;flex-wrap:nowrap}
+.lesson-tabs button{padding:10px 8px;font-size:15px;min-height:44px}
+.lesson-subtabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.lesson-subtabs::-webkit-scrollbar{display:none}
+.lesson-subtabs button{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px;font-weight:600}
+.lesson-subtabs button.selected{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lesson-page .pattern-box{border-radius:16px}
+.lesson-page .font-burmese.text-2xl{font-size:26px;line-height:2}
+.lesson-page .font-japanese.text-2xl,.lesson-page .font-chinese.text-2xl{font-size:26px;line-height:1.6}
+.speak-sticky{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:30;padding:10px 0 4px;background:linear-gradient(to top,var(--bg) 75%,transparent)}
+.speak-sticky .big-btn{max-width:none;margin-top:0}
+@media(min-width:1024px){.speak-sticky{bottom:96px}}
+.lesson-page .pattern-box{padding:16px 18px}
+.lesson-page .pattern-box p{margin-top:8px;font-size:15.5px}
