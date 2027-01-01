@@ -54,3 +54,21 @@ topics:
       - {t: "ဗိုက်ဘာ ရှိလား။", e: "Do you have Viber?", mr: "तुमच्याकडे Viber आहे का?"}
       - {t: "ဒီနေ့ ပျော်ခဲ့တယ်။", e: "I had a great time today.", mr: "आज खूप मजा आली."}
       - {t: "အိမ်ရောက်ရင် စာပို့နော်။", e: "Message me when you get home.", mr: "घरी पोहोचल्यावर मेसेज करा हं."}
+
+  - id: about_me
+    title: Introducing yourself
+    lines:
+      - {t: "နာမည် ဘယ်လို ခေါ်လဲ။", e: "What's your name?", mr: "तुमचं नाव काय?"}
+      - {t: "ဘယ်ကလဲ။", e: "Where are you from?", mr: "तुम्ही कुठले?"}
+      - {t: "ကျွန်တော် အိန္ဒိယကပါ။", e: "I'm from India.", mr: "मी भारतातून आलो आहे.", re: 2}
+      - {t: "ဗမာစကား သင်နေတယ်။", e: "I'm learning Burmese.", mr: "मी बर्मी शिकतोय."}
+      - {t: "ဗမာစကား ပြောတတ်လား။", e: "Can you speak Burmese?", mr: "तुम्हाला बर्मी बोलता येतं का?"}
+      - {t: "နည်းနည်း ပြောတတ်ပါတယ်။", e: "I can speak a little.", mr: "मला थोडं बोलता येतं.", re: 5}
+      - {t: "ဗမာစကား တော်တယ်နော်။", e: "Your Burmese is good!", mr: "तुमचं बर्मी छान आहे हं!"}
+      - {t: "မတော်သေးပါဘူး။", e: "Not that good yet.", mr: "अजून तितकं चांगलं नाही.", re: 7}
+      - {t: "ဘာအလုပ် လုပ်လဲ။", e: "What do you do for work?", mr: "तुम्ही काय काम करता?"}
+      - {t: "ကုမ္ပဏီမှာ အလုပ်လုပ်တယ်။", e: "I work at a company.", mr: "मी एका कंपनीत काम करतो.", re: 9}
+      - {t: "ဘယ်မှာ နေလဲ။", e: "Where do you live?", mr: "तुम्ही कुठे राहता?"}
+      - {t: "ရန်ကုန်ကို ပထမဆုံး လာတာပါ။", e: "It's my first time in Yangon.", mr: "यांगूनला मी पहिल्यांदाच आलोय."}
+      - {t: "မြန်မာပြည်ကို ကြိုက်တယ်။", e: "I like Myanmar.", mr: "मला म्यानमार आवडतो."}
+      - {t: "တွေ့ရတာ ဝမ်းသာပါတယ်။", e: "Nice to meet you.", mr: "तुम्हाला भेटून आनंद झाला."}
