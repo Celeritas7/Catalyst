@@ -153,3 +153,21 @@ topics:
       - {t: "少しだけ読めます。", r: "すこし だけ よめます", e: "Only a little.", mr: "थोडीच वाचता येते.", re: 11}
       - {t: "つまり、明日ってことですか。", r: "つまり あしたって こと です か", e: "So you mean tomorrow?", mr: "म्हणजे, उद्या असं का?"}
       - {t: "あ、分かりました。ありがとうございます。", r: "あ わかりました ありがとう ございます", e: "Oh, I get it now. Thank you.", mr: "अच्छा, समजलं. धन्यवाद."}
+
+  - id: getting_around
+    title: Getting around
+    lines:
+      - {t: "すみません、駅はどっちですか。", r: "すみません えき わ どっち です か", e: "Excuse me, which way is the station?", mr: "माफ करा, स्टेशन कुठल्या बाजूला आहे?"}
+      - {t: "まっすぐ行って、二つ目の角を右です。", r: "まっすぐ いって ふたつめ の かど お みぎ です", e: "Go straight and turn right at the second corner.", mr: "सरळ जा, दुसऱ्या कोपऱ्यावरून उजवीकडे."}
+      - {t: "ありがとうございます、助かります。", r: "ありがとう ございます たすかります", e: "Thank you, that really helps.", mr: "धन्यवाद, खूप मदत झाली.", re: 2}
+      - {t: "この電車、新宿に行きますか。", r: "この でんしゃ しんじゅく に いきます か", e: "Does this train go to Shinjuku?", mr: "ही ट्रेन शिंजुकुला जाते का?"}
+      - {t: "歩いてどのくらいですか。", r: "あるいて どの くらい です か", e: "How long is it on foot?", mr: "चालत किती वेळ लागेल?"}
+      - {t: "十分ぐらいですよ。", r: "じゅっぷん ぐらい です よ", e: "About ten minutes.", mr: "साधारण दहा मिनिटं."}
+      - {t: "じゃあ、歩きます。", r: "じゃあ あるきます", dev: "जा आरुकिमासु", e: "OK, I'll walk then.", mr: "मग मी चालत जातो.", re: 6}
+      - {t: "次の駅で降ります。", r: "つぎ の えき で おります", e: "I'm getting off at the next station.", mr: "मी पुढच्या स्टेशनवर उतरतो."}
+      - {t: "乗り換えはどこですか。", r: "のりかえ わ どこ です か", e: "Where do I change trains?", mr: "ट्रेन कुठे बदलायची?"}
+      - {t: "すみません、降ります。", r: "すみません おります", e: "Excuse me, I'm getting off. (on a crowded train)", mr: "माफ करा, उतरायचंय."}
+      - {t: "どちらまでですか。", r: "どちら まで です か", e: "Where to? (taxi driver)", mr: "कुठे जायचंय?"}
+      - {t: "東京駅までお願いします。", r: "とうきょうえき まで おねがい します", e: "Tokyo Station, please.", mr: "टोकियो स्टेशनला चला.", re: 11}
+      - {t: "ここで大丈夫です。", r: "ここ で だいじょうぶ です", e: "Here is fine. (stopping a taxi)", mr: "इथेच थांबवा."}
+      - {t: "道に迷っちゃいました。", r: "みち に まよっちゃいました", e: "I've got lost.", mr: "मी रस्ता चुकलोय."}

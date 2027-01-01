@@ -1227,6 +1227,170 @@
      "dev": "आ वाकारिमाशिता आरिगातो गोज़ाइमासु"
     }
    ]
+  },
+  {
+   "id": "getting_around",
+   "title": "Getting around",
+   "lines": [
+    {
+     "id": "talk:ja:getting_around:1",
+     "topic": "getting_around",
+     "sort": 1,
+     "t": "すみません、駅はどっちですか。",
+     "e": "Excuse me, which way is the station?",
+     "mr": "माफ करा, स्टेशन कुठल्या बाजूला आहे?",
+     "checked": false,
+     "r": "すみません えき わ どっち です か",
+     "dev": "सुमिमासें एकि वा दोच्चि देसु का"
+    },
+    {
+     "id": "talk:ja:getting_around:2",
+     "topic": "getting_around",
+     "sort": 2,
+     "t": "まっすぐ行って、二つ目の角を右です。",
+     "e": "Go straight and turn right at the second corner.",
+     "mr": "सरळ जा, दुसऱ्या कोपऱ्यावरून उजवीकडे.",
+     "checked": false,
+     "r": "まっすぐ いって ふたつめ の かど お みぎ です",
+     "dev": "मास्सुगु इत्ते फुतात्सुमे नो कादो ओ मिगि देसु"
+    },
+    {
+     "id": "talk:ja:getting_around:3",
+     "topic": "getting_around",
+     "sort": 3,
+     "t": "ありがとうございます、助かります。",
+     "e": "Thank you, that really helps.",
+     "mr": "धन्यवाद, खूप मदत झाली.",
+     "checked": false,
+     "r": "ありがとう ございます たすかります",
+     "re": "talk:ja:getting_around:2",
+     "dev": "आरिगातो गोज़ाइमासु तासुकारिमासु"
+    },
+    {
+     "id": "talk:ja:getting_around:4",
+     "topic": "getting_around",
+     "sort": 4,
+     "t": "この電車、新宿に行きますか。",
+     "e": "Does this train go to Shinjuku?",
+     "mr": "ही ट्रेन शिंजुकुला जाते का?",
+     "checked": false,
+     "r": "この でんしゃ しんじゅく に いきます か",
+     "dev": "कोनो देंशा शिंजुकु नि इकिमासु का"
+    },
+    {
+     "id": "talk:ja:getting_around:5",
+     "topic": "getting_around",
+     "sort": 5,
+     "t": "歩いてどのくらいですか。",
+     "e": "How long is it on foot?",
+     "mr": "चालत किती वेळ लागेल?",
+     "checked": false,
+     "r": "あるいて どの くらい です か",
+     "dev": "आरुइते दोनो कुराइ देसु का"
+    },
+    {
+     "id": "talk:ja:getting_around:6",
+     "topic": "getting_around",
+     "sort": 6,
+     "t": "十分ぐらいですよ。",
+     "e": "About ten minutes.",
+     "mr": "साधारण दहा मिनिटं.",
+     "checked": false,
+     "r": "じゅっぷん ぐらい です よ",
+     "dev": "जुप्पुं गुराइ देसु यो"
+    },
+    {
+     "id": "talk:ja:getting_around:7",
+     "topic": "getting_around",
+     "sort": 7,
+     "t": "じゃあ、歩きます。",
+     "e": "OK, I'll walk then.",
+     "mr": "मग मी चालत जातो.",
+     "checked": false,
+     "r": "じゃあ あるきます",
+     "devOverride": "जा आरुकिमासु",
+     "re": "talk:ja:getting_around:6",
+     "dev": "जा आरुकिमासु"
+    },
+    {
+     "id": "talk:ja:getting_around:8",
+     "topic": "getting_around",
+     "sort": 8,
+     "t": "次の駅で降ります。",
+     "e": "I'm getting off at the next station.",
+     "mr": "मी पुढच्या स्टेशनवर उतरतो.",
+     "checked": false,
+     "r": "つぎ の えき で おります",
+     "dev": "त्सुगि नो एकि दे ओरिमासु"
+    },
+    {
+     "id": "talk:ja:getting_around:9",
+     "topic": "getting_around",
+     "sort": 9,
+     "t": "乗り換えはどこですか。",
+     "e": "Where do I change trains?",
+     "mr": "ट्रेन कुठे बदलायची?",
+     "checked": false,
+     "r": "のりかえ わ どこ です か",
+     "dev": "नोरिकाए वा दोको देसु का"
+    },
+    {
+     "id": "talk:ja:getting_around:10",
+     "topic": "getting_around",
+     "sort": 10,
+     "t": "すみません、降ります。",
+     "e": "Excuse me, I'm getting off. (on a crowded train)",
+     "mr": "माफ करा, उतरायचंय.",
+     "checked": false,
+     "r": "すみません おります",
+     "dev": "सुमिमासें ओरिमासु"
+    },
+    {
+     "id": "talk:ja:getting_around:11",
+     "topic": "getting_around",
+     "sort": 11,
+     "t": "どちらまでですか。",
+     "e": "Where to? (taxi driver)",
+     "mr": "कुठे जायचंय?",
+     "checked": false,
+     "r": "どちら まで です か",
+     "dev": "दोचिरा मादे देसु का"
+    },
+    {
+     "id": "talk:ja:getting_around:12",
+     "topic": "getting_around",
+     "sort": 12,
+     "t": "東京駅までお願いします。",
+     "e": "Tokyo Station, please.",
+     "mr": "टोकियो स्टेशनला चला.",
+     "checked": false,
+     "r": "とうきょうえき まで おねがい します",
+     "re": "talk:ja:getting_around:11",
+     "dev": "तोक्योएकि मादे ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:getting_around:13",
+     "topic": "getting_around",
+     "sort": 13,
+     "t": "ここで大丈夫です。",
+     "e": "Here is fine. (stopping a taxi)",
+     "mr": "इथेच थांबवा.",
+     "checked": false,
+     "r": "ここ で だいじょうぶ です",
+     "dev": "कोको दे दाइजोबु देसु"
+    },
+    {
+     "id": "talk:ja:getting_around:14",
+     "topic": "getting_around",
+     "sort": 14,
+     "t": "道に迷っちゃいました。",
+     "e": "I've got lost.",
+     "mr": "मी रस्ता चुकलोय.",
+     "checked": false,
+     "r": "みち に まよっちゃいました",
+     "dev": "मिचि नि मायोच्चाइमाशिता"
+    }
+   ]
   }
  ]
 }
