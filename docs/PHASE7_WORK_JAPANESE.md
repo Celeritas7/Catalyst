@@ -252,6 +252,22 @@ from the learner's notes. All stay `reviewStatus: 'draft'`.
    commit `a0d65067b2782c5103036cbc3a1bbf308683863e`. Choice answers in order:
    とのことです, そうです, とのことです, そうです.
 
+### 7H — More business-Japanese lessons (content)
+
+Planned 2026-12-27, paused for the redesign and resumed 2027-01-01, when the
+learner chose this track. Six guided activities in the same format, one PR each,
+linked from `politeness`, all made-up examples, `reviewStatus: 'draft'`:
+apologising, declining, reporting progress, asking permission, saying
+"understood", and email openings and closings.
+
+1. **7H-1 Apologising** (`ja-work-apology`): 申し訳ございません (your mistake cost
+   someone time, work or trouble) versus 失礼いたしました (a small slip fixed at
+   once). A detail mentions すみません, 申し訳ありません, 心よりお詫び申し上げます and
+   that 失礼いたしました can also open a late reply. Four new examples are appended
+   to `politeness:ja` (indices 19–22), pinned to content commit
+   `3f9d950eea9e108d328fac8d5ca81bacaf1e6d8d`. Choice answers in order:
+   申し訳ございません, 失礼いたしました, 申し訳ございません, 失礼いたしました.
+
 Next after 7F: the final 7G device check.
 
 ### 7G — Device acceptance

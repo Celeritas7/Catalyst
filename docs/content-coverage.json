@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "625341b932ff8e3e619535bd208bbe0a58e1731c0a943b3b7399dae58362b7c8"
+      "sha256": "076cf02d76c9912da47e726a136f7a4fe5db261f533361e13d528630034e3bc2"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "4d6418ed51c47f459eee2e0251cf950164a1e805bbacc30d23c9db9f878d2d7e"
+      "sha256": "2eaa56d8d724cd0cc2c89dae3c7fd6ee111b46c559729cc739705dd439632d22"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "5312f19788f94e2821e1dabe75109f44c9b38b7ce75a031ebc84e319764c07a0"
+      "sha256": "edff08d720b14704b5e25f8cfc729805e8dc8f6660abd9d9f43f5f85e02ecdc2"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "5c8aa2bcf0874d46af6d0dfd107cc1023a4434fe620de16a1ffe4e0bd2720256"
+      "sha256": "7c7a78016a08a207b9dbbbe4e4d7c19c1d0c7a54bd0393e263416a8cc7fd7a1d"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 72,
+      "examples": 76,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 7,
+      "guidedActivities": 8,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 72,
+          "available": 76,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 72,
+          "available": 76,
           "missing": 0,
           "gaps": []
         }
@@ -781,6 +781,70 @@
         {
           "label": "Bunpro: そうだ (hearsay)",
           "url": "https://bunpro.jp/ja/grammar_points/%E3%81%9D%E3%81%86%E3%81%A0"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-apology",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Polite workplace apologies: 申し訳ございません for trouble you caused and 失礼いたしました for small slips.",
+          "mr": "नम्र कार्यालयीन माफी: तुमच्यामुळे झालेल्या त्रासासाठी 申し訳ございません आणि छोट्या चुकांसाठी 失礼いたしました."
+        },
+        "sense": {
+          "en": "A real apology for trouble caused versus excusing a small slip, in four explicit made-up work situations.",
+          "mr": "चार स्पष्ट काल्पनिक कार्यालयीन प्रसंगांत झालेल्या त्रासाबद्दल खरी माफी आणि छोट्या चुकीबद्दल माफी यातील फरक."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples and draft Marathi/English explanations. No learner notes or real messages were used. The linked references describe these apology forms.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेले संदर्भ या माफीच्या रूपांचे वर्णन करतात."
+        },
+        "sourceRevision": "3f9d950eea9e108d328fac8d5ca81bacaf1e6d8d",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 19,
+            "text": "報告書が遅れてしまい、申し訳ございません。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 20,
+            "text": "お名前を間違えてしまい、失礼いたしました。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 21,
+            "text": "発送の手違いでご迷惑をおかけして、申し訳ございません。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 22,
+            "text": "日付に誤りがあり、失礼いたしました。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored apology examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/3f9d950eea9e108d328fac8d5ca81bacaf1e6d8d/data/grammar.yaml"
+        },
+        {
+          "label": "Oggi: 「失礼いたしました」と「申し訳ございません」の使い分け",
+          "url": "https://oggi.jp/6809304"
+        },
+        {
+          "label": "Precious.jp: 「失礼いたしました」の意味と使い方",
+          "url": "https://precious.jp/articles/-/37154"
         }
       ]
     }
