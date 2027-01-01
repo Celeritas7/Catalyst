@@ -58,7 +58,14 @@ test('Home starts practice in one tap and Me holds theme and Study offline',asyn
     await app.wait(()=>app.w.document.documentElement.dataset.theme==='dark');
     qa(app,'[aria-label="Theme"] [role="radio"]').find(b=>b.textContent==='Auto').click();
     await app.wait(()=>!app.w.document.documentElement.dataset.theme);
-    app.click('Languages and display');await app.wait(()=>!!q(app,'[aria-label="Close settings"]'));
+    qa(app,'[aria-label="Text size"] [role="radio"]').find(b=>b.textContent==='Large').click();
+    await app.wait(()=>app.w.document.documentElement.dataset.text==='large');
+    assert.equal(JSON.parse(app.w.localStorage.getItem('catalyst_settings')).textSize,'large');
+    app.select('Meaning language','en');await app.wait(()=>JSON.parse(app.w.localStorage.getItem('catalyst_settings')).meaningLanguage==='en');
+    assert.ok(!app.has('Also show English meanings'),'no English switch when meanings are English');
+    const ja=qa(app,'[aria-label="Also compare with"] button').find(b=>b.textContent==='Japanese');ja.click();
+    await app.wait(()=>JSON.parse(app.w.localStorage.getItem('catalyst_settings')).comparisonLanguages.includes('ja'));
+    app.click('More settings');await app.wait(()=>!!q(app,'[aria-label="Close settings"]'));
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });

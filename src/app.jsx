@@ -1025,16 +1025,37 @@
     }
     const Icon=({name})=>{const d={home:'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z',lessons:'M5 6h14M5 12h14M5 18h9',notebook:'M7 4h10a1 1 0 0 1 1 1v15l-3-2-3 2-3-2-3 2V5a1 1 0 0 1 1-1zM9.5 9h5M9.5 12.5h5',me:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5',gear:'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-1.8 3.1-1.9-.7a7.6 7.6 0 0 1-2 1.2l-.3 2h-3.6l-.3-2a7.6 7.6 0 0 1-2-1.2l-1.9.7L5.4 14.7 7 13.5a7.7 7.7 0 0 1 0-3L5.4 9.3l1.8-3.1 1.9.7a7.6 7.6 0 0 1 2-1.2l.3-2h3.6l.3 2a7.6 7.6 0 0 1 2 1.2l1.9-.7 1.8 3.1-1.6 1.2a7.7 7.7 0 0 1 0 3z',back:'M15 5l-7 7 7 7'}[name];return <svg className="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>;};
     const THEMES=[['auto','Auto'],['light','Light'],['dark','Dark']];
+    const TEXT_SIZES=[['standard','Standard'],['large','Large'],['larger','Larger']];
+    // Redesign R7: every everyday setting on one page. The gear sheet keeps the same controls for lesson pages.
     function MePage({concepts,settings,update,openSettings,openOffline}) {
       const identity=React.useContext(StudyAccountContext);
       const learned=settings.learned.filter(x=>concepts.some(c=>c.id===x)).length;
+      const targets=window.CatalystPreferences.availableTargets(concepts);
+      const meaning=window.CatalystMeanings.language(settings);
+      const Seg=({label,options,value,set})=><div className="seg-mini" role="radiogroup" aria-label={label}>{options.map(([v,text])=><button key={v} role="radio" aria-checked={value===v} onClick={()=>set(v)}>{text}</button>)}</div>;
+      const Switch=({label,on,set,children})=><label className="me-row me-switch"><span>{children||label}</span><input type="checkbox" role="switch" checked={on} onChange={e=>set(e.target.checked)}/></label>;
       return <div className="me-page space-y-4"><h1 className="screen-title">Me</h1>
         <section className="me-card me-account"><span className="me-avatar" aria-hidden="true">{identity?.owner?(identity.owner.label||'?').trim().charAt(0).toUpperCase():'?'}</span><div className="flex-1 min-w-0"><strong>{identity?.owner?identity.owner.label:'Guest'}</strong><small>{identity?.owner?(identity.online?'Signed in · notebook syncs with your account':'Offline · changes sync when you are back online'):'Progress is saved on this device only'}</small></div>{sb&&<a className="me-link" href="#sign-in">{identity?.owner?'Account':'Sign in'}</a>}</section>
-        <section className="me-card"><div className="me-row"><span>Theme</span><div className="seg-mini" role="radiogroup" aria-label="Theme">{THEMES.map(([v,label])=><button key={v} role="radio" aria-checked={settings.theme===v} onClick={()=>update({theme:v})}>{label}</button>)}</div></div>
-          <div className="me-row"><span>Lessons marked learned</span><span className="me-value">{learned} / {concepts.length}</span></div></section>
-        <section className="me-card"><div className="me-row"><button className="me-action" onClick={openOffline}>{window.CatalystOffline.ready()?'Ready offline':'Study offline'}</button><span className="me-value" aria-hidden="true">›</span></div>
-          <div className="me-row"><button className="me-action" onClick={openSettings}>Languages and display</button><span className="me-value" aria-hidden="true">›</span></div></section>
-        <p className="text-xs text-slate-500 text-center">Recovery files, downloads and backups are under Study offline.</p>
+        <section className="me-card" aria-labelledby="me-languages"><h2 id="me-languages" className="me-heading">Languages</h2>
+          <label className="me-row me-select"><span>I’m learning</span><select value={settings.targetLanguage} onChange={e=>update({targetLanguage:e.target.value})}>{targets.map(l=><option key={l} value={l}>{LANG[l].name} · {LANG[l].native}</option>)}</select></label>
+          <label className="me-row me-select"><span>Meaning language</span><select value={settings.meaningLanguage} onChange={e=>update({meaningLanguage:e.target.value})}>{ANCHORS.map(l=><option value={l} key={l}>{LANG[l].name} · {LANG[l].native}</option>)}</select></label>
+          {meaning!=='en'&&<Switch label="Also show English meanings" on={!!settings.showEnglish} set={v=>update({showEnglish:v})}/>}
+          <label className="me-row me-select"><span>Grammar reference</span><select value={settings.anchor} onChange={e=>update({anchor:e.target.value})}><option value="none">None</option>{ORDER.map(l=><option key={l} value={l}>{LANG[l].name} · {LANG[l].native}</option>)}</select></label>
+          <div className="me-row me-stack"><span>Also compare with, in lessons</span><div className="me-chips" role="group" aria-label="Also compare with">{ORDER.filter(l=>l!==settings.targetLanguage&&l!==settings.anchor).map(l=><button key={l} aria-pressed={settings.comparisonLanguages.includes(l)} onClick={()=>update(s=>({comparisonLanguages:s.comparisonLanguages.includes(l)?s.comparisonLanguages.filter(x=>x!==l):[...s.comparisonLanguages,l]}))}>{LANG[l].name}</button>)}</div></div>
+        </section>
+        <section className="me-card" aria-labelledby="me-display"><h2 id="me-display" className="me-heading">Display</h2>
+          <div className="me-row"><span>Theme</span><Seg label="Theme" options={THEMES} value={settings.theme} set={v=>update({theme:v})}/></div>
+          <div className="me-row"><span>Text size</span><Seg label="Text size" options={TEXT_SIZES} value={settings.textSize} set={v=>update({textSize:v})}/></div>
+          <Switch label="Colour grammar words" on={settings.colourWords!==false} set={v=>update({colourWords:v})}/>
+          <Switch label="Reading (kana, pinyin)" on={!!settings.reading} set={v=>update({reading:v})}/>
+          <Switch on={!!settings.dev} set={v=>update({dev:v})}><span>Devanagari line <span className="dev-line">देवनागरी</span></span></Switch>
+        </section>
+        <section className="me-card" aria-labelledby="me-offline"><h2 id="me-offline" className="me-heading">Offline and backups</h2>
+          <div className="me-row"><button className="me-action" onClick={openOffline}>{window.CatalystOffline.ready()?'Ready offline':'Study offline'}</button><span className="me-value" aria-hidden="true">›</span></div>
+          <p className="me-note">Downloads for offline study, recovery files and restoring a backup are all here. The notebook has its own export on the Notebook tab.</p>
+        </section>
+        <section className="me-card"><div className="me-row"><span>Lessons marked learned</span><span className="me-value">{learned} / {concepts.length}</span></div>
+          <div className="me-row"><button className="me-action" onClick={openSettings}>More settings</button><span className="me-value" aria-hidden="true">›</span></div></section>
       </div>;
     }
     // A lesson's "Speak this pattern" limits the next session to that lesson; Home's button clears it.
@@ -1521,6 +1542,7 @@
       useEffect(()=>()=>window.CatalystAudio.stop(),[id,settings.targetLanguage]);
       const screen = ['explore','practice','learning','me','speak'].includes(id) ? id : 'today';
       useTheme(settings.theme);
+      useEffect(()=>{const root=document.documentElement;if(settings.textSize&&settings.textSize!=='standard')root.dataset.text=settings.textSize;else delete root.dataset.text;},[settings.textSize]);
       useEffect(() => { if (concept && settings.lastConcept !== concept.id) update({lastConcept:concept.id}); }, [concept?.id]);
       return (
         <StudyAccountContext.Provider value={identity}><VocabularyProvider key={`${scope}-${settings.targetLanguage}`} session={session} language={settings.targetLanguage}><ReviewProvider key={`${scope}-${settings.targetLanguage}`} scope={scope} language={settings.targetLanguage}><div className="min-h-screen">

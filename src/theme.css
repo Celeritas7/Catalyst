@@ -307,3 +307,21 @@ input[type=search].search-input{min-height:48px;font-size:16px}
 .quiz-display>summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 6px 4px 0}
 .quiz-display[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .study-panel .feedback{scroll-margin-bottom:96px}
+/* R7: Me page settings */
+.me-heading{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:14px 0 4px}
+.me-heading+.me-row{border-top:0}
+.me-row>span:first-child{font-size:15.5px}
+.me-select select{max-width:55%;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14.5px}
+.me-switch{cursor:pointer}
+.me-switch input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:999px;background:var(--sunken);border:1px solid var(--line);position:relative;flex:none;cursor:pointer;transition:background .15s}
+.me-switch input::after{content:'';position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.me-switch input:checked{background:var(--brand);border-color:var(--brand)}
+.me-switch input:checked::after{transform:translateX(18px)}
+.me-switch input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.me-stack{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 0}
+.me-chips{display:flex;flex-wrap:wrap;gap:6px}
+.me-chips button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px}
+.me-chips button[aria-pressed=true]{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:700}
+.me-note{font-size:13px;color:var(--muted);padding:0 0 14px}
+:root[data-text=large] #main-content{zoom:1.12}
+:root[data-text=larger] #main-content{zoom:1.25}
