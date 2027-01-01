@@ -710,6 +710,183 @@
      "dev": "ओआइ देकिते योकात्ता देसु"
     }
    ]
+  },
+  {
+   "id": "reactions",
+   "title": "Reactions",
+   "lines": [
+    {
+     "id": "talk:ja:reactions:1",
+     "topic": "reactions",
+     "sort": 1,
+     "t": "昨日、財布なくしちゃって。",
+     "e": "I lost my wallet yesterday.",
+     "mr": "काल माझं पाकीट हरवलं.",
+     "checked": false,
+     "r": "きのう さいふ なくしちゃって",
+     "dev": "किनो साइफु नाकुशिचात्ते"
+    },
+    {
+     "id": "talk:ja:reactions:2",
+     "topic": "reactions",
+     "sort": 2,
+     "t": "えー、大丈夫？",
+     "e": "Oh no, are you OK? (casual)",
+     "mr": "अरे बापरे, ठीक आहेस ना?",
+     "checked": false,
+     "r": "えー だいじょうぶ",
+     "re": "talk:ja:reactions:1",
+     "dev": "ए दाइजोबु"
+    },
+    {
+     "id": "talk:ja:reactions:3",
+     "topic": "reactions",
+     "sort": 3,
+     "t": "来月、結婚するんです。",
+     "e": "I'm getting married next month.",
+     "mr": "मी पुढच्या महिन्यात लग्न करतोय.",
+     "checked": false,
+     "r": "らいげつ けっこんするん です",
+     "dev": "राइगेत्सु केक्कोंसुरुं देसु"
+    },
+    {
+     "id": "talk:ja:reactions:4",
+     "topic": "reactions",
+     "sort": 4,
+     "t": "え、おめでとうございます！",
+     "e": "Oh, congratulations!",
+     "mr": "अरे वा, अभिनंदन!",
+     "checked": false,
+     "r": "え おめでとう ございます",
+     "re": "talk:ja:reactions:3",
+     "dev": "ए ओमेदेतो गोज़ाइमासु"
+    },
+    {
+     "id": "talk:ja:reactions:5",
+     "topic": "reactions",
+     "sort": 5,
+     "t": "週末、京都に行ってきました。",
+     "e": "I went to Kyoto at the weekend.",
+     "mr": "वीकेंडला मी क्योटोला जाऊन आलो.",
+     "checked": false,
+     "r": "しゅうまつ きょうと に いって きました",
+     "dev": "शुउमात्सु क्योतो नि इत्ते किमाशिता"
+    },
+    {
+     "id": "talk:ja:reactions:6",
+     "topic": "reactions",
+     "sort": 6,
+     "t": "いいですね！どうでした？",
+     "e": "Nice! How was it?",
+     "mr": "छान! कसं होतं?",
+     "checked": false,
+     "r": "いい です ね どう でした",
+     "re": "talk:ja:reactions:5",
+     "dev": "इइ देसु ने दो देशिता"
+    },
+    {
+     "id": "talk:ja:reactions:7",
+     "topic": "reactions",
+     "sort": 7,
+     "t": "昨日、全然寝てないんだ。",
+     "e": "I didn't sleep at all last night.",
+     "mr": "काल रात्री मी अजिबात झोपलो नाही.",
+     "checked": false,
+     "r": "きのう ぜんぜん ねてないんだ",
+     "dev": "किनो ज़ेंज़ें नेतेनाइंदा"
+    },
+    {
+     "id": "talk:ja:reactions:8",
+     "topic": "reactions",
+     "sort": 8,
+     "t": "大変だったね。",
+     "e": "That sounds rough. (casual)",
+     "mr": "खूप त्रास झाला असेल ना.",
+     "checked": false,
+     "r": "たいへん だった ね",
+     "re": "talk:ja:reactions:7",
+     "dev": "ताइहें दात्ता ने"
+    },
+    {
+     "id": "talk:ja:reactions:9",
+     "topic": "reactions",
+     "sort": 9,
+     "t": "試験、受かったよ！",
+     "e": "I passed the exam!",
+     "mr": "मी परीक्षा पास झालो!",
+     "checked": false,
+     "r": "しけん うかった よ",
+     "dev": "शिकें उकात्ता यो"
+    },
+    {
+     "id": "talk:ja:reactions:10",
+     "topic": "reactions",
+     "sort": 10,
+     "t": "まじで？すごい！",
+     "e": "Seriously? Amazing! (casual)",
+     "mr": "खरंच? भारीच!",
+     "checked": false,
+     "r": "まじ で すごい",
+     "re": "talk:ja:reactions:9",
+     "dev": "माजि दे सुगोइ"
+    },
+    {
+     "id": "talk:ja:reactions:11",
+     "topic": "reactions",
+     "sort": 11,
+     "t": "へえ、そうなんですね。",
+     "e": "Oh, really? I see.",
+     "mr": "अच्छा, असं आहे होय.",
+     "checked": false,
+     "r": "へえ そうなん です ね",
+     "devOverride": "हे सोनां देसु ने",
+     "dev": "हे सोनां देसु ने"
+    },
+    {
+     "id": "talk:ja:reactions:12",
+     "topic": "reactions",
+     "sort": 12,
+     "t": "なるほど。",
+     "e": "I see. / That makes sense.",
+     "mr": "अच्छा, समजलं.",
+     "checked": false,
+     "r": "なるほど",
+     "dev": "नारुहोदो"
+    },
+    {
+     "id": "talk:ja:reactions:13",
+     "topic": "reactions",
+     "sort": 13,
+     "t": "たしかに。",
+     "e": "True. / Good point.",
+     "mr": "खरंय.",
+     "checked": false,
+     "r": "たしかに",
+     "dev": "ताशिकानि"
+    },
+    {
+     "id": "talk:ja:reactions:14",
+     "topic": "reactions",
+     "sort": 14,
+     "t": "うそでしょ？",
+     "e": "No way! (casual)",
+     "mr": "काय सांगतोस!",
+     "checked": false,
+     "r": "うそ でしょ",
+     "dev": "उसो देशो"
+    },
+    {
+     "id": "talk:ja:reactions:15",
+     "topic": "reactions",
+     "sort": 15,
+     "t": "よかったですね。",
+     "e": "I'm glad for you.",
+     "mr": "छान झालं.",
+     "checked": false,
+     "r": "よかった です ね",
+     "dev": "योकात्ता देसु ने"
+    }
+   ]
   }
  ]
 }
