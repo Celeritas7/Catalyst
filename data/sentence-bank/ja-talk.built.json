@@ -1391,6 +1391,172 @@
      "dev": "मिचि नि मायोच्चाइमाशिता"
     }
    ]
+  },
+  {
+   "id": "plans",
+   "title": "Plans and meeting up",
+   "lines": [
+    {
+     "id": "talk:ja:plans:1",
+     "topic": "plans",
+     "sort": 1,
+     "t": "何時にする？",
+     "e": "What time shall we make it? (casual)",
+     "mr": "किती वाजता भेटायचं?",
+     "checked": false,
+     "r": "なんじ に する",
+     "dev": "नांजि नि सुरु"
+    },
+    {
+     "id": "talk:ja:plans:2",
+     "topic": "plans",
+     "sort": 2,
+     "t": "七時はどう？",
+     "e": "How about seven?",
+     "mr": "सात वाजता चालेल?",
+     "checked": false,
+     "r": "しちじ わ どう",
+     "re": "talk:ja:plans:1",
+     "dev": "शिचिजि वा दो"
+    },
+    {
+     "id": "talk:ja:plans:3",
+     "topic": "plans",
+     "sort": 3,
+     "t": "どこで待ち合わせする？",
+     "e": "Where shall we meet?",
+     "mr": "कुठे भेटायचं?",
+     "checked": false,
+     "r": "どこ で まちあわせ する",
+     "dev": "दोको दे माचिआवासे सुरु"
+    },
+    {
+     "id": "talk:ja:plans:4",
+     "topic": "plans",
+     "sort": 4,
+     "t": "駅の改札でいい？",
+     "e": "At the station ticket gates, OK?",
+     "mr": "स्टेशनच्या गेटजवळ चालेल?",
+     "checked": false,
+     "r": "えき の かいさつ で いい",
+     "re": "talk:ja:plans:3",
+     "dev": "एकि नो काइसात्सु दे इइ"
+    },
+    {
+     "id": "talk:ja:plans:5",
+     "topic": "plans",
+     "sort": 5,
+     "t": "明日、大丈夫？",
+     "e": "Still OK for tomorrow?",
+     "mr": "उद्याचं ठरलंय ना?",
+     "checked": false,
+     "r": "あした だいじょうぶ",
+     "dev": "आशिता दाइजोबु"
+    },
+    {
+     "id": "talk:ja:plans:6",
+     "topic": "plans",
+     "sort": 6,
+     "t": "うん、楽しみにしてる。",
+     "e": "Yeah, I'm looking forward to it.",
+     "mr": "हो, वाट पाहतोय.",
+     "checked": false,
+     "r": "うん たのしみ に してる",
+     "re": "talk:ja:plans:5",
+     "dev": "उं तानोशिमि नि शितेरु"
+    },
+    {
+     "id": "talk:ja:plans:7",
+     "topic": "plans",
+     "sort": 7,
+     "t": "ごめん、十分ぐらい遅れる。",
+     "e": "Sorry, I'll be about ten minutes late.",
+     "mr": "सॉरी, दहा मिनिटं उशीर होईल.",
+     "checked": false,
+     "r": "ごめん じゅっぷん ぐらい おくれる",
+     "dev": "गोमें जुप्पुं गुराइ ओकुरेरु"
+    },
+    {
+     "id": "talk:ja:plans:8",
+     "topic": "plans",
+     "sort": 8,
+     "t": "今どこ？",
+     "e": "Where are you now?",
+     "mr": "आता कुठे आहेस?",
+     "checked": false,
+     "r": "いま どこ",
+     "dev": "इमा दोको"
+    },
+    {
+     "id": "talk:ja:plans:9",
+     "topic": "plans",
+     "sort": 9,
+     "t": "もうすぐ着く。",
+     "e": "Almost there.",
+     "mr": "पोचतोच आहे.",
+     "checked": false,
+     "r": "もう すぐ つく",
+     "re": "talk:ja:plans:8",
+     "dev": "मो सुगु त्सुकु"
+    },
+    {
+     "id": "talk:ja:plans:10",
+     "topic": "plans",
+     "sort": 10,
+     "t": "どこにいる？",
+     "e": "Where are you? (when you've both arrived)",
+     "mr": "तू नक्की कुठे आहेस?",
+     "checked": false,
+     "r": "どこ に いる",
+     "dev": "दोको नि इरु"
+    },
+    {
+     "id": "talk:ja:plans:11",
+     "topic": "plans",
+     "sort": 11,
+     "t": "改札の前にいるよ。",
+     "e": "I'm in front of the ticket gates.",
+     "mr": "मी गेटसमोर आहे.",
+     "checked": false,
+     "r": "かいさつ の まえ に いる よ",
+     "re": "talk:ja:plans:10",
+     "dev": "काइसात्सु नो माए नि इरु यो"
+    },
+    {
+     "id": "talk:ja:plans:12",
+     "topic": "plans",
+     "sort": 12,
+     "t": "今着いた。",
+     "e": "I've just got here.",
+     "mr": "आत्ताच पोचलो.",
+     "checked": false,
+     "r": "いま ついた",
+     "dev": "इमा त्सुइता"
+    },
+    {
+     "id": "talk:ja:plans:13",
+     "topic": "plans",
+     "sort": 13,
+     "t": "予定変わっちゃった、ごめん。",
+     "e": "My plans changed, sorry.",
+     "mr": "माझा प्लॅन बदलला, सॉरी.",
+     "checked": false,
+     "r": "よてい かわっちゃった ごめん",
+     "dev": "योतेइ कावाच्चात्ता गोमें"
+    },
+    {
+     "id": "talk:ja:plans:14",
+     "topic": "plans",
+     "sort": 14,
+     "t": "じゃあ、来週にしよう。",
+     "e": "Let's make it next week then.",
+     "mr": "मग पुढच्या आठवड्यात करूया.",
+     "checked": false,
+     "r": "じゃあ らいしゅう に しよう",
+     "devOverride": "जा राइशुउ नि शियो",
+     "dev": "जा राइशुउ नि शियो"
+    }
+   ]
   }
  ]
 }
