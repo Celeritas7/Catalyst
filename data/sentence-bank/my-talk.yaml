@@ -72,3 +72,21 @@ topics:
       - {t: "ရန်ကုန်ကို ပထမဆုံး လာတာပါ။", e: "It's my first time in Yangon.", mr: "यांगूनला मी पहिल्यांदाच आलोय."}
       - {t: "မြန်မာပြည်ကို ကြိုက်တယ်။", e: "I like Myanmar.", mr: "मला म्यानमार आवडतो."}
       - {t: "တွေ့ရတာ ဝမ်းသာပါတယ်။", e: "Nice to meet you.", mr: "तुम्हाला भेटून आनंद झाला."}
+
+  - id: tea_shop
+    title: Tea shop and food
+    lines:
+      - {t: "ဘာသောက်မလဲ။", e: "What would you like to drink?", mr: "काय घेणार?"}
+      - {t: "လက်ဖက်ရည် တစ်ခွက် ပေးပါ။", e: "One tea, please.", mr: "एक चहा द्या.", re: 1}
+      - {t: "ပေါ့ဆိမ့် တစ်ခွက်။", e: "One less-sweet milk tea. (tea-shop word)", mr: "एक कमी गोड चहा."}
+      - {t: "သကြား နည်းနည်းပဲ ထည့်ပါ။", e: "Just a little sugar, please.", mr: "साखर थोडीच घाला."}
+      - {t: "ရေနွေးကြမ်း ရလား။", e: "Can I have some plain green tea?", mr: "साधा चहा मिळेल का?"}
+      - {t: "ဒီမှာ ဘာကောင်းလဲ။", e: "What's good here?", mr: "इथे काय छान मिळतं?"}
+      - {t: "ဘာစားမလဲ။", e: "What would you like to eat?", mr: "काय खाणार?"}
+      - {t: "မုန့်ဟင်းခါး တစ်ပွဲ ပေးပါ။", e: "One mohinga, please.", mr: "एक मोहिंगा द्या.", re: 7}
+      - {t: "အစပ် မစားနိုင်ဘူး။", e: "I can't eat spicy food.", mr: "मला तिखट खाता येत नाही."}
+      - {t: "မစပ်အောင် လုပ်ပေးပါ။", e: "Please make it not spicy.", mr: "कृपया तिखट करू नका."}
+      - {t: "စားလို့ကောင်းတယ်။", e: "It's tasty.", mr: "छान लागतंय."}
+      - {t: "ဗိုက်ပြည့်ပြီ။", e: "I'm full.", mr: "माझं पोट भरलं."}
+      - {t: "ပိုက်ဆံ ရှင်းမယ်။", e: "I'd like to pay. / The bill, please.", mr: "बिल द्या."}
+      - {t: "စုစုပေါင်း နှစ်ထောင်ပါ။", e: "That's 2,000 kyat altogether.", mr: "एकूण दोन हजार.", re: 13}

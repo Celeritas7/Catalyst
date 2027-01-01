@@ -465,6 +465,155 @@
      "dev": "त्वेयता वंथाबादे"
     }
    ]
+  },
+  {
+   "id": "tea_shop",
+   "title": "Tea shop and food",
+   "lines": [
+    {
+     "id": "talk:my:tea_shop:1",
+     "topic": "tea_shop",
+     "sort": 1,
+     "t": "ဘာသောက်မလဲ။",
+     "e": "What would you like to drink?",
+     "mr": "काय घेणार?",
+     "checked": false,
+     "dev": "भाथाउʼमले"
+    },
+    {
+     "id": "talk:my:tea_shop:2",
+     "topic": "tea_shop",
+     "sort": 2,
+     "t": "လက်ဖက်ရည် တစ်ခွက် ပေးပါ။",
+     "e": "One tea, please.",
+     "mr": "एक चहा द्या.",
+     "checked": false,
+     "re": "talk:my:tea_shop:1",
+     "dev": "लेʼफेʼयी तिʼख्वेʼ पेबा"
+    },
+    {
+     "id": "talk:my:tea_shop:3",
+     "topic": "tea_shop",
+     "sort": 3,
+     "t": "ပေါ့ဆိမ့် တစ်ခွက်။",
+     "e": "One less-sweet milk tea. (tea-shop word)",
+     "mr": "एक कमी गोड चहा.",
+     "checked": false,
+     "dev": "पोसिं तिʼख्वेʼ"
+    },
+    {
+     "id": "talk:my:tea_shop:4",
+     "topic": "tea_shop",
+     "sort": 4,
+     "t": "သကြား နည်းနည်းပဲ ထည့်ပါ။",
+     "e": "Just a little sugar, please.",
+     "mr": "साखर थोडीच घाला.",
+     "checked": false,
+     "dev": "थचा नीनीपै थीबा"
+    },
+    {
+     "id": "talk:my:tea_shop:5",
+     "topic": "tea_shop",
+     "sort": 5,
+     "t": "ရေနွေးကြမ်း ရလား။",
+     "e": "Can I have some plain green tea?",
+     "mr": "साधा चहा मिळेल का?",
+     "checked": false,
+     "dev": "येन्वेचं यला"
+    },
+    {
+     "id": "talk:my:tea_shop:6",
+     "topic": "tea_shop",
+     "sort": 6,
+     "t": "ဒီမှာ ဘာကောင်းလဲ။",
+     "e": "What's good here?",
+     "mr": "इथे काय छान मिळतं?",
+     "checked": false,
+     "dev": "दीह्मा भाकाउंले"
+    },
+    {
+     "id": "talk:my:tea_shop:7",
+     "topic": "tea_shop",
+     "sort": 7,
+     "t": "ဘာစားမလဲ။",
+     "e": "What would you like to eat?",
+     "mr": "काय खाणार?",
+     "checked": false,
+     "dev": "भासामले"
+    },
+    {
+     "id": "talk:my:tea_shop:8",
+     "topic": "tea_shop",
+     "sort": 8,
+     "t": "မုန့်ဟင်းခါး တစ်ပွဲ ပေးပါ။",
+     "e": "One mohinga, please.",
+     "mr": "एक मोहिंगा द्या.",
+     "checked": false,
+     "re": "talk:my:tea_shop:7",
+     "dev": "मोंहिंखा तिʼप्वै पेबा"
+    },
+    {
+     "id": "talk:my:tea_shop:9",
+     "topic": "tea_shop",
+     "sort": 9,
+     "t": "အစပ် မစားနိုင်ဘူး။",
+     "e": "I can't eat spicy food.",
+     "mr": "मला तिखट खाता येत नाही.",
+     "checked": false,
+     "dev": "असʼ मसानाइंबू"
+    },
+    {
+     "id": "talk:my:tea_shop:10",
+     "topic": "tea_shop",
+     "sort": 10,
+     "t": "မစပ်အောင် လုပ်ပေးပါ။",
+     "e": "Please make it not spicy.",
+     "mr": "कृपया तिखट करू नका.",
+     "checked": false,
+     "dev": "मसʼआउं लोʼपेबा"
+    },
+    {
+     "id": "talk:my:tea_shop:11",
+     "topic": "tea_shop",
+     "sort": 11,
+     "t": "စားလို့ကောင်းတယ်။",
+     "e": "It's tasty.",
+     "mr": "छान लागतंय.",
+     "checked": false,
+     "dev": "सालोकाउंदे"
+    },
+    {
+     "id": "talk:my:tea_shop:12",
+     "topic": "tea_shop",
+     "sort": 12,
+     "t": "ဗိုက်ပြည့်ပြီ။",
+     "e": "I'm full.",
+     "mr": "माझं पोट भरलं.",
+     "checked": false,
+     "dev": "बाइʼप्यीप्यी"
+    },
+    {
+     "id": "talk:my:tea_shop:13",
+     "topic": "tea_shop",
+     "sort": 13,
+     "t": "ပိုက်ဆံ ရှင်းမယ်။",
+     "e": "I'd like to pay. / The bill, please.",
+     "mr": "बिल द्या.",
+     "checked": false,
+     "dev": "पाइʼसं शिंमै"
+    },
+    {
+     "id": "talk:my:tea_shop:14",
+     "topic": "tea_shop",
+     "sort": 14,
+     "t": "စုစုပေါင်း နှစ်ထောင်ပါ။",
+     "e": "That's 2,000 kyat altogether.",
+     "mr": "एकूण दोन हजार.",
+     "checked": false,
+     "re": "talk:my:tea_shop:13",
+     "dev": "सुसुपाउं ह्निʼथाउंबा"
+    }
+   ]
   }
  ]
 }
