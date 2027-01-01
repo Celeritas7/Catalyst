@@ -59,3 +59,22 @@ topics:
       - {t: "レシートはいりますか。", r: "れしーと わ いります か", e: "Do you want the receipt?", mr: "पावती हवी आहे का?"}
       - {t: "大丈夫です。", r: "だいじょうぶ です", e: "No, thank you.", mr: "नको, राहू द्या.", re: 12}
       - {t: "すみません、トイレ借りてもいいですか。", r: "すみません といれ かりても いい です か", e: "Excuse me, may I use the toilet?", mr: "माफ करा, टॉयलेट वापरू का?"}
+
+  - id: restaurant
+    title: Restaurants and izakaya
+    lines:
+      - {t: "何名様ですか。", r: "なんめいさま です か", e: "How many people?", mr: "किती जण आहात?"}
+      - {t: "二人です。", r: "ふたり です", e: "Two.", mr: "दोघं आहोत.", re: 1}
+      - {t: "カウンター席でもいいですか。", r: "かうんたーせき でも いい です か", e: "Is the counter all right?", mr: "काउंटरवर बसाल का?"}
+      - {t: "はい、大丈夫です。", r: "はい だいじょうぶ です", e: "Yes, that's fine.", mr: "हो, चालेल.", re: 3}
+      - {t: "すみません！", r: "すみません", e: "Excuse me! (calling the staff over)", mr: "अहो, ऐका!"}
+      - {t: "ご注文はお決まりですか。", r: "ごちゅうもん わ おきまり です か", e: "Are you ready to order?", mr: "ऑर्डर ठरली का?"}
+      - {t: "えっと、これとこれください。", r: "えっと これ と これ ください", e: "Um, this and this, please.", mr: "हं, हे आणि हे द्या.", re: 6}
+      - {t: "とりあえず生ビール二つ。", r: "とりあえず なまびーる ふたつ", e: "Two draught beers to start.", mr: "आधी दोन ड्राफ्ट बिअर."}
+      - {t: "おすすめは何ですか。", r: "おすすめ わ なん です か", e: "What do you recommend?", mr: "तुम्ही काय सुचवाल?"}
+      - {t: "これ、辛いですか。", r: "これ からい です か", e: "Is this spicy?", mr: "हे तिखट आहे का?"}
+      - {t: "お水ください。", r: "おみず ください", e: "Water, please.", mr: "पाणी द्या."}
+      - {t: "お会計お願いします。", r: "おかいけい おねがい します", e: "The bill, please.", mr: "बिल द्या."}
+      - {t: "ご一緒でよろしいですか。", r: "ごいっしょ で よろしい です か", e: "All on one bill?", mr: "एकत्र बिल करू का?"}
+      - {t: "別々でお願いします。", r: "べつべつ で おねがい します", e: "Separately, please.", mr: "वेगवेगळं करा.", re: 13}
+      - {t: "ごちそうさまでした。", r: "ごちそうさま でした", e: "Thank you, that was delicious. (as you leave)", mr: "जेवण छान झालं, धन्यवाद."}

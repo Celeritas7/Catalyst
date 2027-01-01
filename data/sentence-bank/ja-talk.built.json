@@ -358,6 +358,181 @@
      "dev": "सुमिमासें तोइरे कारितेमो इइ देसु का"
     }
    ]
+  },
+  {
+   "id": "restaurant",
+   "title": "Restaurants and izakaya",
+   "lines": [
+    {
+     "id": "talk:ja:restaurant:1",
+     "topic": "restaurant",
+     "sort": 1,
+     "t": "何名様ですか。",
+     "e": "How many people?",
+     "mr": "किती जण आहात?",
+     "checked": false,
+     "r": "なんめいさま です か",
+     "dev": "नांमेइसामा देसु का"
+    },
+    {
+     "id": "talk:ja:restaurant:2",
+     "topic": "restaurant",
+     "sort": 2,
+     "t": "二人です。",
+     "e": "Two.",
+     "mr": "दोघं आहोत.",
+     "checked": false,
+     "r": "ふたり です",
+     "re": "talk:ja:restaurant:1",
+     "dev": "फुतारि देसु"
+    },
+    {
+     "id": "talk:ja:restaurant:3",
+     "topic": "restaurant",
+     "sort": 3,
+     "t": "カウンター席でもいいですか。",
+     "e": "Is the counter all right?",
+     "mr": "काउंटरवर बसाल का?",
+     "checked": false,
+     "r": "かうんたーせき でも いい です か",
+     "dev": "काउंतासेकि देमो इइ देसु का"
+    },
+    {
+     "id": "talk:ja:restaurant:4",
+     "topic": "restaurant",
+     "sort": 4,
+     "t": "はい、大丈夫です。",
+     "e": "Yes, that's fine.",
+     "mr": "हो, चालेल.",
+     "checked": false,
+     "r": "はい だいじょうぶ です",
+     "re": "talk:ja:restaurant:3",
+     "dev": "हाइ दाइजोबु देसु"
+    },
+    {
+     "id": "talk:ja:restaurant:5",
+     "topic": "restaurant",
+     "sort": 5,
+     "t": "すみません！",
+     "e": "Excuse me! (calling the staff over)",
+     "mr": "अहो, ऐका!",
+     "checked": false,
+     "r": "すみません",
+     "dev": "सुमिमासें"
+    },
+    {
+     "id": "talk:ja:restaurant:6",
+     "topic": "restaurant",
+     "sort": 6,
+     "t": "ご注文はお決まりですか。",
+     "e": "Are you ready to order?",
+     "mr": "ऑर्डर ठरली का?",
+     "checked": false,
+     "r": "ごちゅうもん わ おきまり です か",
+     "dev": "गोचुउमों वा ओकिमारि देसु का"
+    },
+    {
+     "id": "talk:ja:restaurant:7",
+     "topic": "restaurant",
+     "sort": 7,
+     "t": "えっと、これとこれください。",
+     "e": "Um, this and this, please.",
+     "mr": "हं, हे आणि हे द्या.",
+     "checked": false,
+     "r": "えっと これ と これ ください",
+     "re": "talk:ja:restaurant:6",
+     "dev": "एत्तो कोरे तो कोरे कुदासाइ"
+    },
+    {
+     "id": "talk:ja:restaurant:8",
+     "topic": "restaurant",
+     "sort": 8,
+     "t": "とりあえず生ビール二つ。",
+     "e": "Two draught beers to start.",
+     "mr": "आधी दोन ड्राफ्ट बिअर.",
+     "checked": false,
+     "r": "とりあえず なまびーる ふたつ",
+     "dev": "तोरिआएज़ु नामाबीरु फुतात्सु"
+    },
+    {
+     "id": "talk:ja:restaurant:9",
+     "topic": "restaurant",
+     "sort": 9,
+     "t": "おすすめは何ですか。",
+     "e": "What do you recommend?",
+     "mr": "तुम्ही काय सुचवाल?",
+     "checked": false,
+     "r": "おすすめ わ なん です か",
+     "dev": "ओसुसुमे वा नां देसु का"
+    },
+    {
+     "id": "talk:ja:restaurant:10",
+     "topic": "restaurant",
+     "sort": 10,
+     "t": "これ、辛いですか。",
+     "e": "Is this spicy?",
+     "mr": "हे तिखट आहे का?",
+     "checked": false,
+     "r": "これ からい です か",
+     "dev": "कोरे काराइ देसु का"
+    },
+    {
+     "id": "talk:ja:restaurant:11",
+     "topic": "restaurant",
+     "sort": 11,
+     "t": "お水ください。",
+     "e": "Water, please.",
+     "mr": "पाणी द्या.",
+     "checked": false,
+     "r": "おみず ください",
+     "dev": "ओमिज़ु कुदासाइ"
+    },
+    {
+     "id": "talk:ja:restaurant:12",
+     "topic": "restaurant",
+     "sort": 12,
+     "t": "お会計お願いします。",
+     "e": "The bill, please.",
+     "mr": "बिल द्या.",
+     "checked": false,
+     "r": "おかいけい おねがい します",
+     "dev": "ओकाइकेइ ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:restaurant:13",
+     "topic": "restaurant",
+     "sort": 13,
+     "t": "ご一緒でよろしいですか。",
+     "e": "All on one bill?",
+     "mr": "एकत्र बिल करू का?",
+     "checked": false,
+     "r": "ごいっしょ で よろしい です か",
+     "dev": "गोइश्शो दे योरोशिइ देसु का"
+    },
+    {
+     "id": "talk:ja:restaurant:14",
+     "topic": "restaurant",
+     "sort": 14,
+     "t": "別々でお願いします。",
+     "e": "Separately, please.",
+     "mr": "वेगवेगळं करा.",
+     "checked": false,
+     "r": "べつべつ で おねがい します",
+     "re": "talk:ja:restaurant:13",
+     "dev": "बेत्सुबेत्सु दे ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:restaurant:15",
+     "topic": "restaurant",
+     "sort": 15,
+     "t": "ごちそうさまでした。",
+     "e": "Thank you, that was delicious. (as you leave)",
+     "mr": "जेवण छान झालं, धन्यवाद.",
+     "checked": false,
+     "r": "ごちそうさま でした",
+     "dev": "गोचिसोसामा देशिता"
+    }
+   ]
   }
  ]
 }
