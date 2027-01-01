@@ -13,7 +13,7 @@
 #   e  - English meaning
 #   mr - Marathi meaning (male speaker's forms; see speaker below)
 #   dev - optional Devanagari override; otherwise it is made from r
-#         (used for まあ and じゃあ: the converter writes माआ and जाआ, the long vowel is मा and जा)
+#         (used for まあ, じゃあ and へえ: the converter writes माआ, जाआ and हेए; the long vowel is मा, जा and हे)
 #   re - optional: the number of the line in the same topic that this line answers. In the session
 #        the other person's line is shown and played first, then you say this one.
 # Topics run in the order they come up in the speaking session.
@@ -97,3 +97,22 @@ topics:
       - {t: "料理とか、旅行とかです。", r: "りょうり とか りょこう とか です", e: "Cooking, travel, that kind of thing.", mr: "स्वयंपाक, प्रवास, असंच काहीतरी.", re: 12}
       - {t: "どこに住んでるんですか。", r: "どこ に すんでるん です か", e: "Where do you live?", mr: "तुम्ही कुठे राहता?"}
       - {t: "お会いできてよかったです。", r: "おあい できて よかった です", e: "It was nice meeting you.", mr: "तुम्हाला भेटून छान वाटलं."}
+
+  - id: reactions
+    title: Reactions
+    lines:
+      - {t: "昨日、財布なくしちゃって。", r: "きのう さいふ なくしちゃって", e: "I lost my wallet yesterday.", mr: "काल माझं पाकीट हरवलं."}
+      - {t: "えー、大丈夫？", r: "えー だいじょうぶ", e: "Oh no, are you OK? (casual)", mr: "अरे बापरे, ठीक आहेस ना?", re: 1}
+      - {t: "来月、結婚するんです。", r: "らいげつ けっこんするん です", e: "I'm getting married next month.", mr: "मी पुढच्या महिन्यात लग्न करतोय."}
+      - {t: "え、おめでとうございます！", r: "え おめでとう ございます", e: "Oh, congratulations!", mr: "अरे वा, अभिनंदन!", re: 3}
+      - {t: "週末、京都に行ってきました。", r: "しゅうまつ きょうと に いって きました", e: "I went to Kyoto at the weekend.", mr: "वीकेंडला मी क्योटोला जाऊन आलो."}
+      - {t: "いいですね！どうでした？", r: "いい です ね どう でした", e: "Nice! How was it?", mr: "छान! कसं होतं?", re: 5}
+      - {t: "昨日、全然寝てないんだ。", r: "きのう ぜんぜん ねてないんだ", e: "I didn't sleep at all last night.", mr: "काल रात्री मी अजिबात झोपलो नाही."}
+      - {t: "大変だったね。", r: "たいへん だった ね", e: "That sounds rough. (casual)", mr: "खूप त्रास झाला असेल ना.", re: 7}
+      - {t: "試験、受かったよ！", r: "しけん うかった よ", e: "I passed the exam!", mr: "मी परीक्षा पास झालो!"}
+      - {t: "まじで？すごい！", r: "まじ で すごい", e: "Seriously? Amazing! (casual)", mr: "खरंच? भारीच!", re: 9}
+      - {t: "へえ、そうなんですね。", r: "へえ そうなん です ね", dev: "हे सोनां देसु ने", e: "Oh, really? I see.", mr: "अच्छा, असं आहे होय."}
+      - {t: "なるほど。", r: "なるほど", e: "I see. / That makes sense.", mr: "अच्छा, समजलं."}
+      - {t: "たしかに。", r: "たしかに", e: "True. / Good point.", mr: "खरंय."}
+      - {t: "うそでしょ？", r: "うそ でしょ", e: "No way! (casual)", mr: "काय सांगतोस!"}
+      - {t: "よかったですね。", r: "よかった です ね", e: "I'm glad for you.", mr: "छान झालं."}
