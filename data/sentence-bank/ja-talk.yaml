@@ -41,3 +41,21 @@ topics:
       - {t: "お先に失礼します。", r: "おさきに しつれい します", e: "I'll be heading off now. (leaving before others)", mr: "मी आता निघतो."}
       - {t: "お疲れさまでした。", r: "おつかれさま でした", e: "See you, thanks for today.", mr: "ठीक आहे, या.", re: 14}
       - {t: "じゃあ、またね。", r: "じゃあ また ね", dev: "जा माता ने", e: "See you! (casual)", mr: "चल, पुन्हा भेटू."}
+
+  - id: konbini
+    title: Convenience store
+    lines:
+      - {t: "これ、お願いします。", r: "これ おねがい します", e: "This, please. (putting it on the counter)", mr: "हे द्या."}
+      - {t: "袋ご利用ですか。", r: "ふくろ ごりよう です か", e: "Do you need a bag?", mr: "पिशवी हवी आहे का?"}
+      - {t: "あ、大丈夫です。", r: "あ だいじょうぶ です", e: "Oh, no thanks.", mr: "नको, ठीक आहे.", re: 2}
+      - {t: "温めますか。", r: "あたためます か", e: "Shall I heat it up?", mr: "गरम करून देऊ का?"}
+      - {t: "はい、お願いします。", r: "はい おねがい します", e: "Yes, please.", mr: "हो, करा.", re: 4}
+      - {t: "お箸おつけしますか。", r: "おはし おつけ します か", e: "Would you like chopsticks?", mr: "चॉपस्टिक्स देऊ का?"}
+      - {t: "いえ、いらないです。", r: "いえ いらない です", e: "No, I don't need them.", mr: "नाही, नकोत.", re: 6}
+      - {t: "ポイントカードはお持ちですか。", r: "ぽいんとかーど わ おもち です か", e: "Do you have a points card?", mr: "पॉइंट कार्ड आहे का?"}
+      - {t: "いえ、ないです。", r: "いえ ない です", e: "No, I don't.", mr: "नाही, नाहीये.", re: 8}
+      - {t: "お支払いはどうされますか。", r: "おしはらい わ どう されます か", e: "How would you like to pay?", mr: "पैसे कसे देणार?"}
+      - {t: "カードでお願いします。", r: "かーど で おねがい します", e: "By card, please.", mr: "कार्डने देतो.", re: 10}
+      - {t: "レシートはいりますか。", r: "れしーと わ いります か", e: "Do you want the receipt?", mr: "पावती हवी आहे का?"}
+      - {t: "大丈夫です。", r: "だいじょうぶ です", e: "No, thank you.", mr: "नको, राहू द्या.", re: 12}
+      - {t: "すみません、トイレ借りてもいいですか。", r: "すみません といれ かりても いい です か", e: "Excuse me, may I use the toilet?", mr: "माफ करा, टॉयलेट वापरू का?"}

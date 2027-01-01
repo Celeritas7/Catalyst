@@ -192,6 +192,172 @@
      "dev": "जा माता ने"
     }
    ]
+  },
+  {
+   "id": "konbini",
+   "title": "Convenience store",
+   "lines": [
+    {
+     "id": "talk:ja:konbini:1",
+     "topic": "konbini",
+     "sort": 1,
+     "t": "これ、お願いします。",
+     "e": "This, please. (putting it on the counter)",
+     "mr": "हे द्या.",
+     "checked": false,
+     "r": "これ おねがい します",
+     "dev": "कोरे ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:konbini:2",
+     "topic": "konbini",
+     "sort": 2,
+     "t": "袋ご利用ですか。",
+     "e": "Do you need a bag?",
+     "mr": "पिशवी हवी आहे का?",
+     "checked": false,
+     "r": "ふくろ ごりよう です か",
+     "dev": "फुकुरो गोरियो देसु का"
+    },
+    {
+     "id": "talk:ja:konbini:3",
+     "topic": "konbini",
+     "sort": 3,
+     "t": "あ、大丈夫です。",
+     "e": "Oh, no thanks.",
+     "mr": "नको, ठीक आहे.",
+     "checked": false,
+     "r": "あ だいじょうぶ です",
+     "re": "talk:ja:konbini:2",
+     "dev": "आ दाइजोबु देसु"
+    },
+    {
+     "id": "talk:ja:konbini:4",
+     "topic": "konbini",
+     "sort": 4,
+     "t": "温めますか。",
+     "e": "Shall I heat it up?",
+     "mr": "गरम करून देऊ का?",
+     "checked": false,
+     "r": "あたためます か",
+     "dev": "आतातामेमासु का"
+    },
+    {
+     "id": "talk:ja:konbini:5",
+     "topic": "konbini",
+     "sort": 5,
+     "t": "はい、お願いします。",
+     "e": "Yes, please.",
+     "mr": "हो, करा.",
+     "checked": false,
+     "r": "はい おねがい します",
+     "re": "talk:ja:konbini:4",
+     "dev": "हाइ ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:konbini:6",
+     "topic": "konbini",
+     "sort": 6,
+     "t": "お箸おつけしますか。",
+     "e": "Would you like chopsticks?",
+     "mr": "चॉपस्टिक्स देऊ का?",
+     "checked": false,
+     "r": "おはし おつけ します か",
+     "dev": "ओहाशि ओत्सुके शिमासु का"
+    },
+    {
+     "id": "talk:ja:konbini:7",
+     "topic": "konbini",
+     "sort": 7,
+     "t": "いえ、いらないです。",
+     "e": "No, I don't need them.",
+     "mr": "नाही, नकोत.",
+     "checked": false,
+     "r": "いえ いらない です",
+     "re": "talk:ja:konbini:6",
+     "dev": "इए इरानाइ देसु"
+    },
+    {
+     "id": "talk:ja:konbini:8",
+     "topic": "konbini",
+     "sort": 8,
+     "t": "ポイントカードはお持ちですか。",
+     "e": "Do you have a points card?",
+     "mr": "पॉइंट कार्ड आहे का?",
+     "checked": false,
+     "r": "ぽいんとかーど わ おもち です か",
+     "dev": "पोइंतोकादो वा ओमोचि देसु का"
+    },
+    {
+     "id": "talk:ja:konbini:9",
+     "topic": "konbini",
+     "sort": 9,
+     "t": "いえ、ないです。",
+     "e": "No, I don't.",
+     "mr": "नाही, नाहीये.",
+     "checked": false,
+     "r": "いえ ない です",
+     "re": "talk:ja:konbini:8",
+     "dev": "इए नाइ देसु"
+    },
+    {
+     "id": "talk:ja:konbini:10",
+     "topic": "konbini",
+     "sort": 10,
+     "t": "お支払いはどうされますか。",
+     "e": "How would you like to pay?",
+     "mr": "पैसे कसे देणार?",
+     "checked": false,
+     "r": "おしはらい わ どう されます か",
+     "dev": "ओशिहाराइ वा दो सारेमासु का"
+    },
+    {
+     "id": "talk:ja:konbini:11",
+     "topic": "konbini",
+     "sort": 11,
+     "t": "カードでお願いします。",
+     "e": "By card, please.",
+     "mr": "कार्डने देतो.",
+     "checked": false,
+     "r": "かーど で おねがい します",
+     "re": "talk:ja:konbini:10",
+     "dev": "कादो दे ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:konbini:12",
+     "topic": "konbini",
+     "sort": 12,
+     "t": "レシートはいりますか。",
+     "e": "Do you want the receipt?",
+     "mr": "पावती हवी आहे का?",
+     "checked": false,
+     "r": "れしーと わ いります か",
+     "dev": "रेशीतो वा इरिमासु का"
+    },
+    {
+     "id": "talk:ja:konbini:13",
+     "topic": "konbini",
+     "sort": 13,
+     "t": "大丈夫です。",
+     "e": "No, thank you.",
+     "mr": "नको, राहू द्या.",
+     "checked": false,
+     "r": "だいじょうぶ です",
+     "re": "talk:ja:konbini:12",
+     "dev": "दाइजोबु देसु"
+    },
+    {
+     "id": "talk:ja:konbini:14",
+     "topic": "konbini",
+     "sort": 14,
+     "t": "すみません、トイレ借りてもいいですか。",
+     "e": "Excuse me, may I use the toilet?",
+     "mr": "माफ करा, टॉयलेट वापरू का?",
+     "checked": false,
+     "r": "すみません といれ かりても いい です か",
+     "dev": "सुमिमासें तोइरे कारितेमो इइ देसु का"
+    }
+   ]
   }
  ]
 }
