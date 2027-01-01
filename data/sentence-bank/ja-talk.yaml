@@ -171,3 +171,21 @@ topics:
       - {t: "東京駅までお願いします。", r: "とうきょうえき まで おねがい します", e: "Tokyo Station, please.", mr: "टोकियो स्टेशनला चला.", re: 11}
       - {t: "ここで大丈夫です。", r: "ここ で だいじょうぶ です", e: "Here is fine. (stopping a taxi)", mr: "इथेच थांबवा."}
       - {t: "道に迷っちゃいました。", r: "みち に まよっちゃいました", e: "I've got lost.", mr: "मी रस्ता चुकलोय."}
+
+  - id: plans
+    title: Plans and meeting up
+    lines:
+      - {t: "何時にする？", r: "なんじ に する", e: "What time shall we make it? (casual)", mr: "किती वाजता भेटायचं?"}
+      - {t: "七時はどう？", r: "しちじ わ どう", e: "How about seven?", mr: "सात वाजता चालेल?", re: 1}
+      - {t: "どこで待ち合わせする？", r: "どこ で まちあわせ する", e: "Where shall we meet?", mr: "कुठे भेटायचं?"}
+      - {t: "駅の改札でいい？", r: "えき の かいさつ で いい", e: "At the station ticket gates, OK?", mr: "स्टेशनच्या गेटजवळ चालेल?", re: 3}
+      - {t: "明日、大丈夫？", r: "あした だいじょうぶ", e: "Still OK for tomorrow?", mr: "उद्याचं ठरलंय ना?"}
+      - {t: "うん、楽しみにしてる。", r: "うん たのしみ に してる", e: "Yeah, I'm looking forward to it.", mr: "हो, वाट पाहतोय.", re: 5}
+      - {t: "ごめん、十分ぐらい遅れる。", r: "ごめん じゅっぷん ぐらい おくれる", e: "Sorry, I'll be about ten minutes late.", mr: "सॉरी, दहा मिनिटं उशीर होईल."}
+      - {t: "今どこ？", r: "いま どこ", e: "Where are you now?", mr: "आता कुठे आहेस?"}
+      - {t: "もうすぐ着く。", r: "もう すぐ つく", e: "Almost there.", mr: "पोचतोच आहे.", re: 8}
+      - {t: "どこにいる？", r: "どこ に いる", e: "Where are you? (when you've both arrived)", mr: "तू नक्की कुठे आहेस?"}
+      - {t: "改札の前にいるよ。", r: "かいさつ の まえ に いる よ", e: "I'm in front of the ticket gates.", mr: "मी गेटसमोर आहे.", re: 10}
+      - {t: "今着いた。", r: "いま ついた", e: "I've just got here.", mr: "आत्ताच पोचलो."}
+      - {t: "予定変わっちゃった、ごめん。", r: "よてい かわっちゃった ごめん", e: "My plans changed, sorry.", mr: "माझा प्लॅन बदलला, सॉरी."}
+      - {t: "じゃあ、来週にしよう。", r: "じゃあ らいしゅう に しよう", dev: "जा राइशुउ नि शियो", e: "Let's make it next week then.", mr: "मग पुढच्या आठवड्यात करूया."}
