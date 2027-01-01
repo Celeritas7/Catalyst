@@ -19,10 +19,10 @@ for body,mime in [(b'', 'audio/mpeg'),(b'<html>bad</html>','audio/mpeg'),(tone,'
     try:a.verified_manifest('my',[text],{'m':'Male','f':'Female'},{'m':[key],'f':[]},get=lambda p,l:(body,mime))
     except ValueError:pass
     else:raise AssertionError('bad audio accepted')
-assert a.texts_for('my') and len(a.texts_for("my"))==177
+assert a.texts_for('my') and len(a.texts_for("my"))==190
 print('Audio inventory verified with synthetic files; no remote requests')
 `;
   const result=spawnSync('python3',['-c',script],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);
   const env={...process.env};for(const name of ['SUPABASE_SERVICE_KEY','AZURE_SPEECH_KEY','AZURE_SPEECH_REGION'])delete env[name];
-  const dry=spawnSync('python3',['tools/gen_catalyst_audio.py','--lang','my','--dry-run'],{env,encoding:'utf8'});assert.equal(dry.status,0,dry.stderr);assert.match(dry.stdout,/177 unique texts/);assert.match(dry.stdout,/nothing generated or uploaded/);
+  const dry=spawnSync('python3',['tools/gen_catalyst_audio.py','--lang','my','--dry-run'],{env,encoding:'utf8'});assert.equal(dry.status,0,dry.stderr);assert.match(dry.stdout,/190 unique texts/);assert.match(dry.stdout,/nothing generated or uploaded/);
 });

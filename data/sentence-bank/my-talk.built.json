@@ -614,6 +614,145 @@
      "dev": "सुसुपाउं ह्निʼथाउंबा"
     }
    ]
+  },
+  {
+   "id": "shopping",
+   "title": "Shopping and prices",
+   "lines": [
+    {
+     "id": "talk:my:shopping:1",
+     "topic": "shopping",
+     "sort": 1,
+     "t": "ဒါ ဘယ်လောက်လဲ။",
+     "e": "How much is this?",
+     "mr": "हे किती?",
+     "checked": false,
+     "dev": "दा भैलाउʼले"
+    },
+    {
+     "id": "talk:my:shopping:2",
+     "topic": "shopping",
+     "sort": 2,
+     "t": "တစ်ထောင့်ငါးရာပါ။",
+     "e": "It's 1,500 kyat.",
+     "mr": "पंधराशे.",
+     "checked": false,
+     "re": "talk:my:shopping:1",
+     "dev": "तिʼथाउंङायाबा"
+    },
+    {
+     "id": "talk:my:shopping:3",
+     "topic": "shopping",
+     "sort": 3,
+     "t": "ဈေးကြီးတယ်။",
+     "e": "That's expensive.",
+     "mr": "महाग आहे.",
+     "checked": false,
+     "dev": "झेचीदे"
+    },
+    {
+     "id": "talk:my:shopping:4",
+     "topic": "shopping",
+     "sort": 4,
+     "t": "လျှော့ပေးလို့ ရမလား။",
+     "e": "Can you lower the price?",
+     "mr": "थोडं कमी करता का?",
+     "checked": false,
+     "dev": "शोपेलो यमला"
+    },
+    {
+     "id": "talk:my:shopping:5",
+     "topic": "shopping",
+     "sort": 5,
+     "t": "ဘယ်လောက် ပေးမလဲ။",
+     "e": "How much will you pay?",
+     "mr": "तुम्ही किती द्याल?",
+     "checked": false,
+     "re": "talk:my:shopping:4",
+     "dev": "भैलाउʼ पेमले"
+    },
+    {
+     "id": "talk:my:shopping:6",
+     "topic": "shopping",
+     "sort": 6,
+     "t": "တစ်ထောင်ဆို ယူမယ်။",
+     "e": "I'll take it for 1,000.",
+     "mr": "हजाराला असेल तर घेतो.",
+     "checked": false,
+     "re": "talk:my:shopping:5",
+     "dev": "तिʼथाउंसो यूमै"
+    },
+    {
+     "id": "talk:my:shopping:7",
+     "topic": "shopping",
+     "sort": 7,
+     "t": "ဒါ ယူမယ်။",
+     "e": "I'll take this.",
+     "mr": "हे घेतो.",
+     "checked": false,
+     "dev": "दा यूमै"
+    },
+    {
+     "id": "talk:my:shopping:8",
+     "topic": "shopping",
+     "sort": 8,
+     "t": "တခြား အရောင် ရှိလား။",
+     "e": "Do you have another colour?",
+     "mr": "दुसरा रंग आहे का?",
+     "checked": false,
+     "dev": "तछा अयाउं शिला"
+    },
+    {
+     "id": "talk:my:shopping:9",
+     "topic": "shopping",
+     "sort": 9,
+     "t": "ကြည့်ရုံပါ။",
+     "e": "Just looking.",
+     "mr": "फक्त बघतोय.",
+     "checked": false,
+     "dev": "चीयोंबा"
+    },
+    {
+     "id": "talk:my:shopping:10",
+     "topic": "shopping",
+     "sort": 10,
+     "t": "ကေပေး နဲ့ ပေးလို့ရလား။",
+     "e": "Can I pay with KPay?",
+     "mr": "KPay ने देता येईल का?",
+     "checked": false,
+     "dev": "केपे नै पेलोयला"
+    },
+    {
+     "id": "talk:my:shopping:11",
+     "topic": "shopping",
+     "sort": 11,
+     "t": "ပိုက်ဆံ အကြွေ မရှိဘူး။",
+     "e": "I don't have small change.",
+     "mr": "माझ्याकडे सुटे पैसे नाहीत.",
+     "checked": false,
+     "dev": "पाइʼसं अच्वे मशिबू"
+    },
+    {
+     "id": "talk:my:shopping:12",
+     "topic": "shopping",
+     "sort": 12,
+     "t": "အိတ် တစ်လုံး ပေးပါ။",
+     "e": "A bag, please.",
+     "mr": "एक पिशवी द्या.",
+     "checked": false,
+     "dev": "एʼ तिʼलों पेबा"
+    },
+    {
+     "id": "talk:my:shopping:13",
+     "topic": "shopping",
+     "sort": 13,
+     "t": "နောက်မှ ပြန်လာမယ်။",
+     "e": "I'll come back later.",
+     "mr": "मी नंतर परत येतो.",
+     "checked": false,
+     "dev": "नाउʼह्म प्यंलामै"
+    }
+   ]
   }
  ]
 }
