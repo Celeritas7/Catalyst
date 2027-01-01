@@ -275,6 +275,14 @@ apologising, declining, reporting progress, asking permission, saying
    are appended to `politeness:ja` (indices 23–26), pinned to content commit
    `d50e126eb7eace9e202e049392f0f746f8d00214`. Choice answers in order:
    いたしかねます, できません, いたしかねます, できません.
+3. **7H-3 Reporting progress** (`ja-work-progress`): 〜次第 (verb stem + 次第:
+   as soon as A happens, I will do B; formal, your own next step) versus 〜たら
+   (a general "when", casual, and also for past or unexpected events, which 次第
+   cannot express). A detail shows a full report pairing 〜ております with 次第 and
+   warns against 次第に ("gradually"). Four new examples are appended to
+   `politeness:ja` (indices 27–30), pinned to content commit
+   `698bbb879adcc4f24a78dc30f7941a9346d4c0b8`. Each choice has its own pair of
+   full forms; answers in order: でき次第, 終わったら, 届き次第, 着いたら.
 
 Next after 7F: the final 7G device check.
 

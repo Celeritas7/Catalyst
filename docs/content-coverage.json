@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "29db2344afdff42bfa61357d4e6cdc761eb846afff98fd14736ec5a38815d202"
+      "sha256": "e788766b4c4c1777c7149b8bb33e26e4fdb4dd34eb5beebb014586d57811c394"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "5f21eead76a7571d4abfac1a3d4159489f29e76d7916da608bb15c8f2805b377"
+      "sha256": "971be6197d967104c80b4aed3efa33aae635ada0c5fe66711fffdc86178105ac"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "f1e56be40d1f65cf322f84b0313da6324884e04c9ad6f53af34347ae4724c925"
+      "sha256": "a94f012551280a0b8a70bf3912ad89424bdd6f4bcc59a7224578bfebe09cb87c"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "f8b882b9d1c738e2a48144dd76a63528d22d621d5ef0415618a5bbff658bfa46"
+      "sha256": "73066364e8d1d08d73c4957fa957cf6b99cffafd62ad961c838c3c26a3494fab"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 80,
+      "examples": 84,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 9,
+      "guidedActivities": 10,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 80,
+          "available": 84,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 80,
+          "available": 84,
           "missing": 0,
           "gaps": []
         }
@@ -909,6 +909,70 @@
         {
           "label": "バイトル: 「できない」の敬語と言い換え表現",
           "url": "https://www.baitoru.com/contents/list/detail/id=3787"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-progress",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Workplace progress reports: formal 〜次第 for your next step, and general 〜たら in casual talk and for past events.",
+          "mr": "कार्यालयीन प्रगती अहवाल: पुढच्या कामासाठी औपचारिक 〜次第, आणि सहज गप्पांत व भूतकाळासाठी सर्वसाधारण 〜たら."
+        },
+        "sense": {
+          "en": "Promising your next step as soon as something happens versus a general “when”, in four explicit made-up situations.",
+          "mr": "चार स्पष्ट काल्पनिक प्रसंगांत काहीतरी होताच पुढचे काम करण्याचे वचन आणि सर्वसाधारण “…की” यातील फरक."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples and draft Marathi/English explanations. No learner notes or real messages were used. The linked references describe these forms.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेले संदर्भ या रूपांचे वर्णन करतात."
+        },
+        "sourceRevision": "698bbb879adcc4f24a78dc30f7941a9346d4c0b8",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 27,
+            "text": "確認でき次第、ご連絡いたします。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 28,
+            "text": "終わったら、ランチに行こう。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 29,
+            "text": "データが届き次第、皆様に共有いたします。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 30,
+            "text": "会社に着いたら、会議はもう始まっていました。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored progress-report examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/698bbb879adcc4f24a78dc30f7941a9346d4c0b8/data/grammar.yaml"
+        },
+        {
+          "label": "Bunpro: 次第 (as soon as)",
+          "url": "https://bunpro.jp/grammar_points/%E6%AC%A1%E7%AC%AC"
+        },
+        {
+          "label": "Bunpro: たら (when, if)",
+          "url": "https://bunpro.jp/grammar_points/%E3%81%9F%E3%82%89"
         }
       ]
     }

@@ -1,11 +1,12 @@
 {
   "schemaVersion": 1,
-  "buildId": "ae02f76bdea26a8dbea2",
-  "contentVersion": "5f21eead76a7571d4abfac1a3d4159489f29e76d7916da608bb15c8f2805b377",
+  "buildId": "cf4b02e786204fe10e1e",
+  "contentVersion": "971be6197d967104c80b4aed3efa33aae635ada0c5fe66711fffdc86178105ac",
   "audio": {
     "version": 1,
     "languages": {
       "ja": {
+        "083e2030": "e7f7655400ab82d9e04337773c1e9f9095e99041a229369b153f137e5fb7e7d0",
         "08709dff": "84bbb6ca83ab9eaedcc4efa7452335fad4ca0759ffb1413b83ccd27045be4169",
         "08ee393b": "0a54e8481eda91b79d2e5bc9184c3ede71b538bdcdd43162e0450e14dd49d5e6",
         "0edc7f82": "b709656e18ea5393a4b41d5ca6ab5ba8661e448748d0a34d852801e166c4b519",
@@ -24,11 +25,14 @@
         "3ef15553": "7e427223ca76beb3f87dc123060c22ddd9277d577dd9aacfea77d1f15d163642",
         "417e0885": "2048ea83e49d8b4e3b0d46acbff260d6c981a29a1a290801460516760009cf49",
         "49b5fef1": "afb885ee98d0be61332963f478072de5922758bb5265d5eb90efe7238b554ee0",
+        "4ae18574": "faf02d742c112a73d632e88d1af6c3a23143c6361755f6c2939aaae43a0b75b3",
         "4b526895": "329a0dc9819a8112e9ca48c687f3756489c57ac1899b5fc844236514ed492677",
         "4b5a79b3": "4c634ab89362c5d7559dd0d311ee04ebfe9b130c68d2abd5f92720bf8d518532",
+        "4c987ec4": "618bb62d40ddf6ef0b2109fdf5e894488974c3e476ba29ef9da147c5ea4c60f4",
         "4f1ba221": "d7a81eabcd6fe1e484e40ea0b09d76d27ab9c1555f7b128f90c3218da91cfb30",
         "4f9cb9d6": "8ec81ea0cc316902436cb640ae525d8b41448dd19d00443a71130ad198a8c347",
         "52933e20": "b0f155232d0c3fb638ed01d4069b8d0486b1384e4e06e10b03e2af3aa68fc51d",
+        "541c7c9c": "9d2509dba57eb5a24020fde9f61b783b61cb4d7f0380c0059d8b9f47a39c758d",
         "57ffd8c0": "0b10849c20444a439036e94f5c5f4545769ad6ed0b9891f65121f22467c90af6",
         "693e70f9": "3bef8aef7498f150b8969259e0042bd0596c15e9809e03818415842fc656a125",
         "69e5222a": "ceca38b61fdb5ce14bf45880206ed928b27f658cc1bc11723c3b7c169db6ef05",
@@ -270,7 +274,7 @@
   "worker": {
     "url": "./sw.js",
     "protocol": 1,
-    "buildId": "ae02f76bdea26a8dbea2"
+    "buildId": "cf4b02e786204fe10e1e"
   },
   "packages": {
     "@fontsource-variable/dm-sans": "5.3.0",
@@ -300,7 +304,7 @@
       "url": "./index.html",
       "kind": "document",
       "bytes": 969,
-      "sha256": "dc6c8e9dd1de8db24191cddb311d5208f191d4e6d22cb9e1b1fa411e3ba81a21"
+      "sha256": "f7e19881f02f31efff943cb6be4d293364c75a4001d43bba35bc86a9e9f7d541"
     },
     {
       "url": "./assets/dm-sans-latin-ext-wght-normal.a5d38fe99f930275.woff2",
@@ -1767,16 +1771,16 @@
       "sha256": "dbf34668f08bf54de11efa4c956c1ce830812648acbabc1d2d7610e06abd1be3"
     },
     {
-      "url": "./assets/runtime.74b264e7c70caa57.js",
+      "url": "./assets/runtime.4521deda9a54c588.js",
       "kind": "script",
-      "bytes": 1130136,
-      "sha256": "74b264e7c70caa57a7dcd7e90e3f80ec80cdebc3f8cc4066dd407484406bdd70"
+      "bytes": 1152394,
+      "sha256": "4521deda9a54c588f34d403f5609265e5509262175807b7feb28309c26bae758"
     },
     {
-      "url": "./assets/app.af4e5fe81cd35cfb.js",
+      "url": "./assets/app.33972265ff7f0936.js",
       "kind": "script",
-      "bytes": 244017,
-      "sha256": "af4e5fe81cd35cfb04350f456339976ef6754a6f7aae056a2d6262b19909a6cc"
+      "bytes": 244035,
+      "sha256": "33972265ff7f0936984ec2588501aa4c1da9af4b771a4ebbd17e4eafeaebee99"
     },
     {
       "url": "./assets/THIRD-PARTY-LICENSES.081438bf7f6852de.txt",
@@ -1809,5 +1813,5 @@
       "sha256": "3656a06b513676d4d6cd40c036b932ff20546e8013a3f4ea971d4d8a22f45d63"
     }
   ],
-  "totalBytes": 12214353
+  "totalBytes": 12236629
 }
