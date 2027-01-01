@@ -116,3 +116,22 @@ topics:
       - {t: "たしかに。", r: "たしかに", e: "True. / Good point.", mr: "खरंय."}
       - {t: "うそでしょ？", r: "うそ でしょ", e: "No way! (casual)", mr: "काय सांगतोस!"}
       - {t: "よかったですね。", r: "よかった です ね", e: "I'm glad for you.", mr: "छान झालं."}
+
+  - id: friends
+    title: Friends and asking someone out
+    lines:
+      - {t: "週末、空いてる？", r: "しゅうまつ あいてる", e: "Are you free this weekend? (casual)", mr: "वीकेंडला वेळ आहे का?"}
+      - {t: "うん、空いてるよ。", r: "うん あいてる よ", e: "Yeah, I'm free.", mr: "हो, वेळ आहे.", re: 1}
+      - {t: "今度ご飯行きませんか。", r: "こんど ごはん いきません か", e: "Would you like to get dinner sometime?", mr: "कधीतरी जेवायला जाऊया का?"}
+      - {t: "何食べたい？", r: "なに たべたい", e: "What do you feel like eating?", mr: "काय खायचंय?"}
+      - {t: "なんでもいいよ。", r: "なんでも いい よ", e: "Anything's fine.", mr: "काहीही चालेल.", re: 4}
+      - {t: "ライン交換しない？", r: "らいん こうかん しない", e: "Shall we swap LINE?", mr: "LINE वर ॲड करूया का?"}
+      - {t: "いいよ。", r: "いい よ", e: "Sure.", mr: "हो, चालेल.", re: 6}
+      - {t: "笑顔が素敵ですね。", r: "えがお が すてき です ね", e: "You have a lovely smile.", mr: "तुमचं हसू खूप छान आहे."}
+      - {t: "服、似合ってるね。", r: "ふく にあってる ね", e: "That outfit really suits you.", mr: "हे कपडे तुला छान दिसतात."}
+      - {t: "一緒にいると楽しい。", r: "いっしょ に いる と たのしい", e: "I have fun when I'm with you.", mr: "तुझ्यासोबत असताना मजा येते."}
+      - {t: "今日、楽しかったね。", r: "きょう たのしかった ね", e: "Today was fun, wasn't it?", mr: "आज मजा आली ना?"}
+      - {t: "うん、また会いたいな。", r: "うん また あいたい な", e: "Yeah. I'd like to see you again.", mr: "हो. तुला पुन्हा भेटायला आवडेल.", re: 11}
+      - {t: "ごめん、その日はちょっと…。", r: "ごめん その ひ わ ちょっと", e: "Sorry, that day's a bit... (a soft no)", mr: "सॉरी, त्या दिवशी जरा..."}
+      - {t: "じゃあ、また今度ね。", r: "じゃあ また こんど ね", dev: "जा माता कोंदो ने", e: "OK, another time then.", mr: "ठीक आहे, पुन्हा कधीतरी.", re: 13}
+      - {t: "家着いたら連絡してね。", r: "いえ ついたら れんらく して ね", e: "Let me know when you get home.", mr: "घरी पोचल्यावर कळव हं."}

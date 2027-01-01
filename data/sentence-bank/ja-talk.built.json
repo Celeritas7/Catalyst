@@ -887,6 +887,183 @@
      "dev": "योकात्ता देसु ने"
     }
    ]
+  },
+  {
+   "id": "friends",
+   "title": "Friends and asking someone out",
+   "lines": [
+    {
+     "id": "talk:ja:friends:1",
+     "topic": "friends",
+     "sort": 1,
+     "t": "週末、空いてる？",
+     "e": "Are you free this weekend? (casual)",
+     "mr": "वीकेंडला वेळ आहे का?",
+     "checked": false,
+     "r": "しゅうまつ あいてる",
+     "dev": "शुउमात्सु आइतेरु"
+    },
+    {
+     "id": "talk:ja:friends:2",
+     "topic": "friends",
+     "sort": 2,
+     "t": "うん、空いてるよ。",
+     "e": "Yeah, I'm free.",
+     "mr": "हो, वेळ आहे.",
+     "checked": false,
+     "r": "うん あいてる よ",
+     "re": "talk:ja:friends:1",
+     "dev": "उं आइतेरु यो"
+    },
+    {
+     "id": "talk:ja:friends:3",
+     "topic": "friends",
+     "sort": 3,
+     "t": "今度ご飯行きませんか。",
+     "e": "Would you like to get dinner sometime?",
+     "mr": "कधीतरी जेवायला जाऊया का?",
+     "checked": false,
+     "r": "こんど ごはん いきません か",
+     "dev": "कोंदो गोहां इकिमासें का"
+    },
+    {
+     "id": "talk:ja:friends:4",
+     "topic": "friends",
+     "sort": 4,
+     "t": "何食べたい？",
+     "e": "What do you feel like eating?",
+     "mr": "काय खायचंय?",
+     "checked": false,
+     "r": "なに たべたい",
+     "dev": "नानि ताबेताइ"
+    },
+    {
+     "id": "talk:ja:friends:5",
+     "topic": "friends",
+     "sort": 5,
+     "t": "なんでもいいよ。",
+     "e": "Anything's fine.",
+     "mr": "काहीही चालेल.",
+     "checked": false,
+     "r": "なんでも いい よ",
+     "re": "talk:ja:friends:4",
+     "dev": "नांदेमो इइ यो"
+    },
+    {
+     "id": "talk:ja:friends:6",
+     "topic": "friends",
+     "sort": 6,
+     "t": "ライン交換しない？",
+     "e": "Shall we swap LINE?",
+     "mr": "LINE वर ॲड करूया का?",
+     "checked": false,
+     "r": "らいん こうかん しない",
+     "dev": "राइं कोकां शिनाइ"
+    },
+    {
+     "id": "talk:ja:friends:7",
+     "topic": "friends",
+     "sort": 7,
+     "t": "いいよ。",
+     "e": "Sure.",
+     "mr": "हो, चालेल.",
+     "checked": false,
+     "r": "いい よ",
+     "re": "talk:ja:friends:6",
+     "dev": "इइ यो"
+    },
+    {
+     "id": "talk:ja:friends:8",
+     "topic": "friends",
+     "sort": 8,
+     "t": "笑顔が素敵ですね。",
+     "e": "You have a lovely smile.",
+     "mr": "तुमचं हसू खूप छान आहे.",
+     "checked": false,
+     "r": "えがお が すてき です ね",
+     "dev": "एगाओ गा सुतेकि देसु ने"
+    },
+    {
+     "id": "talk:ja:friends:9",
+     "topic": "friends",
+     "sort": 9,
+     "t": "服、似合ってるね。",
+     "e": "That outfit really suits you.",
+     "mr": "हे कपडे तुला छान दिसतात.",
+     "checked": false,
+     "r": "ふく にあってる ね",
+     "dev": "फुकु निआत्तेरु ने"
+    },
+    {
+     "id": "talk:ja:friends:10",
+     "topic": "friends",
+     "sort": 10,
+     "t": "一緒にいると楽しい。",
+     "e": "I have fun when I'm with you.",
+     "mr": "तुझ्यासोबत असताना मजा येते.",
+     "checked": false,
+     "r": "いっしょ に いる と たのしい",
+     "dev": "इश्शो नि इरु तो तानोशिइ"
+    },
+    {
+     "id": "talk:ja:friends:11",
+     "topic": "friends",
+     "sort": 11,
+     "t": "今日、楽しかったね。",
+     "e": "Today was fun, wasn't it?",
+     "mr": "आज मजा आली ना?",
+     "checked": false,
+     "r": "きょう たのしかった ね",
+     "dev": "क्यो तानोशिकात्ता ने"
+    },
+    {
+     "id": "talk:ja:friends:12",
+     "topic": "friends",
+     "sort": 12,
+     "t": "うん、また会いたいな。",
+     "e": "Yeah. I'd like to see you again.",
+     "mr": "हो. तुला पुन्हा भेटायला आवडेल.",
+     "checked": false,
+     "r": "うん また あいたい な",
+     "re": "talk:ja:friends:11",
+     "dev": "उं माता आइताइ ना"
+    },
+    {
+     "id": "talk:ja:friends:13",
+     "topic": "friends",
+     "sort": 13,
+     "t": "ごめん、その日はちょっと…。",
+     "e": "Sorry, that day's a bit... (a soft no)",
+     "mr": "सॉरी, त्या दिवशी जरा...",
+     "checked": false,
+     "r": "ごめん その ひ わ ちょっと",
+     "dev": "गोमें सोनो हि वा चोत्तो"
+    },
+    {
+     "id": "talk:ja:friends:14",
+     "topic": "friends",
+     "sort": 14,
+     "t": "じゃあ、また今度ね。",
+     "e": "OK, another time then.",
+     "mr": "ठीक आहे, पुन्हा कधीतरी.",
+     "checked": false,
+     "r": "じゃあ また こんど ね",
+     "devOverride": "जा माता कोंदो ने",
+     "re": "talk:ja:friends:13",
+     "dev": "जा माता कोंदो ने"
+    },
+    {
+     "id": "talk:ja:friends:15",
+     "topic": "friends",
+     "sort": 15,
+     "t": "家着いたら連絡してね。",
+     "e": "Let me know when you get home.",
+     "mr": "घरी पोचल्यावर कळव हं.",
+     "checked": false,
+     "r": "いえ ついたら れんらく して ね",
+     "dev": "इए त्सुइतारा रेंराकु शिते ने"
+    }
+   ]
   }
  ]
 }
