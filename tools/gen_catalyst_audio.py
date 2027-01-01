@@ -182,7 +182,9 @@ def main() -> None:
 
     # Publicly fetch and verify each eligible recording before publishing sizes,
     # SHA-256 checksums and exact text fingerprints. Existing clients still use m/f.
-    # A failed verification leaves the previous manifest unchanged.
+    # A failed verification leaves the previous manifest unchanged. Temporary network
+    # errors are retried per clip, and progress is printed as it goes.
+    print("\nVerifying public recordings before publishing clips.json")
     manifest = verified_manifest(lang, texts, {"m": male, "f": female}, have, RATE)
     upload(f"{FOLDER}/{lang}/clips.json", json.dumps(manifest, ensure_ascii=False).encode("utf-8"),
            "application/json", "max-age=60", sb_key)

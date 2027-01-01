@@ -5,9 +5,12 @@ Publish the resulting clips.json only through a separately authorized upload.
 """
 import argparse
 import hashlib
+import http.client
 import json
 import re
+import time
 import unicodedata
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -69,7 +72,30 @@ def public_get(path, limit):
         return data, response.headers.get_content_type()
 
 
-def verified_manifest(language, texts, voices, have, rate='-15%', get=public_get):
+RETRY_WAITS = (2, 5, 15)  # seconds before the 2nd, 3rd and 4th attempt at one clip
+PROGRESS_EVERY = 25
+
+
+def temporary(exc):
+    """True for network hiccups worth retrying; bad content and 4xx answers are not."""
+    if isinstance(exc, urllib.error.HTTPError):
+        return exc.code == 429 or exc.code >= 500
+    return isinstance(exc, (TimeoutError, ConnectionError, urllib.error.URLError,
+                            http.client.IncompleteRead, http.client.RemoteDisconnected))
+
+
+def get_with_retry(get, path, limit, say=print, sleep=time.sleep):
+    for attempt, wait in enumerate((*RETRY_WAITS, None), 1):
+        try:
+            return get(path, limit)
+        except Exception as exc:
+            if wait is None or not temporary(exc):
+                raise
+            say(f'    {path}: {type(exc).__name__} ({exc}); retry {attempt} of {len(RETRY_WAITS)} in {wait}s')
+            sleep(wait)
+
+
+def verified_manifest(language, texts, voices, have, rate='-15%', get=public_get, say=print, sleep=time.sleep):
     if language not in LANGUAGES:
         raise ValueError('Unsupported Catalyst language')
     by_hash = {}
@@ -86,14 +112,18 @@ def verified_manifest(language, texts, voices, have, rate='-15%', get=public_get
         hashes = have.get(voice)
         if not isinstance(hashes, list) or any(not isinstance(h, str) or not re.fullmatch('[0-9a-f]{8}', h) for h in hashes) or len(hashes) != len(set(hashes)):
             raise ValueError('Invalid or duplicate recording hashes')
-        for key in sorted(set(hashes) & set(by_hash)):
-            data, mime = get(f'{language}/{voice}/{key}.mp3', 20 * 1024 * 1024)
+        keys = sorted(set(hashes) & set(by_hash))
+        say(f'Checking {len(keys)} public {voices[voice]} recordings ({language}/{voice})')
+        for n, key in enumerate(keys, 1):
+            data, mime = get_with_retry(get, f'{language}/{voice}/{key}.mp3', 20 * 1024 * 1024, say, sleep)
             if mime != 'audio/mpeg' or not mp3(data):
                 raise ValueError(f'Invalid recording: {language}/{voice}/{key}')
             files.append({'hash': key, 'voice': voice, 'mime': 'audio/mpeg', 'bytes': len(data),
                           'sha256': hashlib.sha256(data).hexdigest(),
                           'textSha256': hashlib.sha256(by_hash[key].encode('utf-8')).hexdigest()})
             lists[voice].append(key)
+            if n % PROGRESS_EVERY == 0 or n == len(keys):
+                say(f'  checked {n}/{len(keys)}')
     if sum(f['bytes'] for f in files) > 200 * 1024 * 1024:
         raise ValueError('Audio inventory is too large')
     return {'version': 2, 'lang': language, 'rate': rate, 'voices': voices,
@@ -109,7 +139,7 @@ def main():
     if args.output.exists():
         parser.error('Output already exists; choose a new file to preserve it.')
     try:
-        raw, mime = public_get(args.lang + '/clips.json', 1024 * 1024)
+        raw, mime = get_with_retry(public_get, args.lang + '/clips.json', 1024 * 1024)
         if mime != 'application/json':
             raise ValueError('Audio manifest is not JSON')
         source = json.loads(raw)
