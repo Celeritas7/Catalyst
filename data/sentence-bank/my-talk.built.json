@@ -153,6 +153,168 @@
      "dev": "थ्वातोमैनो"
     }
    ]
+  },
+  {
+   "id": "dating",
+   "title": "Compliments and dating",
+   "lines": [
+    {
+     "id": "talk:my:dating:1",
+     "topic": "dating",
+     "sort": 1,
+     "t": "ဒီနေ့ လှတယ်နော်။",
+     "e": "You look lovely today.",
+     "mr": "आज तुम्ही छान दिसताय.",
+     "checked": false,
+     "dev": "दीने ह्लदेनो"
+    },
+    {
+     "id": "talk:my:dating:2",
+     "topic": "dating",
+     "sort": 2,
+     "t": "ပြုံးရင် ပိုလှတယ်။",
+     "e": "You look even lovelier when you smile.",
+     "mr": "हसल्यावर तुम्ही अजून छान दिसता.",
+     "checked": false,
+     "dev": "प्योंयिं पोह्लदे"
+    },
+    {
+     "id": "talk:my:dating:3",
+     "topic": "dating",
+     "sort": 3,
+     "t": "ကျေးဇူးနော်။",
+     "e": "Thanks! (casual)",
+     "mr": "धन्यवाद हं!",
+     "checked": false,
+     "re": "talk:my:dating:1",
+     "dev": "चेजूनो"
+    },
+    {
+     "id": "talk:my:dating:4",
+     "topic": "dating",
+     "sort": 4,
+     "t": "ခင်ဗျားနဲ့ စကားပြောရတာ ပျော်တယ်။",
+     "e": "I enjoy talking with you.",
+     "mr": "तुमच्याशी बोलायला छान वाटतं.",
+     "checked": false,
+     "dev": "खिंब्यानै सकाप्योयता प्योदे"
+    },
+    {
+     "id": "talk:my:dating:5",
+     "topic": "dating",
+     "sort": 5,
+     "t": "အားလား။",
+     "e": "Are you free?",
+     "mr": "वेळ आहे का?",
+     "checked": false,
+     "dev": "आला"
+    },
+    {
+     "id": "talk:my:dating:6",
+     "topic": "dating",
+     "sort": 6,
+     "t": "ဘာလို့လဲ။",
+     "e": "Why?",
+     "mr": "का?",
+     "checked": false,
+     "re": "talk:my:dating:5",
+     "dev": "भालोले"
+    },
+    {
+     "id": "talk:my:dating:7",
+     "topic": "dating",
+     "sort": 7,
+     "t": "လက်ဖက်ရည် သွားသောက်ရအောင်။",
+     "e": "Let's go for tea.",
+     "mr": "चला, चहा प्यायला जाऊया.",
+     "checked": false,
+     "re": "talk:my:dating:6",
+     "dev": "लेʼफेʼयी थ्वाथाउʼयआउं"
+    },
+    {
+     "id": "talk:my:dating:8",
+     "topic": "dating",
+     "sort": 8,
+     "t": "ရတယ်လေ။",
+     "e": "Sure!",
+     "mr": "हो, चालेल!",
+     "checked": false,
+     "re": "talk:my:dating:7",
+     "dev": "यदेले"
+    },
+    {
+     "id": "talk:my:dating:9",
+     "topic": "dating",
+     "sort": 9,
+     "t": "မနက်ဖြန် ညနေ အားလား။",
+     "e": "Are you free tomorrow evening?",
+     "mr": "उद्या संध्याकाळी वेळ आहे का?",
+     "checked": false,
+     "dev": "मनेʼफ्यं ञने आला"
+    },
+    {
+     "id": "talk:my:dating:10",
+     "topic": "dating",
+     "sort": 10,
+     "t": "ဒီနေ့ မအားဘူး။",
+     "e": "I'm not free today.",
+     "mr": "आज मला वेळ नाही.",
+     "checked": false,
+     "re": "talk:my:dating:9",
+     "dev": "दीने मआबू"
+    },
+    {
+     "id": "talk:my:dating:11",
+     "topic": "dating",
+     "sort": 11,
+     "t": "ကိစ္စမရှိပါဘူး။ နောက်မှ ဆုံကြတာပေါ့။",
+     "e": "No problem. Let's meet another time.",
+     "mr": "काही हरकत नाही. पुन्हा कधीतरी भेटू.",
+     "checked": false,
+     "re": "talk:my:dating:10",
+     "dev": "केस्समशिबाबू नाउʼह्म सोंचतापो"
+    },
+    {
+     "id": "talk:my:dating:12",
+     "topic": "dating",
+     "sort": 12,
+     "t": "ဖုန်းနံပါတ် ရနိုင်မလား။",
+     "e": "Could I have your phone number?",
+     "mr": "तुमचा फोन नंबर मिळेल का?",
+     "checked": false,
+     "dev": "फोंनंबात् यनाइंमला"
+    },
+    {
+     "id": "talk:my:dating:13",
+     "topic": "dating",
+     "sort": 13,
+     "t": "ဗိုက်ဘာ ရှိလား။",
+     "e": "Do you have Viber?",
+     "mr": "तुमच्याकडे Viber आहे का?",
+     "checked": false,
+     "dev": "बाइʼभा शिला"
+    },
+    {
+     "id": "talk:my:dating:14",
+     "topic": "dating",
+     "sort": 14,
+     "t": "ဒီနေ့ ပျော်ခဲ့တယ်။",
+     "e": "I had a great time today.",
+     "mr": "आज खूप मजा आली.",
+     "checked": false,
+     "dev": "दीने प्योखैदे"
+    },
+    {
+     "id": "talk:my:dating:15",
+     "topic": "dating",
+     "sort": 15,
+     "t": "အိမ်ရောက်ရင် စာပို့နော်။",
+     "e": "Message me when you get home.",
+     "mr": "घरी पोहोचल्यावर मेसेज करा हं.",
+     "checked": false,
+     "dev": "एंयाउʼयिं सापोनो"
+    }
+   ]
   }
  ]
 }
