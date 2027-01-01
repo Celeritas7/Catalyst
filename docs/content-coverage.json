@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "e788766b4c4c1777c7149b8bb33e26e4fdb4dd34eb5beebb014586d57811c394"
+      "sha256": "930d3c14dce2a30163f37b2bb9b64e579cfd00d4fc486e962ba84608526d52b2"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "971be6197d967104c80b4aed3efa33aae635ada0c5fe66711fffdc86178105ac"
+      "sha256": "66b02000dbf65f6e581ea6a21f0778de60dfccce6ca5250c38d00d98c0e32ab6"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "a94f012551280a0b8a70bf3912ad89424bdd6f4bcc59a7224578bfebe09cb87c"
+      "sha256": "f64656452a9fd74a23bf75147ac1a14fbf3b71f354697cf5fe40567650390d7a"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "73066364e8d1d08d73c4957fa957cf6b99cffafd62ad961c838c3c26a3494fab"
+      "sha256": "bbc0925ae7c7658e1cd9dac3badb9fa3f51f8056d5b1ca89c35493513ebbbea4"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 84,
+      "examples": 88,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 10,
+      "guidedActivities": 11,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 84,
+          "available": 88,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 84,
+          "available": 88,
           "missing": 0,
           "gaps": []
         }
@@ -973,6 +973,70 @@
         {
           "label": "Bunpro: たら (when, if)",
           "url": "https://bunpro.jp/grammar_points/%E3%81%9F%E3%82%89"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-permission",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Polite workplace permission: simple 〜てもよろしいでしょうか and humbler 〜させていただけますか for favours.",
+          "mr": "नम्र कार्यालयीन परवानगी: साधे 〜てもよろしいでしょうか आणि मेहेरबानीसाठी अधिक नम्र 〜させていただけますか."
+        },
+        "sense": {
+          "en": "Simple permission for a small action versus asking someone to allow a favour, in four explicit made-up work situations.",
+          "mr": "चार स्पष्ट काल्पनिक कार्यालयीन प्रसंगांत छोट्या कृतीसाठी साधी परवानगी आणि मेहेरबानीची परवानगी मागणे यातील फरक."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples and draft Marathi/English explanations. No learner notes or real messages were used. The linked references describe these forms.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेले संदर्भ या रूपांचे वर्णन करतात."
+        },
+        "sourceRevision": "93716dc637736ec85d0a3fd0a9efb38915044336",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 31,
+            "text": "窓を開けてもよろしいでしょうか。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 32,
+            "text": "今日は早めに帰らせていただけますか。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 33,
+            "text": "一つ質問してもよろしいでしょうか。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 34,
+            "text": "来週、提案の説明をさせていただけますか。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored permission examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/93716dc637736ec85d0a3fd0a9efb38915044336/data/grammar.yaml"
+        },
+        {
+          "label": "マイナビエージェント: 「よろしいでしょうか」は正しい敬語?使い方や言い換えを解説",
+          "url": "https://mynavi-agent.jp/dainishinsotsu/canvas/2017/04/ng3.html"
+        },
+        {
+          "label": "文化審議会: 敬語の指針 (させていただく)",
+          "url": "https://www.bunka.go.jp/seisaku/bunkashingikai/sokai/sokai_6/pdf/keigo_tosin.pdf"
         }
       ]
     }

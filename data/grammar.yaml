@@ -869,6 +869,10 @@
       - {t: "終わったら、ランチに行こう。", r: "おわっ たら ランチ に いこう", e: "When you finish, let's go for lunch.", h: "たら"}
       - {t: "データが届き次第、皆様に共有いたします。", r: "データ が とどき しだい みなさま に きょうゆう いたします", e: "As soon as the data arrives, I will share it with everyone.", h: "次第"}
       - {t: "会社に着いたら、会議はもう始まっていました。", r: "かいしゃ に つい たら かいぎ わ もう はじまって いました", e: "When I got to the office, the meeting had already started.", h: "たら"}
+      - {t: "窓を開けてもよろしいでしょうか。", r: "まど を あけても よろしいでしょうか", e: "May I open the window?", h: "よろしいでしょうか"}
+      - {t: "今日は早めに帰らせていただけますか。", r: "きょう わ はやめに かえらせて いただけますか", e: "Could you let me leave early today?", h: "いただけますか"}
+      - {t: "一つ質問してもよろしいでしょうか。", r: "ひとつ しつもん しても よろしいでしょうか", e: "May I ask one question?", h: "よろしいでしょうか"}
+      - {t: "来週、提案の説明をさせていただけますか。", r: "らいしゅう ていあん の せつめい を させて いただけますか", e: "Could you let me explain the proposal next week?", h: "させていただけますか"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
