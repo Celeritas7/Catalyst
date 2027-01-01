@@ -2,7 +2,9 @@
    Sentences come from the bundled sentence bank (Burmese, Japanese) or, where a language has no bank,
    from the lesson examples. Ratings are kept in the existing drill device record (catalyst_drill_v1,
    already part of recovery files) under ids that start with "speak:", scheduled with the Phase 4
-   review rules. Nothing is sent anywhere and the notebook is not read or changed. */
+   review rules. Nothing is sent anywhere and the notebook is not read or changed.
+   "Everyday talk" uses the bank's conversation topics instead of lessons (talkPool); its ratings use
+   the same record, under "speak:talk:" ids, with the topic as the concept. */
 (function(root){
   'use strict';
   const Review=()=>root.CatalystReview;
@@ -18,6 +20,14 @@
     }
     return items;
   }
+  // Everyday conversation lines for a language, in topic order (bank[language].topics).
+  function talkPool(language,bank){
+    const items=[];
+    for(const topic of bank?.[language]?.topics||[])for(const x of topic.lines||[])
+      if(x.t&&(x.e||x.mr))items.push({key:x.id,t:x.t,r:x.r,h:[],dev:x.dev,e:x.e,mr:x.mr,id:PREFIX+x.id,conceptId:'talk:'+topic.id,title:topic.title,form:'',talk:true});
+    return items;
+  }
+  const hasTalk=(language,bank)=>talkPool(language,bank).length>0;
   const status=(item,data,now)=>{const r=data.items[item.id];return !r?'unseen':r.dueAt<=now?'due':'later';};
   // Due sentences (oldest first), then new ones in lesson order, then the soonest upcoming ones.
   function choose(items,data,now=Date.now(),size=SET){
@@ -37,5 +47,5 @@
     if(!(rating in RATINGS)||!item?.id?.startsWith(PREFIX))return data;
     return Review().record(data,{id:item.id,conceptId:item.conceptId,skill:SKILL,answer:item.t},{correct:RATINGS[rating]},now);
   }
-  root.CatalystSpeak={SET,PREFIX,RATINGS,pool,choose,counts,rate};
+  root.CatalystSpeak={SET,PREFIX,RATINGS,pool,talkPool,hasTalk,choose,counts,rate};
 })(typeof window==='undefined'?globalThis:window);

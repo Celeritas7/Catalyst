@@ -22,6 +22,7 @@
       colourWords:typeof v.colourWords==='boolean'?v.colourWords:true,
       theme:['auto','light','dark'].includes(v.theme)?v.theme:'auto',
       textSize:['standard','large','larger'].includes(v.textSize)?v.textSize:'standard',
+      speakSet:v.speakSet==='talk'?'talk':'lessons',
       dev:typeof v.dev==='boolean'?v.dev:false,reading:v.reading!==false,view:v.view==='sentence'?'sentence':'lang',
       learned:Array.isArray(v.learned)?v.learned:[]};
   }

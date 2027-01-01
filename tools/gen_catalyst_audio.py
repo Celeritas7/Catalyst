@@ -81,7 +81,7 @@ def sb_request(method: str, path: str, key: str, body=None, headers=None):
 
 def fetch_texts(lang: str, key: str = "") -> list[str]:
     """Every sentence the app can play for one language: lesson examples (js/catalyst-data.js, built by
-    tools/build_data.mjs) and practice sentences (js/catalyst-bank.js, built by tools/build_sentence_bank.mjs)."""
+    tools/build_data.mjs), practice sentences and everyday lines (js/catalyst-bank.js, built by tools/build_sentence_bank.mjs)."""
     return texts_for(lang)
 
 

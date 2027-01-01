@@ -2,6 +2,7 @@
 //   node tools/build_sentence_bank.mjs            (every bank: Burmese, Japanese)
 //   node tools/build_sentence_bank.mjs --check    (check only, write nothing)
 // Writes data/sentence-bank/<lang>.built.json (with Devanagari lines),
+// data/sentence-bank/<lang>-talk.built.json when <lang>-talk.yaml (everyday conversation lines) exists,
 // js/catalyst-bank.js (the app's bundled copy, shown in each lesson) and
 // sql/catalyst-bank-<lang>.sql (a draft table and rows for Supabase).
 // Generating SQL does not authorize applying it to a database.
@@ -86,13 +87,18 @@ for (const lang of LANGS) {
   const usedWords = new Set(sentences.flatMap(s => s.words));
   const summary = `${sentences.length} sentences, ${Object.keys(src.sentences).length} concepts, ${usedWords.size} KG Chart words` +
     (missing.length ? `; no sentences yet for ${missing.join(', ')}` : '');
-  if (checkOnly) { console.log(`✓ ${lang}: ${summary}`); continue; }
+  const talk = buildTalk(lang);
+  if (checkOnly) { console.log(`✓ ${lang}: ${summary}${talk ? `; ${talk.summary}` : ''}`); continue; }
 
   const built = { language: lang, speaker: src.speaker, source: src.source, status: 'draft: awaiting native-speaker review', words, sentences };
   fs.writeFileSync(path.join(ROOT, `data/sentence-bank/${lang}.built.json`), JSON.stringify(built, null, 1) + '\n');
   const byConcept = {};
   for (const s of sentences) (byConcept[s.concept] ||= []).push({ id: s.id, t: s.t, ...(s.r ? { r: s.r } : {}), h: s.h, e: s.e, mr: s.mr, dev: s.devOverride || s.dev, words: s.words });
   bundle[lang] = { speaker: src.speaker, status: 'draft', concepts: byConcept };
+  if (talk) {
+    fs.writeFileSync(path.join(ROOT, `data/sentence-bank/${lang}-talk.built.json`), JSON.stringify(talk.built, null, 1) + '\n');
+    bundle[lang].topics = talk.built.topics.map(tp => ({ id: tp.id, title: tp.title, lines: tp.lines.map(l => ({ id: l.id, t: l.t, ...(l.r ? { r: l.r } : {}), e: l.e, mr: l.mr, dev: l.devOverride || l.dev })) }));
+  }
 
   const rows = sentences.map(s => `(${q(s.id)}, ${q(lang)}, ${q(s.concept)}, ${s.sort}, ${q(s.t)}, ${q(s.r)}, ${arr(s.h)}, ${q(s.e)}, ${q(s.mr)}, ${q(s.devOverride || s.dev)}, ${arr(s.words)}, false)`);
   const sql = [
@@ -127,7 +133,53 @@ for (const lang of LANGS) {
     '',
   ].join('\n');
   fs.writeFileSync(path.join(ROOT, `sql/catalyst-bank-${lang}.sql`), sql);
-  console.log(`✓ ${lang}: ${summary}`);
+  console.log(`✓ ${lang}: ${summary}${talk ? `; ${talk.summary}` : ''}`);
+}
+
+// Everyday conversation lines, grouped by topic (data/sentence-bank/<lang>-talk.yaml). Optional per language.
+function buildTalk(lang) {
+  const file = path.join(ROOT, `data/sentence-bank/${lang}-talk.yaml`);
+  if (!fs.existsSync(file)) return null;
+  const src = yaml.load(fs.readFileSync(file, 'utf8'));
+  const problems = [];
+  if (src.language !== lang) problems.push(`language must be ${lang}`);
+  if (!Array.isArray(src.topics) || !src.topics.length) problems.push('needs at least one topic');
+  const seenTopics = new Set(), seen = new Set();
+  const topics = (src.topics || []).map((tp, ti) => {
+    const at = `topic #${ti + 1}`;
+    if (!/^[a-z0-9_]+$/.test(tp?.id || '')) problems.push(`${at}: id must be lower_case_with_underscores`);
+    if (seenTopics.has(tp?.id)) problems.push(`${at}: repeats topic id ${tp.id}`);
+    seenTopics.add(tp?.id);
+    if (!tp?.title) problems.push(`${at}: missing title`);
+    if (!Array.isArray(tp?.lines) || tp.lines.length < MIN_PER_CONCEPT) problems.push(`${tp?.id || at}: needs at least ${MIN_PER_CONCEPT} lines`);
+    const lines = (tp?.lines || []).map((x, i) => {
+      const where = `${tp.id} #${i + 1}`;
+      for (const f of ['t', 'e', 'mr']) if (!x[f]) problems.push(`${where}: missing ${f}`);
+      if (NEEDS_READING.has(lang)) {
+        if (!x.r) problems.push(`${where}: missing r (kana reading)`);
+        else if (!KANA_ONLY.test(x.r)) problems.push(`${where}: r must be kana and spaces only`);
+      }
+      if (seen.has(x.t)) problems.push(`${where}: repeats another line`);
+      seen.add(x.t);
+      if (x.checked === true) problems.push(`${where}: checked must stay false until a native speaker reviews it`);
+      const out = { id: `talk:${lang}:${tp.id}:${i + 1}`, topic: tp.id, sort: i + 1, t: x.t, e: x.e, mr: x.mr, checked: false };
+      if (x.r) out.r = x.r;
+      if (x.dev) out.devOverride = x.dev;
+      out.dev = GC.devanagari(out, lang);
+      if (!out.dev) problems.push(`${where}: no Devanagari`);
+      return out;
+    });
+    return { id: tp?.id, title: tp?.title, lines };
+  });
+  if (problems.length) {
+    console.error(`✗ ${problems.length} problem(s) in data/sentence-bank/${lang}-talk.yaml:\n  - ` + problems.join('\n  - '));
+    process.exit(1);
+  }
+  const count = topics.reduce((n, tp) => n + tp.lines.length, 0);
+  return {
+    summary: `${count} everyday lines in ${topics.length} topic${topics.length === 1 ? '' : 's'}`,
+    built: { language: lang, speaker: src.speaker, status: 'draft: awaiting native-speaker review', topics },
+  };
 }
 
 if (!checkOnly) fs.writeFileSync(path.join(ROOT, 'js/catalyst-bank.js'),

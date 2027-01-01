@@ -1,0 +1,153 @@
+{
+ "language": "my",
+ "speaker": "male",
+ "status": "draft: awaiting native-speaker review",
+ "topics": [
+  {
+   "id": "greetings",
+   "title": "Greetings and small talk",
+   "lines": [
+    {
+     "id": "talk:my:greetings:1",
+     "topic": "greetings",
+     "sort": 1,
+     "t": "မင်္ဂလာပါ။",
+     "e": "Hello.",
+     "mr": "नमस्कार.",
+     "checked": false,
+     "dev": "मिंगलाबा"
+    },
+    {
+     "id": "talk:my:greetings:2",
+     "topic": "greetings",
+     "sort": 2,
+     "t": "နေကောင်းလား။",
+     "e": "How are you?",
+     "mr": "कसे आहात?",
+     "checked": false,
+     "dev": "नेकाउंला"
+    },
+    {
+     "id": "talk:my:greetings:3",
+     "topic": "greetings",
+     "sort": 3,
+     "t": "ကောင်းပါတယ်။ ခင်ဗျားရော။",
+     "e": "I'm good. And you?",
+     "mr": "मी बरा आहे. तुम्ही?",
+     "checked": false,
+     "dev": "काउंबादे खिंब्यायो"
+    },
+    {
+     "id": "talk:my:greetings:4",
+     "topic": "greetings",
+     "sort": 4,
+     "t": "စားပြီးပြီလား။",
+     "e": "Have you eaten? (an everyday greeting)",
+     "mr": "जेवण झालं का?",
+     "checked": false,
+     "dev": "साप्यीप्यीला"
+    },
+    {
+     "id": "talk:my:greetings:5",
+     "topic": "greetings",
+     "sort": 5,
+     "t": "စားပြီးပြီ။",
+     "e": "Yes, I've eaten.",
+     "mr": "हो, जेवण झालं.",
+     "checked": false,
+     "dev": "साप्यीप्यी"
+    },
+    {
+     "id": "talk:my:greetings:6",
+     "topic": "greetings",
+     "sort": 6,
+     "t": "ဘယ်သွားမလို့လဲ။",
+     "e": "Where are you off to? (also a greeting)",
+     "mr": "कुठे निघालात?",
+     "checked": false,
+     "dev": "भैथ्वामलोले"
+    },
+    {
+     "id": "talk:my:greetings:7",
+     "topic": "greetings",
+     "sort": 7,
+     "t": "ဒီနားလေးပဲ။",
+     "e": "Just nearby.",
+     "mr": "इथेच जवळ.",
+     "checked": false,
+     "dev": "दीनालेपै"
+    },
+    {
+     "id": "talk:my:greetings:8",
+     "topic": "greetings",
+     "sort": 8,
+     "t": "ဟုတ်ကဲ့။",
+     "e": "Yes. (polite)",
+     "mr": "हो.",
+     "checked": false,
+     "dev": "होʼकै"
+    },
+    {
+     "id": "talk:my:greetings:9",
+     "topic": "greetings",
+     "sort": 9,
+     "t": "ဟုတ်လား။",
+     "e": "Really?",
+     "mr": "खरंच?",
+     "checked": false,
+     "dev": "होʼला"
+    },
+    {
+     "id": "talk:my:greetings:10",
+     "topic": "greetings",
+     "sort": 10,
+     "t": "ကျေးဇူးတင်ပါတယ်။",
+     "e": "Thank you.",
+     "mr": "धन्यवाद.",
+     "checked": false,
+     "dev": "चेजूतिंबादे"
+    },
+    {
+     "id": "talk:my:greetings:11",
+     "topic": "greetings",
+     "sort": 11,
+     "t": "ရပါတယ်။",
+     "e": "That's fine. / No problem.",
+     "mr": "काही हरकत नाही.",
+     "checked": false,
+     "dev": "यबादे"
+    },
+    {
+     "id": "talk:my:greetings:12",
+     "topic": "greetings",
+     "sort": 12,
+     "t": "တောင်းပန်ပါတယ်။",
+     "e": "I'm sorry.",
+     "mr": "माफ करा.",
+     "checked": false,
+     "dev": "ताउंपंबादे"
+    },
+    {
+     "id": "talk:my:greetings:13",
+     "topic": "greetings",
+     "sort": 13,
+     "t": "နောက်မှ တွေ့မယ်နော်။",
+     "e": "See you later.",
+     "mr": "नंतर भेटू.",
+     "checked": false,
+     "dev": "नाउʼह्म त्वेमैनो"
+    },
+    {
+     "id": "talk:my:greetings:14",
+     "topic": "greetings",
+     "sort": 14,
+     "t": "သွားတော့မယ်နော်။",
+     "e": "I'll be going now.",
+     "mr": "मी आता निघतो.",
+     "checked": false,
+     "dev": "थ्वातोमैनो"
+    }
+   ]
+  }
+ ]
+}
