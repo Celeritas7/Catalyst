@@ -162,8 +162,19 @@
     toastTimer = setTimeout(() => { toastEl.style.opacity = '0'; }, 1800);
   }
 
+  // Whether a sentence has a stored clip in either voice, or a downloaded copy, whatever the connection is now.
+  // 'loading' while the clip list is on its way; null when the list could not be read (offline or missing).
+  function stored(text, lang) {
+    if (window.CatalystMedia?.lookup(text, lang, 'f') || window.CatalystMedia?.lookup(text, lang, 'm')) return true;
+    const m = manifests[lang];
+    if (m === undefined || m === 'loading') return 'loading';
+    if (!m) return null;
+    const h = hash(text);
+    return m.m.has(h) || m.f.has(h);
+  }
+
   window.CatalystAudio = {
-    hash, norm, loadManifest, has, source, play, autoPlay, stop, stateOf, initPrefs, setPrefs, toast, refreshSources:emit,
+    hash, norm, loadManifest, has, stored, source, play, autoPlay, stop, stateOf, initPrefs, setPrefs, toast, refreshSources:emit,
     get prefs() { return prefs; },
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     getVersion() { return version; },

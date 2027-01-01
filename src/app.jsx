@@ -1025,6 +1025,43 @@
     }
     const Icon=({name})=>{const d={home:'M4 11.5 12 5l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z',lessons:'M5 6h14M5 12h14M5 18h9',notebook:'M7 4h10a1 1 0 0 1 1 1v15l-3-2-3 2-3-2-3 2V5a1 1 0 0 1 1-1zM9.5 9h5M9.5 12.5h5',me:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5',gear:'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM19.4 13.5l1.6 1.2-1.8 3.1-1.9-.7a7.6 7.6 0 0 1-2 1.2l-.3 2h-3.6l-.3-2a7.6 7.6 0 0 1-2-1.2l-1.9.7L5.4 14.7 7 13.5a7.7 7.7 0 0 1 0-3L5.4 9.3l1.8-3.1 1.9.7a7.6 7.6 0 0 1 2-1.2l.3-2h3.6l.3 2a7.6 7.6 0 0 1 2 1.2l1.9-.7 1.8 3.1-1.6 1.2a7.7 7.7 0 0 1 0 3z',back:'M15 5l-7 7 7 7'}[name];return <svg className="ui-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>;};
     const THEMES=[['auto','Auto'],['light','Light'],['dark','Dark']];
+    // Which sentences of the language being learned have a stored recording (audio-grammar clip list or a downloaded copy).
+    // Lesson examples come from the course data; practice sentences from the sentence bank. Read-only.
+    function AudioCoverage({concepts,settings}) {
+      useAudio();
+      const lang=settings.targetLanguage,L=LANG[lang],norm=window.CatalystAudio.norm;
+      const [copyStatus,setCopyStatus]=useState('');
+      const items=useMemo(()=>{
+        const seen=new Map();
+        concepts.forEach(c=>{
+          const add=(t,kind)=>{const key=norm(t);if(!key)return;const old=seen.get(key);if(old){if(!old.kinds.includes(kind))old.kinds.push(kind);}else seen.set(key,{text:key,concept:c,kinds:[kind]});};
+          (c.entries[lang]?.ex||[]).forEach(x=>add(x.t,'lesson'));
+          (window.CatalystBank?.[lang]?.concepts?.[c.id]||[]).forEach(x=>add(x.t,'practice'));
+        });
+        return [...seen.values()];
+      },[concepts,lang]);
+      const states=items.map(x=>window.CatalystAudio.stored(x.text,lang));
+      const loading=states.some(v=>v==='loading'),unknown=!loading&&states.some(v=>v===null);
+      const missing=items.filter((_,i)=>states[i]===false),have=items.length-missing.length;
+      const groups=[];missing.forEach(x=>{const g=groups[groups.length-1];if(g&&g.concept===x.concept)g.list.push(x);else groups.push({concept:x.concept,list:[x]});});
+      const copy=()=>{const text=missing.map(x=>x.text).join('\n');
+        if(!navigator.clipboard?.writeText){setCopyStatus('Copying is not available here. Select the sentences and copy them instead.');return;}
+        navigator.clipboard.writeText(text).then(()=>setCopyStatus(`Copied ${missing.length} ${missing.length===1?'sentence':'sentences'}.`),()=>setCopyStatus('Could not copy. Select the sentences and copy them instead.'));};
+      if(!items.length)return null;
+      return <section className="me-card audio-coverage" aria-labelledby="me-recordings"><h2 id="me-recordings" className="me-heading">Recordings</h2>
+        {loading?<p className="me-note">Checking which {L.name} sentences have a recording…</p>
+        :unknown?<p className="me-note">The list of recordings could not be read. Connect to the internet and open this page again.</p>
+        :<>
+          <div className="me-row"><span>{L.name} sentences with a recording</span><span className="me-value">{have} / {items.length}</span></div>
+          <div className="audio-meter" aria-hidden="true"><div style={{width:`${items.length?have/items.length*100:0}%`}}/></div>
+          {missing.length?<details className="audio-gaps"><summary>Show {missing.length} without a recording</summary>
+            <p className="me-note">Lesson examples come from the lessons; practice sentences come from the speaking and sentence lists. Without a recording, Listen uses the phone’s own voice if it has one.</p>
+            <button className="quiet-btn" onClick={copy}>Copy the list</button>{copyStatus&&<p className="me-note" role="status">{copyStatus}</p>}
+            {groups.map(g=><div key={g.concept.id} className="audio-gap-group"><h3>{g.concept.title}</h3><ul>{g.list.map(x=><li key={x.text}><span lang={lang} className={L.font}>{x.text}</span><small>{x.kinds.map(k=>k==='lesson'?'Lesson example':'Practice sentence').join(' · ')}</small></li>)}</ul></div>)}
+          </details>:<p className="me-note">Every {L.name} sentence has a recording.</p>}
+        </>}
+      </section>;
+    }
     const TEXT_SIZES=[['standard','Standard'],['large','Large'],['larger','Larger']];
     // Redesign R7: every everyday setting on one page. The gear sheet keeps the same controls for lesson pages.
     function MePage({concepts,settings,update,openSettings,openOffline}) {
@@ -1054,6 +1091,7 @@
           <div className="me-row"><button className="me-action" onClick={openOffline}>{window.CatalystOffline.ready()?'Ready offline':'Study offline'}</button><span className="me-value" aria-hidden="true">›</span></div>
           <p className="me-note">Downloads for offline study, recovery files and restoring a backup are all here. The notebook has its own export on the Notebook tab.</p>
         </section>
+        <AudioCoverage concepts={concepts} settings={settings}/>
         <section className="me-card"><div className="me-row"><span>Lessons marked learned</span><span className="me-value">{learned} / {concepts.length}</span></div>
           <div className="me-row"><button className="me-action" onClick={openSettings}>More settings</button><span className="me-value" aria-hidden="true">›</span></div></section>
       </div>;

@@ -1,7 +1,7 @@
 """Catalyst: generate example-sentence MP3s with Azure Speech and upload them to Supabase Storage.
 
 Copied from KG Chart's tools/gen_kg_audio.py (same voices, speed, hash and manifest), with two changes:
-the sentences come from js/catalyst-data.js (run tools/build_data.mjs first), and the clips go to their own folder
+the sentences come from js/catalyst-data.js and js/catalyst-bank.js (run tools/build_data.mjs first), and the clips go to their own folder
 vocabulary-assets/audio-grammar/<lang>/<m|f>/<hash>.mp3 with audio-grammar/<lang>/clips.json, so they never mix
 with KG Chart's word clips.
 
@@ -26,7 +26,7 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from xml.sax.saxutils import escape
-from audio_inventory import verified_manifest, LANGUAGES
+from audio_inventory import verified_manifest, texts_for, LANGUAGES
 
 SUPABASE_URL = "https://ulgrfumbwjovbjzjiems.supabase.co"
 BUCKET = "vocabulary-assets"
@@ -80,17 +80,9 @@ def sb_request(method: str, path: str, key: str, body=None, headers=None):
 
 
 def fetch_texts(lang: str, key: str = "") -> list[str]:
-    """Every example sentence for one language, read from js/catalyst-data.js (built by tools/build_data.mjs)."""
-    raw = (ROOT / "js" / "catalyst-data.js").read_text(encoding="utf-8")
-    data = json.loads(raw[raw.index("{"): raw.rindex("}") + 1])
-    texts = [x["t"] for c in data["concepts"] for x in c["entries"].get(lang, {}).get("ex", [])]
-    seen, out = set(), []
-    for t in texts:
-        n = norm(t)
-        if n and n not in seen:
-            seen.add(n)
-            out.append(n)
-    return out
+    """Every sentence the app can play for one language: lesson examples (js/catalyst-data.js, built by
+    tools/build_data.mjs) and practice sentences (js/catalyst-bank.js, built by tools/build_sentence_bank.mjs)."""
+    return texts_for(lang)
 
 
 def list_storage(prefix: str, key: str) -> set[str]:
