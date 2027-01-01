@@ -90,3 +90,20 @@ topics:
       - {t: "ဗိုက်ပြည့်ပြီ။", e: "I'm full.", mr: "माझं पोट भरलं."}
       - {t: "ပိုက်ဆံ ရှင်းမယ်။", e: "I'd like to pay. / The bill, please.", mr: "बिल द्या."}
       - {t: "စုစုပေါင်း နှစ်ထောင်ပါ။", e: "That's 2,000 kyat altogether.", mr: "एकूण दोन हजार.", re: 13}
+
+  - id: shopping
+    title: Shopping and prices
+    lines:
+      - {t: "ဒါ ဘယ်လောက်လဲ။", e: "How much is this?", mr: "हे किती?"}
+      - {t: "တစ်ထောင့်ငါးရာပါ။", e: "It's 1,500 kyat.", mr: "पंधराशे.", re: 1}
+      - {t: "ဈေးကြီးတယ်။", e: "That's expensive.", mr: "महाग आहे."}
+      - {t: "လျှော့ပေးလို့ ရမလား။", e: "Can you lower the price?", mr: "थोडं कमी करता का?"}
+      - {t: "ဘယ်လောက် ပေးမလဲ။", e: "How much will you pay?", mr: "तुम्ही किती द्याल?", re: 4}
+      - {t: "တစ်ထောင်ဆို ယူမယ်။", e: "I'll take it for 1,000.", mr: "हजाराला असेल तर घेतो.", re: 5}
+      - {t: "ဒါ ယူမယ်။", e: "I'll take this.", mr: "हे घेतो."}
+      - {t: "တခြား အရောင် ရှိလား။", e: "Do you have another colour?", mr: "दुसरा रंग आहे का?"}
+      - {t: "ကြည့်ရုံပါ။", e: "Just looking.", mr: "फक्त बघतोय."}
+      - {t: "ကေပေး နဲ့ ပေးလို့ရလား။", e: "Can I pay with KPay?", mr: "KPay ने देता येईल का?"}
+      - {t: "ပိုက်ဆံ အကြွေ မရှိဘူး။", e: "I don't have small change.", mr: "माझ्याकडे सुटे पैसे नाहीत."}
+      - {t: "အိတ် တစ်လုံး ပေးပါ။", e: "A bag, please.", mr: "एक पिशवी द्या."}
+      - {t: "နောက်မှ ပြန်လာမယ်။", e: "I'll come back later.", mr: "मी नंतर परत येतो."}
