@@ -21,10 +21,17 @@
     return items;
   }
   // Everyday conversation lines for a language, in topic order (bank[language].topics).
+  // A line that answers another (re) carries that line as "they": the session shows and plays it first.
   function talkPool(language,bank){
     const items=[];
-    for(const topic of bank?.[language]?.topics||[])for(const x of topic.lines||[])
-      if(x.t&&(x.e||x.mr))items.push({key:x.id,t:x.t,r:x.r,h:[],dev:x.dev,e:x.e,mr:x.mr,id:PREFIX+x.id,conceptId:'talk:'+topic.id,title:topic.title,form:'',talk:true});
+    for(const topic of bank?.[language]?.topics||[]){
+      const byId=new Map((topic.lines||[]).map(x=>[x.id,x]));
+      for(const x of topic.lines||[]){
+        if(!x.t||!(x.e||x.mr))continue;
+        const other=x.re&&byId.get(x.re),they=other?.t?{t:other.t,r:other.r,dev:other.dev,e:other.e,mr:other.mr}:null;
+        items.push({key:x.id,t:x.t,r:x.r,h:[],dev:x.dev,e:x.e,mr:x.mr,id:PREFIX+x.id,conceptId:'talk:'+topic.id,title:topic.title,form:'',talk:true,they});
+      }
+    }
     return items;
   }
   const hasTalk=(language,bank)=>talkPool(language,bank).length>0;

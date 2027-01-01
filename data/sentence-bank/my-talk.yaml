@@ -10,6 +10,8 @@
 #   e  - English meaning
 #   mr - Marathi meaning (male speaker's forms; see speaker below)
 #   dev - optional Devanagari override; otherwise the pinned Burmese converter writes it
+#   re - optional: the number of the line in the same topic that this line answers. In the session
+#        the other person's line is shown and played first, then you say this one.
 # Topics run in the order they come up in the speaking session.
 
 language: my
@@ -21,15 +23,15 @@ topics:
     lines:
       - {t: "မင်္ဂလာပါ။", e: "Hello.", mr: "नमस्कार."}
       - {t: "နေကောင်းလား။", e: "How are you?", mr: "कसे आहात?"}
-      - {t: "ကောင်းပါတယ်။ ခင်ဗျားရော။", e: "I'm good. And you?", mr: "मी बरा आहे. तुम्ही?"}
+      - {t: "ကောင်းပါတယ်။ ခင်ဗျားရော။", e: "I'm good. And you?", mr: "मी बरा आहे. तुम्ही?", re: 2}
       - {t: "စားပြီးပြီလား။", e: "Have you eaten? (an everyday greeting)", mr: "जेवण झालं का?"}
-      - {t: "စားပြီးပြီ။", e: "Yes, I've eaten.", mr: "हो, जेवण झालं."}
+      - {t: "စားပြီးပြီ။", e: "Yes, I've eaten.", mr: "हो, जेवण झालं.", re: 4}
       - {t: "ဘယ်သွားမလို့လဲ။", e: "Where are you off to? (also a greeting)", mr: "कुठे निघालात?"}
-      - {t: "ဒီနားလေးပဲ။", e: "Just nearby.", mr: "इथेच जवळ."}
+      - {t: "ဒီနားလေးပဲ။", e: "Just nearby.", mr: "इथेच जवळ.", re: 6}
       - {t: "ဟုတ်ကဲ့။", e: "Yes. (polite)", mr: "हो."}
       - {t: "ဟုတ်လား။", e: "Really?", mr: "खरंच?"}
       - {t: "ကျေးဇူးတင်ပါတယ်။", e: "Thank you.", mr: "धन्यवाद."}
-      - {t: "ရပါတယ်။", e: "That's fine. / No problem.", mr: "काही हरकत नाही."}
+      - {t: "ရပါတယ်။", e: "That's fine. / No problem.", mr: "काही हरकत नाही.", re: 12}
       - {t: "တောင်းပန်ပါတယ်။", e: "I'm sorry.", mr: "माफ करा."}
-      - {t: "နောက်မှ တွေ့မယ်နော်။", e: "See you later.", mr: "नंतर भेटू."}
+      - {t: "နောက်မှ တွေ့မယ်နော်။", e: "See you later.", mr: "नंतर भेटू.", re: 14}
       - {t: "သွားတော့မယ်နော်။", e: "I'll be going now.", mr: "मी आता निघतो."}

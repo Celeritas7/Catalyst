@@ -97,7 +97,7 @@ for (const lang of LANGS) {
   bundle[lang] = { speaker: src.speaker, status: 'draft', concepts: byConcept };
   if (talk) {
     fs.writeFileSync(path.join(ROOT, `data/sentence-bank/${lang}-talk.built.json`), JSON.stringify(talk.built, null, 1) + '\n');
-    bundle[lang].topics = talk.built.topics.map(tp => ({ id: tp.id, title: tp.title, lines: tp.lines.map(l => ({ id: l.id, t: l.t, ...(l.r ? { r: l.r } : {}), e: l.e, mr: l.mr, dev: l.devOverride || l.dev })) }));
+    bundle[lang].topics = talk.built.topics.map(tp => ({ id: tp.id, title: tp.title, lines: tp.lines.map(l => ({ id: l.id, t: l.t, ...(l.r ? { r: l.r } : {}), e: l.e, mr: l.mr, dev: l.devOverride || l.dev, ...(l.re ? { re: l.re } : {}) })) }));
   }
 
   const rows = sentences.map(s => `(${q(s.id)}, ${q(lang)}, ${q(s.concept)}, ${s.sort}, ${q(s.t)}, ${q(s.r)}, ${arr(s.h)}, ${q(s.e)}, ${q(s.mr)}, ${q(s.devOverride || s.dev)}, ${arr(s.words)}, false)`);
@@ -165,6 +165,10 @@ function buildTalk(lang) {
       const out = { id: `talk:${lang}:${tp.id}:${i + 1}`, topic: tp.id, sort: i + 1, t: x.t, e: x.e, mr: x.mr, checked: false };
       if (x.r) out.r = x.r;
       if (x.dev) out.devOverride = x.dev;
+      if (x.re != null) {
+        if (!Number.isInteger(x.re) || x.re < 1 || x.re > tp.lines.length || x.re === i + 1) problems.push(`${where}: re must be the number of another line in ${tp.id}`);
+        else out.re = `talk:${lang}:${tp.id}:${x.re}`;
+      }
       out.dev = GC.devanagari(out, lang);
       if (!out.dev) problems.push(`${where}: no Devanagari`);
       return out;

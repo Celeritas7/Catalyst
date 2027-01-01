@@ -1127,16 +1127,19 @@
       };
       if(index>=set.length)return <section className="speak-done">{notice}<h1 className="speak-done-title">{set.length} {talk?'lines':'sentences'} spoken</h1><p className="speak-done-tally">{tally.good} Got it · {tally.almost} Almost · {tally.again} Again</p><p className="text-slate-500 mt-2">{tally.again+tally.almost?'The ones you marked Again or Almost come back tomorrow.':'Each sentence comes back after a longer gap.'}</p><button className="big-btn" onClick={begin}>Another 5</button><button className="quiet-btn speak-secondary" onClick={close}>Done</button></section>;
       const item=set[index],meaning=meaningOf(item),dev=item.dev||(STUDY.includes(lang)?window.CatalystScripts.devanagari(item,lang):'');
+      const they=item.they,theyDev=they&&(they.dev||(STUDY.includes(lang)?window.CatalystScripts.devanagari(they,lang):''));
       return <section className="speak-session" aria-label="Speaking practice">
         <div className="speak-top"><button className="app-icon-button" aria-label="Close speaking practice" onClick={close}>✕</button><div className="progress-track speak-progress" role="progressbar" aria-valuemin={0} aria-valuemax={set.length} aria-valuenow={index}><div style={{width:`${index/set.length*100}%`}}/></div><span className="speak-count">{index+1} / {set.length}</span></div>
         {notice}
         {stage==='prompt'?<div className="speak-body">
-          <p className="speak-ask">Say this in {L.name}, out loud</p>
+          {they&&<div className="speak-they" aria-label="The other person says"><p className="speak-they-label">They say</p><p lang={lang} className={`speak-they-text ${L.font}`}>{they.t}</p>{theyDev&&<p className="speak-dev">{theyDev}</p>}<p className="speak-they-meaning" lang={meaningLang}>{meaningOf(they)||they.e}</p><SentenceAudio text={they.t} lang={lang}/></div>}
+          <p className="speak-ask">{they?`Answer in ${L.name}, out loud`:`Say this in ${L.name}, out loud`}</p>
           <p className="speak-meaning" lang={meaningLang}>{meaning||item.e}</p>
           {meaningLang!=='en'&&(settings.showEnglish||!meaning)&&item.e&&<p className="speak-english" lang="en">{item.e}</p>}
           {hint?<p className="speak-hint">{item.talk?`Topic: ${item.title}`:`Lesson: ${item.title}${item.form?` · ${item.form}`:''}`}</p>:null}
           <div className="speak-actions"><button className="big-btn" onClick={()=>setStage('check')}>I said it · show the answer</button>{!hint&&<button className="quiet-btn speak-secondary" onClick={()=>setHint(true)}>Show a hint</button>}</div>
         </div>:<div className="speak-body">
+          {they&&<p className="speak-they-line"><span>They:</span> <span lang={lang} className={L.font}>{they.t}</span></p>}
           <p className="speak-ask" lang={meaningLang}>{meaning||item.e}</p>
           <p lang={lang} className={`speak-target ${L.font}`}><Highlight text={item.t} parts={item.h}/></p>
           {item.r&&<p className="speak-reading">{item.r}</p>}

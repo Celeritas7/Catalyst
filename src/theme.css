@@ -339,3 +339,10 @@ input[type=search].search-input{min-height:48px;font-size:16px}
 /* Start speaking: choose lesson sentences or everyday talk (shown when the language has talk lines). */
 .start-set{margin:10px 0 2px;width:100%;max-width:24rem;background:color-mix(in srgb,var(--surface) 55%,transparent)}
 .start-set button{flex:1}
+/* Everyday talk: the other person's line, shown and played before you answer. */
+.speak-they{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.speak-they-label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.speak-they-text{font-size:24px;line-height:1.9;overflow-wrap:anywhere}
+.speak-they-meaning{font-size:15px;color:var(--muted)}
+.speak-they-line{font-size:15px;color:var(--muted)}
+.speak-they-line>span:first-child{font-weight:700}

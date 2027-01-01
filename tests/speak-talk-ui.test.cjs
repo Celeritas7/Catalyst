@@ -15,7 +15,12 @@ test('Everyday talk choice starts a session of greetings lines and remembers the
     app.click('I said it · show the answer');await app.wait(()=>app.has('How did it go?'));
     assert.ok(app.has('မင်္ဂလာပါ။'));assert.ok(app.has('Everyday talk · Greetings and small talk.'));
     for(let i=0;i<5;i++){
+      if(i===2){await app.wait(()=>app.has('3 / 5'));
+        assert.ok(app.has('They say'),'the line it answers comes first');assert.ok(app.has('नेकाउंला'),'their line with its reading');
+        assert.ok(app.has('Answer in Burmese, out loud'));assert.ok(app.has('मी बरा आहे. तुम्ही?'));
+        assert.ok(!app.has('ကောင်းပါတယ်။ ခင်ဗျားရော။'),'answer hidden before checking');}
       if(i>0){await app.wait(()=>app.has(`${i+1} / 5`));app.click('I said it · show the answer');await app.wait(()=>app.has('How did it go?'));}
+      if(i===2){assert.ok(app.has('ကောင်းပါတယ်။ ခင်ဗျားရော။'));assert.ok(app.has('They:'));}
       app.w.document.querySelector('.speak-rate').querySelectorAll('button').forEach(b=>{if(b.firstChild.textContent==='Got it')b.click();});
     }
     await app.wait(()=>app.has('5 lines spoken'));

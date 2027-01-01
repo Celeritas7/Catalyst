@@ -47,3 +47,10 @@ test('Everyday talk lines come in topic order with topic ids as concepts',()=>{
   const data=Speak.rate(Review.empty(),items[0],'again',5*DAY);
   assert.equal(data.items[items[0].id].conceptId,'talk:greet');Review.parse(JSON.stringify(data));
 });
+
+test('a talk line that answers another carries that line as "they"',()=>{
+  const b={my:{topics:[{id:'greet',title:'Greetings',lines:[{id:'talk:my:greet:1',t:'how are you',e:'How are you?',mr:'कसे आहात?'},{id:'talk:my:greet:2',t:'fine',e:'Fine.',mr:'बरा.',re:'talk:my:greet:1'},{id:'talk:my:greet:3',t:'odd',e:'Odd.',mr:'x',re:'talk:my:other:9'}]}]}};
+  const [a,r,odd]=Speak.talkPool('my',b);
+  assert.equal(a.they,null);assert.deepEqual(r.they,{t:'how are you',r:undefined,dev:undefined,e:'How are you?',mr:'कसे आहात?'});
+  assert.equal(odd.they,null,'unknown line ignored');
+});
