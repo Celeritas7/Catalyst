@@ -267,6 +267,14 @@ apologising, declining, reporting progress, asking permission, saying
    to `politeness:ja` (indices 19–22), pinned to content commit
    `3f9d950eea9e108d328fac8d5ca81bacaf1e6d8d`. Choice answers in order:
    申し訳ございません, 失礼いたしました, 申し訳ございません, 失礼いたしました.
+2. **7H-2 Declining** (`ja-work-declining`): お〜いたしかねます (a formal refusal
+   for your company, to a customer or another company, often after あいにく or
+   申し訳ございませんが) versus できません (clear and polite, inside your own team
+   and for your own plans). A detail mentions giving a reason or alternative,
+   できかねます, and the look-alike 〜かねません ("might happen"). Four new examples
+   are appended to `politeness:ja` (indices 23–26), pinned to content commit
+   `d50e126eb7eace9e202e049392f0f746f8d00214`. Choice answers in order:
+   いたしかねます, できません, いたしかねます, できません.
 
 Next after 7F: the final 7G device check.
 

@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "076cf02d76c9912da47e726a136f7a4fe5db261f533361e13d528630034e3bc2"
+      "sha256": "29db2344afdff42bfa61357d4e6cdc761eb846afff98fd14736ec5a38815d202"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "2eaa56d8d724cd0cc2c89dae3c7fd6ee111b46c559729cc739705dd439632d22"
+      "sha256": "5f21eead76a7571d4abfac1a3d4159489f29e76d7916da608bb15c8f2805b377"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "edff08d720b14704b5e25f8cfc729805e8dc8f6660abd9d9f43f5f85e02ecdc2"
+      "sha256": "f1e56be40d1f65cf322f84b0313da6324884e04c9ad6f53af34347ae4724c925"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "7c7a78016a08a207b9dbbbe4e4d7c19c1d0c7a54bd0393e263416a8cc7fd7a1d"
+      "sha256": "f8b882b9d1c738e2a48144dd76a63528d22d621d5ef0415618a5bbff658bfa46"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 76,
+      "examples": 80,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 8,
+      "guidedActivities": 9,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 76,
+          "available": 80,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 76,
+          "available": 80,
           "missing": 0,
           "gaps": []
         }
@@ -845,6 +845,70 @@
         {
           "label": "Precious.jp: 「失礼いたしました」の意味と使い方",
           "url": "https://precious.jp/articles/-/37154"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-declining",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Polite workplace refusals: formal お〜いたしかねます for customers and other companies, and plain できません inside your team.",
+          "mr": "नम्र कार्यालयीन नकार: ग्राहक आणि इतर कंपन्यांसाठी औपचारिक お〜いたしかねます, आणि टीममध्ये साधे できません."
+        },
+        "sense": {
+          "en": "A formal refusal for your company versus a plain personal “can’t”, in four explicit made-up work situations.",
+          "mr": "चार स्पष्ट काल्पनिक कार्यालयीन प्रसंगांत कंपनीच्या वतीने औपचारिक नकार आणि साधे वैयक्तिक “शक्य नाही” यातील फरक."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples and draft Marathi/English explanations. No learner notes or real messages were used. The linked references describe these refusal forms.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेले संदर्भ या नकाराच्या रूपांचे वर्णन करतात."
+        },
+        "sourceRevision": "d50e126eb7eace9e202e049392f0f746f8d00214",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 23,
+            "text": "あいにく、当日の変更はお受けいたしかねます。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 24,
+            "text": "すみません、今日は残業できません。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 25,
+            "text": "申し訳ございませんが、個人情報はお伝えいたしかねます。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 26,
+            "text": "金曜日は会議に参加できません。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored declining examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/d50e126eb7eace9e202e049392f0f746f8d00214/data/grammar.yaml"
+        },
+        {
+          "label": "Bunpro: かねる (unable to)",
+          "url": "https://bunpro.jp/grammar_points/542"
+        },
+        {
+          "label": "バイトル: 「できない」の敬語と言い換え表現",
+          "url": "https://www.baitoru.com/contents/list/detail/id=3787"
         }
       ]
     }

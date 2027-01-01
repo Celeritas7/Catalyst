@@ -861,6 +861,10 @@
       - {t: "お名前を間違えてしまい、失礼いたしました。", r: "おなまえ を まちがえてしまい しつれいいたしました", e: "Excuse me for getting your name wrong.", h: "失礼いたしました"}
       - {t: "発送の手違いでご迷惑をおかけして、申し訳ございません。", r: "はっそう の てちがい で ごめいわく を おかけして もうしわけございません", e: "I am sorry for the trouble caused by the shipping mistake.", h: "申し訳ございません"}
       - {t: "日付に誤りがあり、失礼いたしました。", r: "ひづけ に あやまり が あり しつれいいたしました", e: "Sorry, there was a mistake in the date.", h: "失礼いたしました"}
+      - {t: "あいにく、当日の変更はお受けいたしかねます。", r: "あいにく とうじつ の へんこう わ おうけ いたしかねます", e: "Unfortunately, we are unable to accept same-day changes.", h: "いたしかねます"}
+      - {t: "すみません、今日は残業できません。", r: "すみません きょう わ ざんぎょう できません", e: "Sorry, I can't work overtime today.", h: "できません"}
+      - {t: "申し訳ございませんが、個人情報はお伝えいたしかねます。", r: "もうしわけございませんが こじんじょうほう わ おつたえ いたしかねます", e: "I am sorry, but we are unable to share personal information.", h: "いたしかねます"}
+      - {t: "金曜日は会議に参加できません。", r: "きんようび わ かいぎ に さんか できません", e: "I can't attend the meeting on Friday.", h: "できません"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
