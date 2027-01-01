@@ -753,6 +753,145 @@
      "dev": "नाउʼह्म प्यंलामै"
     }
    ]
+  },
+  {
+   "id": "getting_around",
+   "title": "Getting around",
+   "lines": [
+    {
+     "id": "talk:my:getting_around:1",
+     "topic": "getting_around",
+     "sort": 1,
+     "t": "ဘယ်သွားမလဲ။",
+     "e": "Where to?",
+     "mr": "कुठे जायचं?",
+     "checked": false,
+     "dev": "भैथ्वामले"
+    },
+    {
+     "id": "talk:my:getting_around:2",
+     "topic": "getting_around",
+     "sort": 2,
+     "t": "ဆူးလေဘုရား သွားမယ်။",
+     "e": "To Sule Pagoda.",
+     "mr": "सुले पॅगोडाला जायचंय.",
+     "checked": false,
+     "re": "talk:my:getting_around:1",
+     "dev": "सूलेभुया थ्वामै"
+    },
+    {
+     "id": "talk:my:getting_around:3",
+     "topic": "getting_around",
+     "sort": 3,
+     "t": "ဘယ်လောက် ပေးရမလဲ။",
+     "e": "How much do I pay?",
+     "mr": "किती द्यायचे?",
+     "checked": false,
+     "dev": "भैलाउʼ पेयमले"
+    },
+    {
+     "id": "talk:my:getting_around:4",
+     "topic": "getting_around",
+     "sort": 4,
+     "t": "ငါးထောင် ပေးပါ။",
+     "e": "5,000 kyat, please.",
+     "mr": "पाच हजार द्या.",
+     "checked": false,
+     "re": "talk:my:getting_around:3",
+     "dev": "ङाथाउं पेबा"
+    },
+    {
+     "id": "talk:my:getting_around:5",
+     "topic": "getting_around",
+     "sort": 5,
+     "t": "တည့်တည့် သွားပါ။",
+     "e": "Go straight.",
+     "mr": "सरळ चला.",
+     "checked": false,
+     "dev": "तीती थ्वाबा"
+    },
+    {
+     "id": "talk:my:getting_around:6",
+     "topic": "getting_around",
+     "sort": 6,
+     "t": "ညာဘက် ကွေ့ပါ။",
+     "e": "Turn right.",
+     "mr": "उजवीकडे वळा.",
+     "checked": false,
+     "dev": "ञाभेʼ क्वेबा"
+    },
+    {
+     "id": "talk:my:getting_around:7",
+     "topic": "getting_around",
+     "sort": 7,
+     "t": "ဘယ်ဘက် ကွေ့ပါ။",
+     "e": "Turn left.",
+     "mr": "डावीकडे वळा.",
+     "checked": false,
+     "dev": "भैभेʼ क्वेबा"
+    },
+    {
+     "id": "talk:my:getting_around:8",
+     "topic": "getting_around",
+     "sort": 8,
+     "t": "ဖြည်းဖြည်း မောင်းပါ။",
+     "e": "Please drive slowly.",
+     "mr": "हळू चालवा.",
+     "checked": false,
+     "dev": "फ्यीफ्यी माउंबा"
+    },
+    {
+     "id": "talk:my:getting_around:9",
+     "topic": "getting_around",
+     "sort": 9,
+     "t": "ဒီမှာ ရပ်ပေးပါ။",
+     "e": "Please stop here.",
+     "mr": "इथे थांबवा.",
+     "checked": false,
+     "dev": "दीह्मा यʼपेबा"
+    },
+    {
+     "id": "talk:my:getting_around:10",
+     "topic": "getting_around",
+     "sort": 10,
+     "t": "ဝေးလား။",
+     "e": "Is it far?",
+     "mr": "लांब आहे का?",
+     "checked": false,
+     "dev": "वेला"
+    },
+    {
+     "id": "talk:my:getting_around:11",
+     "topic": "getting_around",
+     "sort": 11,
+     "t": "မဝေးပါဘူး။ လမ်းလျှောက်လို့ရတယ်။",
+     "e": "Not far. You can walk.",
+     "mr": "लांब नाही. चालत जाता येईल.",
+     "checked": false,
+     "re": "talk:my:getting_around:10",
+     "dev": "मवेबाबू लंशाउʼलोयदे"
+    },
+    {
+     "id": "talk:my:getting_around:12",
+     "topic": "getting_around",
+     "sort": 12,
+     "t": "ဘတ်စ်ကား ဂိတ် ဘယ်မှာလဲ။",
+     "e": "Where's the bus stop?",
+     "mr": "बस स्टॉप कुठे आहे?",
+     "checked": false,
+     "dev": "भʼस्का गेʼ भैह्माले"
+    },
+    {
+     "id": "talk:my:getting_around:13",
+     "topic": "getting_around",
+     "sort": 13,
+     "t": "အိမ်သာ ဘယ်မှာလဲ။",
+     "e": "Where's the toilet?",
+     "mr": "टॉयलेट कुठे आहे?",
+     "checked": false,
+     "dev": "एंथा भैह्माले"
+    }
+   ]
   }
  ]
 }
