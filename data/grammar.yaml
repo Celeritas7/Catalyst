@@ -877,6 +877,10 @@
       - {t: "了解です、じゃあ三時に集合で。", r: "りょうかい です じゃあ さんじ に しゅうごう で", e: "Got it, so we meet at three.", h: "了解です"}
       - {t: "承知しました、すぐに修正いたします。", r: "しょうち しました すぐに しゅうせい いたします", e: "Understood. I will correct it right away.", h: "承知しました"}
       - {t: "了解です、後で確認しておきます。", r: "りょうかい です あとで かくにん して おきます", e: "Got it, I'll check it later.", h: "了解です"}
+      - {t: "お疲れ様です、営業部の山田です。", r: "おつかれさまです えいぎょうぶ の やまだ です", e: "Hello, this is Yamada from the sales team.", h: "お疲れ様です"}
+      - {t: "いつもお世話になっております、東西物流の山田です。", r: "いつも おせわに なっております とうざいぶつりゅう の やまだ です", e: "Thank you for your continued support. This is Yamada from Tozai Logistics.", h: "いつもお世話になっております"}
+      - {t: "お疲れ様です、明日の会議の件でご連絡しました。", r: "おつかれさまです あした の かいぎ の けん で ごれんらく しました", e: "Hello, I am writing about the meeting tomorrow.", h: "お疲れ様です"}
+      - {t: "いつもお世話になっております、先日はありがとうございました。", r: "いつも おせわに なっております せんじつ わ ありがとう ございました", e: "Thank you for your continued support, and thank you for the other day.", h: "いつもお世話になっております"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
