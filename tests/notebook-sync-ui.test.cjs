@@ -199,7 +199,7 @@ test('Practice shows the work Japanese drill once the background sync brings the
     const from=w.__mockDb.from;w.__mockDb.from=t=>{const q=from(t);if(t!=='catalyst_notebook_entries')return q;const then=q.then;q.then=(ok,ko)=>gate.then(()=>then.call(q,ok,ko));return q;};
   }});
   try{
-    app.w.location.hash='practice';await app.wait(()=>app.has('Make it stick.'));
+    app.w.location.hash='practice';await app.wait(()=>app.has('Five quick questions'));
     assert.ok(!app.has('Say it naturally'));
     release();
     await app.wait(()=>app.has('Say it naturally'));

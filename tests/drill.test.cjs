@@ -156,5 +156,5 @@ test('Practice: early practice is not recorded; other languages show no drill',a
     assert.equal(app.w.localStorage.getItem(jaDrill),progress,'early marks are not saved');
   }finally{app.w.close();}
   const my=await mount({storage:{'catalyst_notebook_v1:u1:my':JSON.stringify(notebook())}});
-  try{my.w.location.hash='practice';await my.wait(()=>my.has('Make it stick.'));assert.ok(!my.has('Say it naturally'));}finally{my.w.close();}
+  try{my.w.location.hash='practice';await my.wait(()=>my.has('Five quick questions'));assert.ok(!my.has('Say it naturally'));}finally{my.w.close();}
 });
