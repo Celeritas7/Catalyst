@@ -86,3 +86,16 @@ test('Notebook opens on saved sentences; the writing form is folded until used',
     assert.deepEqual(app.errors,[]);
   }finally{app.dom.window.close();}
 });
+
+test('Quick questions: display options are folded and question types are one compact list',async()=>{
+  const app=await mount();
+  try{
+    app.w.location.hash='practice';await app.wait(()=>app.has('Five quick questions'));
+    const display=q(app,'.quiz-display');assert.ok(display&&!display.open,'display options folded');
+    assert.match(display.textContent,/Show English/);
+    const types=qa(app,'[aria-label="Question type"] .mode-card');assert.ok(types.length>=3);
+    assert.equal(types.filter(b=>b.getAttribute('aria-pressed')==='true').length,1,'one type selected');
+    assert.ok(q(app,'.quiz-start button').textContent.startsWith('Start'));
+    assert.deepEqual(app.errors,[]);
+  }finally{app.dom.window.close();}
+});

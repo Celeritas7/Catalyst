@@ -537,15 +537,17 @@
         const day=new Date().toLocaleDateString('en-CA');
         update(s=>{ const p=s.practice||{}, old=p.byConcept?.[q.concept.id]||{attempts:0,correct:0}; return {practice:{...p,answers:(p.answers||0)+1,correct:(p.correct||0)+(correct?1:0),day,today:(p.day===day?p.today||0:0)+1,byConcept:{...p.byConcept,[q.concept.id]:{attempts:old.attempts+1,correct:old.correct+(correct?1:0)}}}}; });
       };
+      useEffect(()=>{if(answer===null)return;const f=document.querySelector('.study-panel .feedback');if(f&&f.scrollIntoView)f.scrollIntoView({block:'nearest',behavior:'smooth'});},[answer]);
       const modeList=[['meaning','💭','Meaning','Understand a sentence'],['forms','🧩','Grammar forms','Recognise the pattern'],['connections','🌏','Connections','Compare languages'],...(workPhrases.length?[['natural','💼','Say it naturally','Your work phrase fixes']]:[]),...(workMessages.length?[['rewrite','✉️','Rewrite a message','Your work messages']]:[])];
-      const modes=<div className={`grid gap-3 my-6 ${modeList.length===4?'sm:grid-cols-2 lg:grid-cols-4':'sm:grid-cols-3'}`}>{modeList.map(([id,icon,title,sub])=><button key={id} onClick={()=>setKind(id)} aria-pressed={kind===id} className={`mode-card ${kind===id?'selected':''}`}><span className="text-3xl">{icon}</span><strong className="block mt-3">{title}</strong><span className="text-sm text-slate-500">{sub}</span></button>)}</div>;
+      const modes=<div className="mode-list" role="group" aria-label="Question type">{modeList.map(([id,icon,title,sub])=><button key={id} onClick={()=>setKind(id)} aria-pressed={kind===id} className={`mode-card ${kind===id?'selected':''}`}><span className="mode-icon" aria-hidden="true">{icon}</span><span className="mode-text"><strong>{title}</strong><span>{sub}</span></span></button>)}</div>;
       return <section className="study-panel">
-        <p className="text-sm text-slate-600 mb-2">Practising {LANG[settings.targetLanguage].name}{settings.anchor!=='none'?` · reference: ${LANG[settings.anchor].name}`:''}</p><EnglishOption settings={settings} update={update}/><div className="flex items-center justify-between mb-5"><span className="eyebrow">🎯 Practice lab</span><button className="quiet-btn" onClick={onClose}>Close practice</button></div>
+        <div className="quiz-top"><span className="quiz-kicker">Quick questions · {LANG[settings.targetLanguage].name}</span><button className="quiet-btn quiz-close" onClick={onClose}>Close practice</button></div>
+        <details className="quiz-display"><summary>Display options</summary><p className="text-sm text-slate-600 mt-2">Practising {LANG[settings.targetLanguage].name}{settings.anchor!=='none'?` · reference: ${LANG[settings.anchor].name}`:''}</p><EnglishOption settings={settings} update={update}/></details>
         {kind==='natural'&&workPhrases.length ? <NaturalDrill key={review.scope} scope={review.scope} language={settings.targetLanguage} modes={modes}/>
         : kind==='rewrite'&&workMessages.length ? <RewriteDrill key={review.scope} scope={review.scope} language={settings.targetLanguage} modes={modes}/>
-        : !deck ? <><h2 className="study-title">Make it stick.</h2><p className="text-slate-500 mt-2">Five questions. Due checks and mistakes come first, followed by new material. Immediate retries do not advance your review interval.</p>
+        : !deck ? <><h2 className="study-title quiz-title">Five quick questions</h2><p className="quiz-sub">Due checks and mistakes come first, then new material. Immediate retries do not advance your review interval.</p>
           {modes}
-          <button className="primary-btn" disabled={!available.length||review.scope==='loading'} onClick={()=>start(available.slice(0,5))}>Start {Math.min(5,available.length)} questions →</button>
+          <div className="quiz-start"><button className="primary-btn" disabled={!available.length||review.scope==='loading'} onClick={()=>start(available.slice(0,5))}>Start {Math.min(5,available.length)} questions →</button></div>
           {!available.length && <p className="mt-3 text-slate-500">No questions available for this combination. Connections needs a reference or comparison language. Meaning practice requires a matching translation; no English fallback is added automatically.</p>}</>
         : index>=deck.length ? <div className="text-center py-7"><div className="text-6xl">{score===deck.length?'🌟':'🌱'}</div><h2 className="study-title mt-4">{score===deck.length?'Beautiful connections!':'A little stronger already.'}</h2><p className="text-lg mt-3">{score} of {deck.length} correct{retry?' in your retry':''}</p><p className="text-slate-500 mt-2">{missed.length?'Revisit the tricky ones while they’re fresh.':'Keep building with another lesson.'}</p><div className="flex flex-wrap gap-3 justify-center mt-6">{missed.length>0 && <button className="primary-btn" onClick={()=>start(shuffle(missed),true)}>Retry {missed.length} mistakes</button>}<button className="quiet-btn" onClick={()=>setDeck(null)}>Choose practice</button><button className="quiet-btn" onClick={onClose}>Done</button></div></div>
         : <><div className="flex justify-between text-sm text-slate-500"><span>Question {index+1} / {deck.length}</span><span>{score} correct</span></div><div className="progress-track my-3"><div style={{width:`${index/deck.length*100}%`}} /></div>
@@ -583,7 +585,7 @@
         setTally(t=>good?{...t,good:t.good+1}:{...t,again:t.again+1});setIndex(i=>i+1);setTyped('');setRevealed(false);
       };
       const notice=state.error&&<p className="review-notice" role="alert">{state.error}</p>;
-      if(!set)return <>{notice}<h2 className="study-title">Make it stick.</h2>{modes}
+      if(!set)return <>{notice}<h2 className="study-title quiz-title">Five quick questions</h2>{modes}
         <div className="pattern-box"><strong>Say it naturally</strong><p className="text-sm text-slate-500 mt-1">From your work Japanese phrase fixes. Recall the business form, then reveal.</p><p className="mt-3">{counts.due} due · {counts.unseen} not seen yet · {counts.total} phrases</p></div>
         {next.length?<button className="primary-btn mt-4" disabled={!!state.error} onClick={()=>begin(next,false)}>Start a set of {next.length} →</button>
           :later.length?<><p className="mt-4">Nothing is due. Your next phrase is due {new Date(state.data.items[later[0].id].dueAt).toLocaleString()}.</p><button className="quiet-btn mt-3" onClick={()=>begin(later,true)}>Practise {later.length} early</button><p className="text-sm text-slate-500 mt-2">Early practice doesn’t change any dates.</p></>:null}
@@ -633,7 +635,7 @@
       };
       const notice=state.error&&<p className="review-notice" role="alert">{state.error}</p>;
       const plural=n=>n===1?'message':n+' messages';
-      if(!set)return <>{notice}<h2 className="study-title">Make it stick.</h2>{modes}
+      if(!set)return <>{notice}<h2 className="study-title quiz-title">Five quick questions</h2>{modes}
         <div className="pattern-box"><strong>Rewrite a work message</strong><p className="text-sm text-slate-500 mt-1">From your work Japanese messages. Write your own business rewrite, then compare it with the natural version.</p><p className="mt-3">{counts.due} due · {counts.unseen} not seen yet · {counts.total} messages</p></div>
         {next.length?<button className="primary-btn mt-4" disabled={!!state.error} onClick={()=>begin(next,false)}>Start a set of {next.length} →</button>
           :later.length?<><p className="mt-4">Nothing is due. Your next message is due {new Date(state.data.items[later[0].id].dueAt).toLocaleString()}.</p><button className="quiet-btn mt-3" disabled={!!state.error} onClick={()=>begin(later,true)}>Practise {later.length} early</button><p className="text-sm text-slate-500 mt-2">Early practice doesn’t change any dates.</p></>:null}
@@ -924,10 +926,10 @@
         }catch(error){setSaveStatus(error.message);}
       };
       return <section className="study-panel activity-panel" aria-labelledby={domId+'-title'}>
-        <div className="flex items-start justify-between gap-3"><div><div className="eyebrow">{language.name} · GUIDED PILOT</div><h2 id={domId+'-title'} ref={titleRef} tabIndex={-1} lang={settings.meaningLanguage} className="text-2xl font-bold mt-2">{api.text(pilot.title,settings.meaningLanguage)}</h2></div><button className="quiet-btn" onClick={()=>{if(((draft!==(savedWriting.draft||'')&&draft!==notebookSaved?.draft)||(notebookMeaning!==(savedWriting.meaning||'')&&notebookMeaning!==notebookSaved?.meaning))&&!window.confirm('Leave without saving your writing?'))return;onClose();}}>Close activity</button></div>
+        <div className="flex items-start justify-between gap-3"><div><div className="eyebrow">{language.name} · GUIDED PILOT</div><h2 id={domId+'-title'} ref={titleRef} tabIndex={-1} lang={settings.meaningLanguage} className="text-2xl font-bold mt-2">{api.text(pilot.title,settings.meaningLanguage)}</h2></div><button className="quiet-btn quiz-close" onClick={()=>{if(((draft!==(savedWriting.draft||'')&&draft!==notebookSaved?.draft)||(notebookMeaning!==(savedWriting.meaning||'')&&notebookMeaning!==notebookSaved?.meaning))&&!window.confirm('Leave without saving your writing?'))return;onClose();}}>Close activity</button></div>
         <p className="text-xs text-amber-800 mt-3">Draft content · examples and Marathi guidance await native-speaker review.</p>
-        <nav className="activity-steps" aria-label="Activity steps">{steps.map((name,i)=><button key={name} aria-current={step===i?'step':undefined} aria-controls={domId+'-body'} onClick={()=>move(i)}><span>{i+1}</span>{name}</button>)}</nav>
-        <EnglishOption settings={settings} update={update}/>
+        <nav className="activity-steps" aria-label="Activity steps">{steps.map((name,i)=><button key={name} aria-current={step===i?'step':undefined} className={i<step?'done':undefined} aria-controls={domId+'-body'} onClick={()=>move(i)}><span>{i+1}</span>{name}</button>)}</nav>
+        <details className="quiz-display"><summary>Display options</summary><EnglishOption settings={settings} update={update}/></details>
         <div className="activity-body" id={domId+'-body'} role="region" aria-labelledby={domId+'-step'}>
           <h3 id={domId+'-step'} ref={stepRef} tabIndex={-1} className="text-xl font-bold mb-3">{String(step+1).padStart(2,'0')} / {step===4?'Use it yourself':steps[step]}</h3>
           {step===0&&<>{say(pilot.situation)}<div className="pattern-box"><p className={`text-2xl ${language.font}`} lang={pilot.language}>{pilot.example}</p>{pilot.reading&&<p className="activity-reading" lang={pilot.language}>{pilot.reading}</p>}<div className="mt-4">{say(pilot.meaning)}</div></div></>}
