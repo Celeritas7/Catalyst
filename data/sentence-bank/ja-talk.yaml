@@ -1,0 +1,43 @@
+# Catalyst: everyday Japanese conversation lines ("Everyday talk" in Start speaking).
+# Written by hand, with no AI generation calls or quota. Edit this file, then run:
+#   node tools/build_sentence_bank.mjs
+# That checks every line and writes data/sentence-bank/ja-talk.built.json and the
+# app copy in js/catalyst-bank.js (topics). No database table: lines are bundled with the app.
+#
+# Lines are short, spoken, everyday Japanese (what people say, not textbook forms).
+# Polite です/ます with staff, strangers and neighbours; casual with friends. No あなた.
+# Every line is draft material: checked stays false until a native speaker reviews it.
+#   t  - Japanese text, written normally (no spaces)
+#   r  - kana reading with spaces between words, written as pronounced:
+#        topic は → わ, へ → え, を → お (same rule as grammar.yaml); kana and spaces only
+#   e  - English meaning
+#   mr - Marathi meaning (male speaker's forms; see speaker below)
+#   dev - optional Devanagari override; otherwise it is made from r
+#         (used for まあ and じゃあ: the converter writes माआ and जाआ, the long vowel is मा and जा)
+#   re - optional: the number of the line in the same topic that this line answers. In the session
+#        the other person's line is shown and played first, then you say this one.
+# Topics run in the order they come up in the speaking session.
+
+language: ja
+speaker: male   # Japanese lines are the same for everyone here; only the Marathi verbs are male (-तो). A woman says -ते.
+
+topics:
+  - id: greetings
+    title: Greetings and small talk
+    lines:
+      - {t: "おはようございます。", r: "おはよう ございます", e: "Good morning.", mr: "सुप्रभात."}
+      - {t: "こんにちは。", r: "こんにちわ", e: "Hello.", mr: "नमस्कार."}
+      - {t: "今日、暑いですね。", r: "きょう あつい です ね", e: "It's hot today, isn't it?", mr: "आज खूप उकडतंय ना?"}
+      - {t: "ほんとですね。", r: "ほんと です ね", e: "It really is.", mr: "हो ना, खरंच.", re: 3}
+      - {t: "いい天気ですね。", r: "いい てんき です ね", e: "Nice weather, isn't it?", mr: "छान हवा आहे ना?"}
+      - {t: "そうですね。", r: "そう です ね", e: "Yes, it is.", mr: "हो, खरंय.", re: 5}
+      - {t: "お疲れさまです。", r: "おつかれさま です", e: "Hi. (the everyday greeting to people who have been working)", mr: "नमस्कार, दमलात ना?"}
+      - {t: "あ、お疲れさまです。", r: "あ おつかれさま です", e: "Oh, hi. (the same greeting back)", mr: "अरे, नमस्कार.", re: 7}
+      - {t: "最近どう？", r: "さいきん どう", e: "How've you been? (casual)", mr: "काय, कसं चाललंय?"}
+      - {t: "まあまあかな。", r: "まあまあ かな", dev: "मामा काना", e: "So-so, I guess.", mr: "ठीक चाललंय.", re: 9}
+      - {t: "元気？", r: "げんき", e: "Doing well? (casual)", mr: "बरा आहेस ना?"}
+      - {t: "うん、元気だよ。", r: "うん げんき だ よ", e: "Yeah, I'm good.", mr: "हो, मस्त आहे.", re: 11}
+      - {t: "久しぶり！", r: "ひさしぶり", e: "Long time no see!", mr: "खूप दिवसांनी भेटलो!"}
+      - {t: "お先に失礼します。", r: "おさきに しつれい します", e: "I'll be heading off now. (leaving before others)", mr: "मी आता निघतो."}
+      - {t: "お疲れさまでした。", r: "おつかれさま でした", e: "See you, thanks for today.", mr: "ठीक आहे, या.", re: 14}
+      - {t: "じゃあ、またね。", r: "じゃあ また ね", dev: "जा माता ने", e: "See you! (casual)", mr: "चल, पुन्हा भेटू."}

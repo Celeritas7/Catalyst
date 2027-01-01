@@ -1,0 +1,197 @@
+{
+ "language": "ja",
+ "speaker": "male",
+ "status": "draft: awaiting native-speaker review",
+ "topics": [
+  {
+   "id": "greetings",
+   "title": "Greetings and small talk",
+   "lines": [
+    {
+     "id": "talk:ja:greetings:1",
+     "topic": "greetings",
+     "sort": 1,
+     "t": "おはようございます。",
+     "e": "Good morning.",
+     "mr": "सुप्रभात.",
+     "checked": false,
+     "r": "おはよう ございます",
+     "dev": "ओहायो गोज़ाइमासु"
+    },
+    {
+     "id": "talk:ja:greetings:2",
+     "topic": "greetings",
+     "sort": 2,
+     "t": "こんにちは。",
+     "e": "Hello.",
+     "mr": "नमस्कार.",
+     "checked": false,
+     "r": "こんにちわ",
+     "dev": "कोंनिचिवा"
+    },
+    {
+     "id": "talk:ja:greetings:3",
+     "topic": "greetings",
+     "sort": 3,
+     "t": "今日、暑いですね。",
+     "e": "It's hot today, isn't it?",
+     "mr": "आज खूप उकडतंय ना?",
+     "checked": false,
+     "r": "きょう あつい です ね",
+     "dev": "क्यो आत्सुइ देसु ने"
+    },
+    {
+     "id": "talk:ja:greetings:4",
+     "topic": "greetings",
+     "sort": 4,
+     "t": "ほんとですね。",
+     "e": "It really is.",
+     "mr": "हो ना, खरंच.",
+     "checked": false,
+     "r": "ほんと です ね",
+     "re": "talk:ja:greetings:3",
+     "dev": "होंतो देसु ने"
+    },
+    {
+     "id": "talk:ja:greetings:5",
+     "topic": "greetings",
+     "sort": 5,
+     "t": "いい天気ですね。",
+     "e": "Nice weather, isn't it?",
+     "mr": "छान हवा आहे ना?",
+     "checked": false,
+     "r": "いい てんき です ね",
+     "dev": "इइ तेंकि देसु ने"
+    },
+    {
+     "id": "talk:ja:greetings:6",
+     "topic": "greetings",
+     "sort": 6,
+     "t": "そうですね。",
+     "e": "Yes, it is.",
+     "mr": "हो, खरंय.",
+     "checked": false,
+     "r": "そう です ね",
+     "re": "talk:ja:greetings:5",
+     "dev": "सो देसु ने"
+    },
+    {
+     "id": "talk:ja:greetings:7",
+     "topic": "greetings",
+     "sort": 7,
+     "t": "お疲れさまです。",
+     "e": "Hi. (the everyday greeting to people who have been working)",
+     "mr": "नमस्कार, दमलात ना?",
+     "checked": false,
+     "r": "おつかれさま です",
+     "dev": "ओत्सुकारेसामा देसु"
+    },
+    {
+     "id": "talk:ja:greetings:8",
+     "topic": "greetings",
+     "sort": 8,
+     "t": "あ、お疲れさまです。",
+     "e": "Oh, hi. (the same greeting back)",
+     "mr": "अरे, नमस्कार.",
+     "checked": false,
+     "r": "あ おつかれさま です",
+     "re": "talk:ja:greetings:7",
+     "dev": "आ ओत्सुकारेसामा देसु"
+    },
+    {
+     "id": "talk:ja:greetings:9",
+     "topic": "greetings",
+     "sort": 9,
+     "t": "最近どう？",
+     "e": "How've you been? (casual)",
+     "mr": "काय, कसं चाललंय?",
+     "checked": false,
+     "r": "さいきん どう",
+     "dev": "साइकिं दो"
+    },
+    {
+     "id": "talk:ja:greetings:10",
+     "topic": "greetings",
+     "sort": 10,
+     "t": "まあまあかな。",
+     "e": "So-so, I guess.",
+     "mr": "ठीक चाललंय.",
+     "checked": false,
+     "r": "まあまあ かな",
+     "devOverride": "मामा काना",
+     "re": "talk:ja:greetings:9",
+     "dev": "मामा काना"
+    },
+    {
+     "id": "talk:ja:greetings:11",
+     "topic": "greetings",
+     "sort": 11,
+     "t": "元気？",
+     "e": "Doing well? (casual)",
+     "mr": "बरा आहेस ना?",
+     "checked": false,
+     "r": "げんき",
+     "dev": "गेंकि"
+    },
+    {
+     "id": "talk:ja:greetings:12",
+     "topic": "greetings",
+     "sort": 12,
+     "t": "うん、元気だよ。",
+     "e": "Yeah, I'm good.",
+     "mr": "हो, मस्त आहे.",
+     "checked": false,
+     "r": "うん げんき だ よ",
+     "re": "talk:ja:greetings:11",
+     "dev": "उं गेंकि दा यो"
+    },
+    {
+     "id": "talk:ja:greetings:13",
+     "topic": "greetings",
+     "sort": 13,
+     "t": "久しぶり！",
+     "e": "Long time no see!",
+     "mr": "खूप दिवसांनी भेटलो!",
+     "checked": false,
+     "r": "ひさしぶり",
+     "dev": "हिसाशिबुरि"
+    },
+    {
+     "id": "talk:ja:greetings:14",
+     "topic": "greetings",
+     "sort": 14,
+     "t": "お先に失礼します。",
+     "e": "I'll be heading off now. (leaving before others)",
+     "mr": "मी आता निघतो.",
+     "checked": false,
+     "r": "おさきに しつれい します",
+     "dev": "ओसाकिनि शित्सुरेइ शिमासु"
+    },
+    {
+     "id": "talk:ja:greetings:15",
+     "topic": "greetings",
+     "sort": 15,
+     "t": "お疲れさまでした。",
+     "e": "See you, thanks for today.",
+     "mr": "ठीक आहे, या.",
+     "checked": false,
+     "r": "おつかれさま でした",
+     "re": "talk:ja:greetings:14",
+     "dev": "ओत्सुकारेसामा देशिता"
+    },
+    {
+     "id": "talk:ja:greetings:16",
+     "topic": "greetings",
+     "sort": 16,
+     "t": "じゃあ、またね。",
+     "e": "See you! (casual)",
+     "mr": "चल, पुन्हा भेटू.",
+     "checked": false,
+     "r": "じゃあ また ね",
+     "devOverride": "जा माता ने",
+     "dev": "जा माता ने"
+    }
+   ]
+  }
+ ]
+}
