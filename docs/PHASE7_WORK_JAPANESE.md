@@ -283,6 +283,14 @@ apologising, declining, reporting progress, asking permission, saying
    `politeness:ja` (indices 27–30), pinned to content commit
    `698bbb879adcc4f24a78dc30f7941a9346d4c0b8`. Each choice has its own pair of
    full forms; answers in order: でき次第, 終わったら, 届き次第, 着いたら.
+4. **7H-4 Asking permission** (`ja-work-permission`): 〜てもよろしいでしょうか
+   (simple permission for a small action now) versus 〜させていただけますか (asking
+   someone to allow a favour that depends on their decision and benefits you).
+   A detail warns against overusing させていただく and stacking polite forms.
+   Four new examples are appended to `politeness:ja` (indices 31–34), pinned to
+   content commit `93716dc637736ec85d0a3fd0a9efb38915044336`. Each choice has its
+   own pair of full forms; answers in order: 開けてもよろしいでしょうか,
+   帰らせていただけますか, 質問してもよろしいでしょうか, 説明させていただけますか.
 
 Next after 7F: the final 7G device check.
 
