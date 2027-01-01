@@ -315,6 +315,156 @@
      "dev": "एंयाउʼयिं सापोनो"
     }
    ]
+  },
+  {
+   "id": "about_me",
+   "title": "Introducing yourself",
+   "lines": [
+    {
+     "id": "talk:my:about_me:1",
+     "topic": "about_me",
+     "sort": 1,
+     "t": "နာမည် ဘယ်လို ခေါ်လဲ။",
+     "e": "What's your name?",
+     "mr": "तुमचं नाव काय?",
+     "checked": false,
+     "dev": "नामी भैलो खोले"
+    },
+    {
+     "id": "talk:my:about_me:2",
+     "topic": "about_me",
+     "sort": 2,
+     "t": "ဘယ်ကလဲ။",
+     "e": "Where are you from?",
+     "mr": "तुम्ही कुठले?",
+     "checked": false,
+     "dev": "भैकले"
+    },
+    {
+     "id": "talk:my:about_me:3",
+     "topic": "about_me",
+     "sort": 3,
+     "t": "ကျွန်တော် အိန္ဒိယကပါ။",
+     "e": "I'm from India.",
+     "mr": "मी भारतातून आलो आहे.",
+     "checked": false,
+     "re": "talk:my:about_me:2",
+     "dev": "च्वंतो एन्दियकबा"
+    },
+    {
+     "id": "talk:my:about_me:4",
+     "topic": "about_me",
+     "sort": 4,
+     "t": "ဗမာစကား သင်နေတယ်။",
+     "e": "I'm learning Burmese.",
+     "mr": "मी बर्मी शिकतोय.",
+     "checked": false,
+     "dev": "बमासका थिंनेदे"
+    },
+    {
+     "id": "talk:my:about_me:5",
+     "topic": "about_me",
+     "sort": 5,
+     "t": "ဗမာစကား ပြောတတ်လား။",
+     "e": "Can you speak Burmese?",
+     "mr": "तुम्हाला बर्मी बोलता येतं का?",
+     "checked": false,
+     "dev": "बमासका प्योतʼला"
+    },
+    {
+     "id": "talk:my:about_me:6",
+     "topic": "about_me",
+     "sort": 6,
+     "t": "နည်းနည်း ပြောတတ်ပါတယ်။",
+     "e": "I can speak a little.",
+     "mr": "मला थोडं बोलता येतं.",
+     "checked": false,
+     "re": "talk:my:about_me:5",
+     "dev": "नीनी प्योतʼबादे"
+    },
+    {
+     "id": "talk:my:about_me:7",
+     "topic": "about_me",
+     "sort": 7,
+     "t": "ဗမာစကား တော်တယ်နော်။",
+     "e": "Your Burmese is good!",
+     "mr": "तुमचं बर्मी छान आहे हं!",
+     "checked": false,
+     "dev": "बमासका तोदेनो"
+    },
+    {
+     "id": "talk:my:about_me:8",
+     "topic": "about_me",
+     "sort": 8,
+     "t": "မတော်သေးပါဘူး။",
+     "e": "Not that good yet.",
+     "mr": "अजून तितकं चांगलं नाही.",
+     "checked": false,
+     "re": "talk:my:about_me:7",
+     "dev": "मतोथेबाबू"
+    },
+    {
+     "id": "talk:my:about_me:9",
+     "topic": "about_me",
+     "sort": 9,
+     "t": "ဘာအလုပ် လုပ်လဲ။",
+     "e": "What do you do for work?",
+     "mr": "तुम्ही काय काम करता?",
+     "checked": false,
+     "dev": "भाअलोʼ लोʼले"
+    },
+    {
+     "id": "talk:my:about_me:10",
+     "topic": "about_me",
+     "sort": 10,
+     "t": "ကုမ္ပဏီမှာ အလုပ်လုပ်တယ်။",
+     "e": "I work at a company.",
+     "mr": "मी एका कंपनीत काम करतो.",
+     "checked": false,
+     "re": "talk:my:about_me:9",
+     "dev": "कुम्पणीह्मा अलोʼलोʼदे"
+    },
+    {
+     "id": "talk:my:about_me:11",
+     "topic": "about_me",
+     "sort": 11,
+     "t": "ဘယ်မှာ နေလဲ။",
+     "e": "Where do you live?",
+     "mr": "तुम्ही कुठे राहता?",
+     "checked": false,
+     "dev": "भैह्मा नेले"
+    },
+    {
+     "id": "talk:my:about_me:12",
+     "topic": "about_me",
+     "sort": 12,
+     "t": "ရန်ကုန်ကို ပထမဆုံး လာတာပါ။",
+     "e": "It's my first time in Yangon.",
+     "mr": "यांगूनला मी पहिल्यांदाच आलोय.",
+     "checked": false,
+     "dev": "यंकोंको पथमसों लाताबा"
+    },
+    {
+     "id": "talk:my:about_me:13",
+     "topic": "about_me",
+     "sort": 13,
+     "t": "မြန်မာပြည်ကို ကြိုက်တယ်။",
+     "e": "I like Myanmar.",
+     "mr": "मला म्यानमार आवडतो.",
+     "checked": false,
+     "dev": "म्यन्माप्यीको चाइʼदे"
+    },
+    {
+     "id": "talk:my:about_me:14",
+     "topic": "about_me",
+     "sort": 14,
+     "t": "တွေ့ရတာ ဝမ်းသာပါတယ်။",
+     "e": "Nice to meet you.",
+     "mr": "तुम्हाला भेटून आनंद झाला.",
+     "checked": false,
+     "dev": "त्वेयता वंथाबादे"
+    }
+   ]
   }
  ]
 }
