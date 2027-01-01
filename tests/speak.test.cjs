@@ -37,3 +37,13 @@ test('Again is a miss, Almost comes back without a miss, Got it grows the gap',(
   assert.equal(Speak.rate(data,a,'maybe',now),data,'unknown rating ignored');
   Review.parse(JSON.stringify(data));
 });
+
+test('Everyday talk lines come in topic order with topic ids as concepts',()=>{
+  const withTalk={my:{...bank.my,topics:[{id:'greet',title:'Greetings',lines:[{id:'talk:my:greet:1',t:'hi',e:'Hello.',mr:'नमस्कार.'},{id:'talk:my:greet:2',t:'bye',e:'Bye.',mr:'निरोप.'}]},{id:'shop',title:'Shopping',lines:[{id:'talk:my:shop:1',t:'how much',e:'How much?',mr:'किती?'}]}]}};
+  const items=Speak.talkPool('my',withTalk);
+  assert.deepEqual(items.map(x=>x.id),['speak:talk:my:greet:1','speak:talk:my:greet:2','speak:talk:my:shop:1']);
+  assert.equal(items[0].conceptId,'talk:greet');assert.equal(items[0].title,'Greetings');assert.equal(items[0].talk,true);
+  assert.equal(Speak.hasTalk('my',withTalk),true);assert.equal(Speak.hasTalk('zh',withTalk),false);assert.equal(Speak.hasTalk('my',bank),false);
+  const data=Speak.rate(Review.empty(),items[0],'again',5*DAY);
+  assert.equal(data.items[items[0].id].conceptId,'talk:greet');Review.parse(JSON.stringify(data));
+});

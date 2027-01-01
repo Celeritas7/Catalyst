@@ -336,3 +336,6 @@ input[type=search].search-input{min-height:48px;font-size:16px}
 .audio-gap-group li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .audio-gap-group li span{font-size:18px;line-height:1.6}
 .audio-gap-group li small{font-size:12px;color:var(--faint)}
+/* Start speaking: choose lesson sentences or everyday talk (shown when the language has talk lines). */
+.start-set{margin:10px 0 2px;width:100%;max-width:24rem;background:color-mix(in srgb,var(--surface) 55%,transparent)}
+.start-set button{flex:1}

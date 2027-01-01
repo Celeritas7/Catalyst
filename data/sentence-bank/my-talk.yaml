@@ -1,0 +1,35 @@
+# Catalyst: everyday Burmese conversation lines ("Everyday talk" in Start speaking).
+# Written by hand, with no AI generation calls or quota. Edit this file, then run:
+#   node tools/build_sentence_bank.mjs
+# That checks every line and writes data/sentence-bank/my-talk.built.json and the
+# app copy in js/catalyst-bank.js (topics). No database table: lines are bundled with the app.
+#
+# Lines are short, spoken, everyday Burmese (what people say, not textbook forms).
+# Every line is draft material: checked stays false until a native speaker reviews it.
+#   t  - Burmese text, words separated by spaces where a lesson would separate them
+#   e  - English meaning
+#   mr - Marathi meaning (male speaker's forms; see speaker below)
+#   dev - optional Devanagari override; otherwise the pinned Burmese converter writes it
+# Topics run in the order they come up in the speaking session.
+
+language: my
+speaker: male   # ကျွန်တော်, ခင်ဗျား and Marathi -तो forms. A woman says ကျွန်မ, ရှင် and -ते.
+
+topics:
+  - id: greetings
+    title: Greetings and small talk
+    lines:
+      - {t: "မင်္ဂလာပါ။", e: "Hello.", mr: "नमस्कार."}
+      - {t: "နေကောင်းလား။", e: "How are you?", mr: "कसे आहात?"}
+      - {t: "ကောင်းပါတယ်။ ခင်ဗျားရော။", e: "I'm good. And you?", mr: "मी बरा आहे. तुम्ही?"}
+      - {t: "စားပြီးပြီလား။", e: "Have you eaten? (an everyday greeting)", mr: "जेवण झालं का?"}
+      - {t: "စားပြီးပြီ။", e: "Yes, I've eaten.", mr: "हो, जेवण झालं."}
+      - {t: "ဘယ်သွားမလို့လဲ။", e: "Where are you off to? (also a greeting)", mr: "कुठे निघालात?"}
+      - {t: "ဒီနားလေးပဲ။", e: "Just nearby.", mr: "इथेच जवळ."}
+      - {t: "ဟုတ်ကဲ့။", e: "Yes. (polite)", mr: "हो."}
+      - {t: "ဟုတ်လား။", e: "Really?", mr: "खरंच?"}
+      - {t: "ကျေးဇူးတင်ပါတယ်။", e: "Thank you.", mr: "धन्यवाद."}
+      - {t: "ရပါတယ်။", e: "That's fine. / No problem.", mr: "काही हरकत नाही."}
+      - {t: "တောင်းပန်ပါတယ်။", e: "I'm sorry.", mr: "माफ करा."}
+      - {t: "နောက်မှ တွေ့မယ်နော်။", e: "See you later.", mr: "नंतर भेटू."}
+      - {t: "သွားတော့မယ်နော်။", e: "I'll be going now.", mr: "मी आता निघतो."}

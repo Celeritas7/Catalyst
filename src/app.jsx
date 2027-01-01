@@ -1038,6 +1038,8 @@
           (c.entries[lang]?.ex||[]).forEach(x=>add(x.t,'lesson'));
           (window.CatalystBank?.[lang]?.concepts?.[c.id]||[]).forEach(x=>add(x.t,'practice'));
         });
+        (window.CatalystBank?.[lang]?.topics||[]).forEach(tp=>{const c={id:'talk:'+tp.id,title:`Everyday talk: ${tp.title}`};
+          tp.lines.forEach(x=>{const key=norm(x.t);if(!key)return;const old=seen.get(key);if(old){if(!old.kinds.includes('talk'))old.kinds.push('talk');}else seen.set(key,{text:key,concept:c,kinds:['talk']});});});
         return [...seen.values()];
       },[concepts,lang]);
       const states=items.map(x=>window.CatalystAudio.stored(x.text,lang));
@@ -1057,7 +1059,7 @@
           {missing.length?<details className="audio-gaps"><summary>Show {missing.length} without a recording</summary>
             <p className="me-note">Lesson examples come from the lessons; practice sentences come from the speaking and sentence lists. Without a recording, Listen uses the phone’s own voice if it has one.</p>
             <button className="quiet-btn" onClick={copy}>Copy the list</button>{copyStatus&&<p className="me-note" role="status">{copyStatus}</p>}
-            {groups.map(g=><div key={g.concept.id} className="audio-gap-group"><h3>{g.concept.title}</h3><ul>{g.list.map(x=><li key={x.text}><span lang={lang} className={L.font}>{x.text}</span><small>{x.kinds.map(k=>k==='lesson'?'Lesson example':'Practice sentence').join(' · ')}</small></li>)}</ul></div>)}
+            {groups.map(g=><div key={g.concept.id} className="audio-gap-group"><h3>{g.concept.title}</h3><ul>{g.list.map(x=><li key={x.text}><span lang={lang} className={L.font}>{x.text}</span><small>{x.kinds.map(k=>k==='lesson'?'Lesson example':k==='talk'?'Everyday line':'Practice sentence').join(' · ')}</small></li>)}</ul></div>)}
           </details>:<p className="me-note">Every {L.name} sentence has a recording.</p>}
         </>}
       </section>;
@@ -1096,6 +1098,7 @@
           <div className="me-row"><button className="me-action" onClick={openSettings}>More settings</button><span className="me-value" aria-hidden="true">›</span></div></section>
       </div>;
     }
+    const SPEAK_SETS=[['lessons','Lesson sentences'],['talk','Everyday talk']];
     // A lesson's "Speak this pattern" limits the next session to that lesson; Home's button clears it.
     let speakFocus=null;
     // Redesign R2: see the meaning, say the sentence out loud, check it, rate yourself (js/catalyst-speak.js).
@@ -1103,7 +1106,8 @@
       const api=window.CatalystSpeak,drill=window.CatalystDrill,{scope}=React.useContext(ReviewContext),lang=settings.targetLanguage,L=LANG[lang];
       const meaningLang=window.CatalystMeanings.language(settings);
       const [focus]=useState(()=>speakFocus),focusConcept=concepts.find(c=>c.id===focus);
-      const items=useMemo(()=>api.pool(lang,focusConcept?[focusConcept]:concepts,window.CatalystBank),[lang,concepts,focusConcept]);
+      const talk=!focusConcept&&settings.speakSet==='talk'&&api.hasTalk(lang,window.CatalystBank);
+      const items=useMemo(()=>talk?api.talkPool(lang,window.CatalystBank):api.pool(lang,focusConcept?[focusConcept]:concepts,window.CatalystBank),[lang,concepts,focusConcept,talk]);
       const read=()=>{if(scope==='loading')return {data:drill.empty(),error:''};try{return {data:drill.parse(localStorage.getItem(drill.key(scope,lang))),error:''};}catch{return {data:drill.empty(),error:'Speaking progress could not be read. It has not been overwritten; export a recovery file under Me → Study offline.'};}};
       const [state,setState]=useState(read),[set,setSet]=useState(null),[index,setIndex]=useState(0),[stage,setStage]=useState('prompt'),[hint,setHint]=useState(false),[tally,setTally]=useState({good:0,almost:0,again:0});
       const begin=()=>{const fresh=read();setState(fresh);setSet(api.choose(items,fresh.data,Date.now()));setIndex(0);setStage('prompt');setHint(false);setTally({good:0,almost:0,again:0});};
@@ -1121,7 +1125,7 @@
         }
         window.CatalystAudio.stop();setTally(t=>({...t,[rating]:t[rating]+1}));setIndex(i=>i+1);setStage('prompt');setHint(false);
       };
-      if(index>=set.length)return <section className="speak-done">{notice}<h1 className="speak-done-title">{set.length} sentences spoken</h1><p className="speak-done-tally">{tally.good} Got it · {tally.almost} Almost · {tally.again} Again</p><p className="text-slate-500 mt-2">{tally.again+tally.almost?'The ones you marked Again or Almost come back tomorrow.':'Each sentence comes back after a longer gap.'}</p><button className="big-btn" onClick={begin}>Another 5</button><button className="quiet-btn speak-secondary" onClick={close}>Done</button></section>;
+      if(index>=set.length)return <section className="speak-done">{notice}<h1 className="speak-done-title">{set.length} {talk?'lines':'sentences'} spoken</h1><p className="speak-done-tally">{tally.good} Got it · {tally.almost} Almost · {tally.again} Again</p><p className="text-slate-500 mt-2">{tally.again+tally.almost?'The ones you marked Again or Almost come back tomorrow.':'Each sentence comes back after a longer gap.'}</p><button className="big-btn" onClick={begin}>Another 5</button><button className="quiet-btn speak-secondary" onClick={close}>Done</button></section>;
       const item=set[index],meaning=meaningOf(item),dev=item.dev||(STUDY.includes(lang)?window.CatalystScripts.devanagari(item,lang):'');
       return <section className="speak-session" aria-label="Speaking practice">
         <div className="speak-top"><button className="app-icon-button" aria-label="Close speaking practice" onClick={close}>✕</button><div className="progress-track speak-progress" role="progressbar" aria-valuemin={0} aria-valuemax={set.length} aria-valuenow={index}><div style={{width:`${index/set.length*100}%`}}/></div><span className="speak-count">{index+1} / {set.length}</span></div>
@@ -1130,7 +1134,7 @@
           <p className="speak-ask">Say this in {L.name}, out loud</p>
           <p className="speak-meaning" lang={meaningLang}>{meaning||item.e}</p>
           {meaningLang!=='en'&&(settings.showEnglish||!meaning)&&item.e&&<p className="speak-english" lang="en">{item.e}</p>}
-          {hint?<p className="speak-hint">Lesson: {item.title}{item.form?` · ${item.form}`:''}</p>:null}
+          {hint?<p className="speak-hint">{item.talk?`Topic: ${item.title}`:`Lesson: ${item.title}${item.form?` · ${item.form}`:''}`}</p>:null}
           <div className="speak-actions"><button className="big-btn" onClick={()=>setStage('check')}>I said it · show the answer</button>{!hint&&<button className="quiet-btn speak-secondary" onClick={()=>setHint(true)}>Show a hint</button>}</div>
         </div>:<div className="speak-body">
           <p className="speak-ask" lang={meaningLang}>{meaning||item.e}</p>
@@ -1138,7 +1142,7 @@
           {item.r&&<p className="speak-reading">{item.r}</p>}
           {dev&&<p className="speak-dev">{dev}</p>}
           <SentenceAudio text={item.t} lang={lang}/>
-          <p className="speak-note">From the lesson “{item.title}”. Sentences are drafts awaiting native-speaker review.</p>
+          <p className="speak-note">{item.talk?`Everyday talk · ${item.title}. Lines are drafts awaiting native-speaker review.`:`From the lesson “${item.title}”. Sentences are drafts awaiting native-speaker review.`}</p>
           <div className="speak-actions"><p className="speak-ask">How did it go?</p><div className="speak-rate"><button className="quiet-btn" onClick={()=>rateIt('again')}>Again<small>see it soon</small></button><button className="quiet-btn" onClick={()=>rateIt('almost')}>Almost<small>small slip</small></button><button className="primary-btn" onClick={()=>rateIt('good')}>Got it<small>next one</small></button></div></div>
         </div>}
       </section>;
@@ -1150,12 +1154,13 @@
       const next=concepts.find(c=>c.id===settings.lastConcept && !settings.learned.includes(c.id))||concepts.find(c=>!settings.learned.includes(c.id))||concepts[0];
       const p=settings.practice||{},today=p.day===new Date().toLocaleDateString('en-CA')?p.today||0:0;
       const selected=window.CatalystPreferences.languages(settings);
+      const talkReady=window.CatalystSpeak.hasTalk(settings.targetLanguage,window.CatalystBank),speakSet=talkReady&&settings.speakSet==='talk'?'talk':'lessons';
       const review=React.useContext(ReviewContext),items=Object.values(review.data.items),due=items.filter(r=>r.dueAt<=review.now),mistakes=items.filter(r=>r.mistake);
       const risky=c=>Object.keys(c.pairNotes||{}).some(k=>k.split('-').every(l=>selected.includes(l))&&c.levels[k]!=='close');
       const started=c=>settings.learned.includes(c.id)||!!p.byConcept?.[c.id]?.attempts||c.id===settings.lastConcept;
       const list=concepts.filter(c=>(!onlyFalse||risky(c))&&(filter!=='new'||!started(c))&&[c.title,c.group,c.summary,...Object.values(c.entries).map(e=>e.form)].join(' ').toLowerCase().includes(q.toLowerCase()));
       return <div className="space-y-6">{['today','explore'].includes(screen)&&<LanguageTabs concepts={concepts} settings={settings} update={update}/>}{screen==='today' && <>
-        <section className={`start-card tint-${settings.targetLanguage}`}><div className="eyebrow start-eyebrow">Speak · about 5 minutes</div><h1 className="start-title">Say 5 {LANG[settings.targetLanguage].name} sentences out loud</h1><p className="start-copy">You see the meaning, say it in {LANG[settings.targetLanguage].name}, then check and listen.</p><button className="big-btn" onClick={()=>{speakFocus=null;go('speak');}}><span aria-hidden="true">▶</span> Start speaking</button><button className="start-alt" onClick={()=>go('practice')}>Or answer five quick questions</button></section>
+        <section className={`start-card tint-${settings.targetLanguage}`}><div className="eyebrow start-eyebrow">Speak · about 5 minutes</div>{talkReady&&<div className="seg-mini start-set" role="radiogroup" aria-label="What to speak">{SPEAK_SETS.map(([v,text])=><button key={v} role="radio" aria-checked={speakSet===v} onClick={()=>update({speakSet:v})}>{text}</button>)}</div>}<h1 className="start-title">{speakSet==='talk'?`Say 5 everyday ${LANG[settings.targetLanguage].name} lines out loud`:`Say 5 ${LANG[settings.targetLanguage].name} sentences out loud`}</h1><p className="start-copy">{speakSet==='talk'?'Greetings and small talk to start. ':''}You see the meaning, say it in {LANG[settings.targetLanguage].name}, then check and listen.</p><button className="big-btn" onClick={()=>{speakFocus=null;go('speak');}}><span aria-hidden="true">▶</span> Start speaking</button><button className="start-alt" onClick={()=>go('practice')}>Or answer five quick questions</button></section>
         <div className="home-tiles"><button className="home-tile" onClick={()=>go('learning')}><span>Due to review</span><strong>{due.length}</strong><small>{mistakes.length} open {mistakes.length===1?'mistake':'mistakes'}</small></button><div className="home-tile"><span>Today</span><strong>{today}<small> / 5</small></strong><small>{p.answers?`${Math.round(p.correct/p.answers*100)}% correct overall`:'No answers yet'}</small></div></div>
         <section className="home-list">{next&&<button className="home-row" disabled={!next} onClick={()=>go(next.id)}><span className={`home-dot dot-${settings.targetLanguage}`} aria-hidden="true"/><span className="flex-1 min-w-0"><strong>{learned===concepts.length&&concepts.length?'Revisit':learned?'Continue':'Start'}: {next.title}</strong><small>Lesson {concepts.indexOf(next)+1} of {concepts.length} · {learned} marked learned</small></span><span className="home-chev" aria-hidden="true">›</span></button>}<button className="home-row" onClick={()=>go('explore')}><span className="home-dot" aria-hidden="true"/><span className="flex-1 min-w-0"><strong>All lessons</strong><small>{concepts.length} grammar lessons</small></span><span className="home-chev" aria-hidden="true">›</span></button></section></>}
         {screen==='today'&&<ActivityLibrary settings={settings} update={update}/>}

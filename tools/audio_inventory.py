@@ -30,7 +30,7 @@ def fnv1a8(text):
 
 def texts_for(language):
     """Every sentence the app can play for one language: lesson examples (js/catalyst-data.js)
-    and practice sentences from the sentence bank (js/catalyst-bank.js)."""
+    and practice sentences and everyday conversation lines from the sentence bank (js/catalyst-bank.js)."""
     source = (ROOT / 'js/catalyst-data.js').read_text(encoding='utf-8')
     data = json.loads(source[source.index('{'):source.rindex('}') + 1])
     texts = {norm(e['t']) for c in data['concepts'] for e in c['entries'].get(language, {}).get('ex', [])}
@@ -39,6 +39,7 @@ def texts_for(language):
         raw = bank_file.read_text(encoding='utf-8')
         bank, _ = json.JSONDecoder().raw_decode(raw, raw.index('root.CatalystBank=') + len('root.CatalystBank='))
         texts |= {norm(x['t']) for sentences in bank.get(language, {}).get('concepts', {}).values() for x in sentences}
+        texts |= {norm(x['t']) for topic in bank.get(language, {}).get('topics', []) for x in topic.get('lines', [])}
     return sorted(t for t in texts if t)
 
 
