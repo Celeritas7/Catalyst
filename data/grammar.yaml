@@ -865,6 +865,10 @@
       - {t: "すみません、今日は残業できません。", r: "すみません きょう わ ざんぎょう できません", e: "Sorry, I can't work overtime today.", h: "できません"}
       - {t: "申し訳ございませんが、個人情報はお伝えいたしかねます。", r: "もうしわけございませんが こじんじょうほう わ おつたえ いたしかねます", e: "I am sorry, but we are unable to share personal information.", h: "いたしかねます"}
       - {t: "金曜日は会議に参加できません。", r: "きんようび わ かいぎ に さんか できません", e: "I can't attend the meeting on Friday.", h: "できません"}
+      - {t: "確認でき次第、ご連絡いたします。", r: "かくにん でき しだい ごれんらく いたします", e: "I will contact you as soon as I have confirmed it.", h: "次第"}
+      - {t: "終わったら、ランチに行こう。", r: "おわっ たら ランチ に いこう", e: "When you finish, let's go for lunch.", h: "たら"}
+      - {t: "データが届き次第、皆様に共有いたします。", r: "データ が とどき しだい みなさま に きょうゆう いたします", e: "As soon as the data arrives, I will share it with everyone.", h: "次第"}
+      - {t: "会社に着いたら、会議はもう始まっていました。", r: "かいしゃ に つい たら かいぎ わ もう はじまって いました", e: "When I got to the office, the meeting had already started.", h: "たら"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
