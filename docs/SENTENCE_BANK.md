@@ -54,6 +54,8 @@ node tools/build_sentence_bank.mjs          # or --check to write nothing
   Everyday talk uses the usual speaking session; ratings go to the same drill
   device record under `speak:talk:<lang>:<topic>:<n>` ids, with `talk:<topic>`
   as the concept.
+- A line can name the line it answers (`re`); the session then shows and plays
+  that line first ("They say") and asks for the answer.
 - The lines are part of the audio list (`tools/audio_inventory.py texts_for`), so
   the usual `python tools/gen_catalyst_audio.py --lang my` run records any that
   are missing, and Me → Recordings lists them as "Everyday line".
