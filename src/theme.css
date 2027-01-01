@@ -325,3 +325,14 @@ input[type=search].search-input{min-height:48px;font-size:16px}
 .me-note{font-size:13px;color:var(--muted);padding:0 0 14px}
 :root[data-text=large] #main-content{zoom:1.12}
 :root[data-text=larger] #main-content{zoom:1.25}
+/* Recordings list on the Me page */
+.audio-meter{height:6px;border-radius:999px;background:var(--sunken);overflow:hidden;margin:0 0 12px}
+.audio-meter>div{height:100%;background:var(--brand);border-radius:inherit}
+.audio-gaps{border-top:1px solid var(--line);padding-bottom:12px}
+.audio-gaps>summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:600;color:var(--brand)}
+.audio-gaps .quiet-btn{margin-bottom:8px}
+.audio-gap-group h3{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 4px}
+.audio-gap-group ul{list-style:none;margin:0;padding:0}
+.audio-gap-group li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
+.audio-gap-group li span{font-size:18px;line-height:1.6}
+.audio-gap-group li small{font-size:12px;color:var(--faint)}
