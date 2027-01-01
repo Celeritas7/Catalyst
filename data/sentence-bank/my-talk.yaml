@@ -35,3 +35,22 @@ topics:
       - {t: "တောင်းပန်ပါတယ်။", e: "I'm sorry.", mr: "माफ करा."}
       - {t: "နောက်မှ တွေ့မယ်နော်။", e: "See you later.", mr: "नंतर भेटू.", re: 14}
       - {t: "သွားတော့မယ်နော်။", e: "I'll be going now.", mr: "मी आता निघतो."}
+
+  - id: dating
+    title: Compliments and dating
+    lines:
+      - {t: "ဒီနေ့ လှတယ်နော်။", e: "You look lovely today.", mr: "आज तुम्ही छान दिसताय."}
+      - {t: "ပြုံးရင် ပိုလှတယ်။", e: "You look even lovelier when you smile.", mr: "हसल्यावर तुम्ही अजून छान दिसता."}
+      - {t: "ကျေးဇူးနော်။", e: "Thanks! (casual)", mr: "धन्यवाद हं!", re: 1}
+      - {t: "ခင်ဗျားနဲ့ စကားပြောရတာ ပျော်တယ်။", e: "I enjoy talking with you.", mr: "तुमच्याशी बोलायला छान वाटतं."}
+      - {t: "အားလား။", e: "Are you free?", mr: "वेळ आहे का?"}
+      - {t: "ဘာလို့လဲ။", e: "Why?", mr: "का?", re: 5}
+      - {t: "လက်ဖက်ရည် သွားသောက်ရအောင်။", e: "Let's go for tea.", mr: "चला, चहा प्यायला जाऊया.", re: 6}
+      - {t: "ရတယ်လေ။", e: "Sure!", mr: "हो, चालेल!", re: 7}
+      - {t: "မနက်ဖြန် ညနေ အားလား။", e: "Are you free tomorrow evening?", mr: "उद्या संध्याकाळी वेळ आहे का?"}
+      - {t: "ဒီနေ့ မအားဘူး။", e: "I'm not free today.", mr: "आज मला वेळ नाही.", re: 9}
+      - {t: "ကိစ္စမရှိပါဘူး။ နောက်မှ ဆုံကြတာပေါ့။", e: "No problem. Let's meet another time.", mr: "काही हरकत नाही. पुन्हा कधीतरी भेटू.", re: 10}
+      - {t: "ဖုန်းနံပါတ် ရနိုင်မလား။", e: "Could I have your phone number?", mr: "तुमचा फोन नंबर मिळेल का?"}
+      - {t: "ဗိုက်ဘာ ရှိလား။", e: "Do you have Viber?", mr: "तुमच्याकडे Viber आहे का?"}
+      - {t: "ဒီနေ့ ပျော်ခဲ့တယ်။", e: "I had a great time today.", mr: "आज खूप मजा आली."}
+      - {t: "အိမ်ရောက်ရင် စာပို့နော်။", e: "Message me when you get home.", mr: "घरी पोहोचल्यावर मेसेज करा हं."}
