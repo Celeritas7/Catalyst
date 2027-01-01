@@ -298,6 +298,17 @@ apologising, declining, reporting progress, asking permission, saying
    examples are appended to `politeness:ja` (indices 35–38), pinned to content
    commit `b2df3a31cd2c4ed1f833f311c54dc6ecf6714984`. Choice answers in order:
    承知しました, 了解です, 承知しました, 了解です.
+6. **7H-6 Email openings and closings** (`ja-work-email`): お疲れ様です (anyone
+   inside your company) versus いつもお世話になっております (people at other
+   companies you already deal with), followed by department or company and name,
+   both closing with よろしくお願いいたします. A detail covers 初めてご連絡いたします for
+   first contact and avoiding ご苦労様です to seniors. The company name 東西物流 is
+   fictional. Four new examples are appended to `politeness:ja` (indices 39–42),
+   pinned to content commit `206ebc7e7b872a7a5fbf1718d7d33126726636b8`. Choice
+   answers in order: お疲れ様です, いつもお世話になっております, お疲れ様です,
+   いつもお世話になっております.
+
+7H complete with 7H-6.
 
 Next after 7F: the final 7G device check.
 

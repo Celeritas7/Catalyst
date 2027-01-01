@@ -4,19 +4,19 @@
   "sources": [
     {
       "file": "data/grammar.yaml",
-      "sha256": "bfb1508cd99622f8763f6853f2adb4a75c1ec0e21145e752c6e1f75d2213b5a8"
+      "sha256": "aa0098d6952cfdffa341d52faaa4642eeabb9660590d0fe935522d6fe0cfe2ce"
     },
     {
       "file": "js/catalyst-data.js",
-      "sha256": "79521d9188e3176973b5bac4352504792c551f21b1f8713e75d3a5d2e009942d"
+      "sha256": "f588ce557cb8a1145a0ca1105125aba98542e158550e5b6153e4cf58f899afd1"
     },
     {
       "file": "js/catalyst-meanings.js",
-      "sha256": "8c45a15fd816b8a0c0a0108270993d6671089805bc0de9d692220bb90c532f9f"
+      "sha256": "8b95105b29d70e9c3a5ffd2cd0173c35eceb19b9d61e2313acf64f4f9845e764"
     },
     {
       "file": "js/catalyst-activities.js",
-      "sha256": "d9e6766e659ae54c39308de88671ff135605dbe4352af804faddf465b6bd4979"
+      "sha256": "dd866431ff74cd503037b2508f3c6527c36a13d59c24937886ac363afecb9510"
     },
     {
       "file": "js/catalyst-patterns.js",
@@ -39,20 +39,20 @@
     {
       "language": "ja",
       "lessons": 24,
-      "examples": 92,
+      "examples": 96,
       "sourceCheckedLessons": 0,
-      "guidedActivities": 12,
+      "guidedActivities": 13,
       "fixedPatterns": 0,
       "meanings": [
         {
           "language": "mr",
-          "available": 92,
+          "available": 96,
           "missing": 0,
           "gaps": []
         },
         {
           "language": "en",
-          "available": 92,
+          "available": 96,
           "missing": 0,
           "gaps": []
         }
@@ -1101,6 +1101,70 @@
         {
           "label": "All About: 「かしこまりました」の正しい使い方は? 「承知しました」との違いや使い分け、類語",
           "url": "https://news.allabout.co.jp/articles/o/71528/"
+        }
+      ]
+    },
+    {
+      "id": "ja-work-email",
+      "language": "ja",
+      "concept": "politeness",
+      "content": {
+        "version": 1,
+        "language": "ja",
+        "script": "Japanese",
+        "reviewStatus": "draft",
+        "register": {
+          "en": "Work email openings: お疲れ様です inside the company, いつもお世話になっております to other companies you know, both closing with よろしくお願いいたします.",
+          "mr": "कार्यालयीन ईमेलची सुरुवात: कंपनीत お疲れ様です, ओळखीच्या इतर कंपन्यांना いつもお世話になっております, दोन्हींचा शेवट よろしくお願いいたします ने."
+        },
+        "sense": {
+          "en": "An internal greeting versus a greeting to another company, in four explicit made-up email situations.",
+          "mr": "चार स्पष्ट काल्पनिक ईमेल प्रसंगांत कंपनीतील अभिवादन आणि दुसऱ्या कंपनीला अभिवादन यातील फरक."
+        },
+        "provenance": {
+          "en": "Newly written, made-up examples (the company and names are fictional) and draft Marathi/English explanations. No learner notes or real messages were used. The linked references describe these greetings.",
+          "mr": "नव्याने लिहिलेली काल्पनिक उदाहरणे (कंपनी आणि नावे काल्पनिक आहेत) आणि मराठी/इंग्रजी स्पष्टीकरणांचे मसुदे. शिकणाऱ्याच्या नोंदी किंवा खरे संदेश वापरलेले नाहीत. जोडलेले संदर्भ या अभिवादनांचे वर्णन करतात."
+        },
+        "sourceRevision": "206ebc7e7b872a7a5fbf1718d7d33126726636b8",
+        "exampleRefs": [
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 39,
+            "text": "お疲れ様です、営業部の山田です。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 40,
+            "text": "いつもお世話になっております、東西物流の山田です。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 41,
+            "text": "お疲れ様です、明日の会議の件でご連絡しました。"
+          },
+          {
+            "conceptId": "politeness",
+            "language": "ja",
+            "index": 42,
+            "text": "いつもお世話になっております、先日はありがとうございました。"
+          }
+        ]
+      },
+      "sources": [
+        {
+          "label": "Authored email-opening examples (draft, pinned source)",
+          "url": "https://github.com/Celeritas7/Catalyst/blob/206ebc7e7b872a7a5fbf1718d7d33126726636b8/data/grammar.yaml"
+        },
+        {
+          "label": "マイナビエージェント: ビジネスメールの書き出し",
+          "url": "https://mynavi-agent.jp/dainishinsotsu/canvas/2020/06/post-349.html"
+        },
+        {
+          "label": "マイナビニュース: メールの書き出しの挨拶",
+          "url": "https://news.mynavi.jp/article/20210128-1675704/"
         }
       ]
     }
