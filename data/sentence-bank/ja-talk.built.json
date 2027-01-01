@@ -1064,6 +1064,169 @@
      "dev": "इए त्सुइतारा रेंराकु शिते ने"
     }
    ]
+  },
+  {
+   "id": "not_understanding",
+   "title": "When you don't understand",
+   "lines": [
+    {
+     "id": "talk:ja:not_understanding:1",
+     "topic": "not_understanding",
+     "sort": 1,
+     "t": "すみません、もう一回お願いします。",
+     "e": "Sorry, once more, please.",
+     "mr": "माफ करा, पुन्हा एकदा सांगा.",
+     "checked": false,
+     "r": "すみません もう いっかい おねがい します",
+     "dev": "सुमिमासें मो इक्काइ ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:not_understanding:2",
+     "topic": "not_understanding",
+     "sort": 2,
+     "t": "もうちょっとゆっくり話してもらえますか。",
+     "e": "Could you speak a bit more slowly?",
+     "mr": "जरा हळू बोलाल का?",
+     "checked": false,
+     "r": "もう ちょっと ゆっくり はなして もらえます か",
+     "dev": "मो चोत्तो युक्कुरि हानाशिते मोराएमासु का"
+    },
+    {
+     "id": "talk:ja:not_understanding:3",
+     "topic": "not_understanding",
+     "sort": 3,
+     "t": "英語で大丈夫ですよ。",
+     "e": "English is fine!",
+     "mr": "इंग्रजी चालेल हं.",
+     "checked": false,
+     "r": "えいご で だいじょうぶ です よ",
+     "dev": "एइगो दे दाइजोबु देसु यो"
+    },
+    {
+     "id": "talk:ja:not_understanding:4",
+     "topic": "not_understanding",
+     "sort": 4,
+     "t": "あ、日本語で練習したいんです。",
+     "e": "Oh, I'd like to practise my Japanese.",
+     "mr": "अं, मला जपानीत सराव करायचा आहे.",
+     "checked": false,
+     "r": "あ にほんご で れんしゅう したいん です",
+     "re": "talk:ja:not_understanding:3",
+     "dev": "आ निहोंगो दे रेंशुउ शिताइं देसु"
+    },
+    {
+     "id": "talk:ja:not_understanding:5",
+     "topic": "not_understanding",
+     "sort": 5,
+     "t": "それ、どういう意味ですか。",
+     "e": "What does that mean?",
+     "mr": "त्याचा अर्थ काय?",
+     "checked": false,
+     "r": "それ どういう いみ です か",
+     "dev": "सोरे दोइउ इमि देसु का"
+    },
+    {
+     "id": "talk:ja:not_understanding:6",
+     "topic": "not_understanding",
+     "sort": 6,
+     "t": "日本語で何て言いますか。",
+     "e": "How do you say it in Japanese?",
+     "mr": "जपानीत याला काय म्हणतात?",
+     "checked": false,
+     "r": "にほんご で なんて いいます か",
+     "dev": "निहोंगो दे नांते इइमासु का"
+    },
+    {
+     "id": "talk:ja:not_understanding:7",
+     "topic": "not_understanding",
+     "sort": 7,
+     "t": "ちょっと分からないです。",
+     "e": "I don't quite understand.",
+     "mr": "मला नीट समजलं नाही.",
+     "checked": false,
+     "r": "ちょっと わからない です",
+     "dev": "चोत्तो वाकारानाइ देसु"
+    },
+    {
+     "id": "talk:ja:not_understanding:8",
+     "topic": "not_understanding",
+     "sort": 8,
+     "t": "分かりますか。",
+     "e": "Do you understand?",
+     "mr": "समजलं का?",
+     "checked": false,
+     "r": "わかります か",
+     "dev": "वाकारिमासु का"
+    },
+    {
+     "id": "talk:ja:not_understanding:9",
+     "topic": "not_understanding",
+     "sort": 9,
+     "t": "はい、なんとなく分かります。",
+     "e": "Yes, more or less.",
+     "mr": "हो, साधारण समजलं.",
+     "checked": false,
+     "r": "はい なんとなく わかります",
+     "re": "talk:ja:not_understanding:8",
+     "dev": "हाइ नांतोनाकु वाकारिमासु"
+    },
+    {
+     "id": "talk:ja:not_understanding:10",
+     "topic": "not_understanding",
+     "sort": 10,
+     "t": "書いてもらえますか。",
+     "e": "Could you write it down?",
+     "mr": "लिहून द्याल का?",
+     "checked": false,
+     "r": "かいて もらえます か",
+     "dev": "काइते मोराएमासु का"
+    },
+    {
+     "id": "talk:ja:not_understanding:11",
+     "topic": "not_understanding",
+     "sort": 11,
+     "t": "漢字、読めますか。",
+     "e": "Can you read kanji?",
+     "mr": "कांजी वाचता येते का?",
+     "checked": false,
+     "r": "かんじ よめます か",
+     "dev": "कांजि योमेमासु का"
+    },
+    {
+     "id": "talk:ja:not_understanding:12",
+     "topic": "not_understanding",
+     "sort": 12,
+     "t": "少しだけ読めます。",
+     "e": "Only a little.",
+     "mr": "थोडीच वाचता येते.",
+     "checked": false,
+     "r": "すこし だけ よめます",
+     "re": "talk:ja:not_understanding:11",
+     "dev": "सुकोशि दाके योमेमासु"
+    },
+    {
+     "id": "talk:ja:not_understanding:13",
+     "topic": "not_understanding",
+     "sort": 13,
+     "t": "つまり、明日ってことですか。",
+     "e": "So you mean tomorrow?",
+     "mr": "म्हणजे, उद्या असं का?",
+     "checked": false,
+     "r": "つまり あしたって こと です か",
+     "dev": "त्सुमारि आशितात्ते कोतो देसु का"
+    },
+    {
+     "id": "talk:ja:not_understanding:14",
+     "topic": "not_understanding",
+     "sort": 14,
+     "t": "あ、分かりました。ありがとうございます。",
+     "e": "Oh, I get it now. Thank you.",
+     "mr": "अच्छा, समजलं. धन्यवाद.",
+     "checked": false,
+     "r": "あ わかりました ありがとう ございます",
+     "dev": "आ वाकारिमाशिता आरिगातो गोज़ाइमासु"
+    }
+   ]
   }
  ]
 }
