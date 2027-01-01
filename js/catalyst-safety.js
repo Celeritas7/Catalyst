@@ -91,6 +91,7 @@
     if(record.type==='activity')return root.CatalystActivityProgress.key(owner,record.language);
     if(record.type==='drill')return root.CatalystDrill.key(owner,record.language);
     if(record.type==='rewrite')return root.CatalystDrill.rewriteKey(owner,record.language);
+    if(record.type==='prompts')return root.CatalystPrompts.key(owner);
     if(record.type==='draft')return draftKey(owner,record.language);
     throw Error('Unsupported recovery record.');
   }
@@ -107,7 +108,7 @@
       if(Object.keys(value).some(key=>!['version','copies'].includes(key))||value.copies.some(copy=>
         Object.keys(copy).some(key=>!['record','raw'].includes(key))||
         Object.keys(copy.record).some(key=>!['type','owner','language'].includes(key))||
-        !['notebook','review','draft','activity','drill','rewrite','settings','audio','retained-copies','retained-journal'].includes(copy.record.type)||
+        !['notebook','review','draft','activity','drill','rewrite','prompts','settings','audio','retained-copies','retained-journal'].includes(copy.record.type)||
         !['current','guest','device'].includes(copy.record.owner)||
         (copy.record.language!==undefined&&!languages.includes(copy.record.language))))return null;
       return value.copies;
@@ -125,6 +126,8 @@
       }
       if(raw!==null)records.push({...descriptor,raw});
     }
+    // Practice prompts are per account, not per language.
+    if(root.CatalystPrompts)for(const owner of owners){const raw=storage.getItem(recordKey({owner,type:'prompts'},scope));if(raw!==null)records.push({owner,type:'prompts',raw});}
     if(device)for(const type of ['settings','audio']){const raw=storage.getItem(recordKey({type},scope));if(raw!==null)records.push({owner:'device',type,raw});}
     let copies=storage.getItem(archiveKey(scope));const journal=storage.getItem(journalKey(scope));
     if(damagedDraftCopies.length)copies=JSON.stringify({version:1,copies:[...damagedDraftCopies,...copies?[{record:{type:'retained-copies',owner:scope==='guest'?'guest':'current'},raw:copies}]:[]]});
@@ -136,12 +139,13 @@
   function parseRecovery(raw,scope){
     if(typeof raw!=='string'||new TextEncoder().encode(raw).length>MAX_RECOVERY_BYTES)throw Error('Choose a Catalyst recovery file smaller than 25 MB.');
     const value=JSON.parse(raw.replace(/^\uFEFF/,''));
-    if(!object(value)||value.format!=='catalyst-recovery'||value.version!==1||!object(value.owner)||!['guest','account'].includes(value.owner.kind)||!Array.isArray(value.records)||value.records.length>62)throw Error('Unsupported Catalyst recovery file. Notebook-only exports still use Import / restore notebook.');
+    if(!object(value)||value.format!=='catalyst-recovery'||value.version!==1||!object(value.owner)||!['guest','account'].includes(value.owner.kind)||!Array.isArray(value.records)||value.records.length>64)throw Error('Unsupported Catalyst recovery file. Notebook-only exports still use Import / restore notebook.');
     if(value.owner.kind==='account'&&(scope==='guest'||scope!==value.owner.id))throw Error('Sign in to the same account that created this recovery file. Import never signs you in or transfers another account’s records.');
     const seen=new Set();
     for(const record of value.records){
-      if(!object(record)||typeof record.raw!=='string'||!['notebook','review','draft','activity','drill','rewrite','settings','audio'].includes(record.type))throw Error('Invalid recovery record.');
+      if(!object(record)||typeof record.raw!=='string'||!['notebook','review','draft','activity','drill','rewrite','prompts','settings','audio'].includes(record.type))throw Error('Invalid recovery record.');
       if(['settings','audio'].includes(record.type)){if(record.owner!=='device'||record.language!==undefined)throw Error('Invalid device record.');}
+      else if(record.type==='prompts'){if(!['guest','current'].includes(record.owner)||record.language!==undefined||(record.owner==='current'&&value.owner.kind!=='account'))throw Error('Invalid recovery owner or language.');}
       else if(!['guest','current'].includes(record.owner)||!languages.includes(record.language)||(record.owner==='current'&&value.owner.kind!=='account'))throw Error('Invalid recovery owner or language.');
       const key=recordKey(record,scope);if(seen.has(key))throw Error('Duplicate recovery records.');seen.add(key);
     }
@@ -154,6 +158,7 @@
     if(record.type==='activity')return root.CatalystActivityProgress.parse(raw);
     if(record.type==='drill')return root.CatalystDrill.parse(raw);
     if(record.type==='rewrite')return root.CatalystDrill.parseRewrites(raw);
+    if(record.type==='prompts')return root.CatalystPrompts.parse(raw);
     if(record.type==='draft')return parseDrafts(raw);
     if(record.type==='settings')return settings(raw);
     if(record.type==='audio'){const value=JSON.parse(raw);if(!object(value))throw Error('Invalid audio preferences.');return value;}
@@ -161,7 +166,7 @@
   function planRecovery(storage,scope,backup){
     const originalCopies=storage.getItem(archiveKey(scope)),archive=parseCopies(originalCopies),previousJournal=storage.getItem(journalKey(scope));
     const copies=[...archive.copies],seen=new Set(copies.map(copy=>copyIdentity(copy.record,copy.raw)));
-    const summary={records:backup.records.length,changed:0,notebooks:0,sentences:0,notes:0,reviews:0,drafts:0,activities:0,drills:0,rewrites:0,copies:0,damaged:0};
+    const summary={records:backup.records.length,changed:0,notebooks:0,sentences:0,notes:0,reviews:0,drafts:0,activities:0,drills:0,rewrites:0,prompts:0,copies:0,damaged:0};
     const changes=[],snapshots=[],draftInventories=[];
     const retain=(record,raw)=>{const descriptor=copyDescriptor(record);const identity=copyIdentity(descriptor,raw);if(!seen.has(identity)){copies.push({record:descriptor,raw});seen.add(identity);summary.copies++;}};
     for(const record of backup.records){
@@ -172,6 +177,9 @@
       let next=current===null?incoming:current;
       if(record.type==='notebook'){
         const merged=root.CatalystNotebook.merge(current||{version:1,entries:[]},incoming);next=merged.data;summary.notebooks++;summary.sentences+=merged.summary.added;summary.notes+=merged.summary.notesAdded;
+      }else if(record.type==='prompts'){
+        // Edited prompts: the later copy of each prompt wins, as in account sync.
+        next=root.CatalystPrompts.merge(current||root.CatalystPrompts.empty(),incoming).data;
       }else if(current!==null&&JSON.stringify(current)!==JSON.stringify(incoming)){
         // Conflicting snapshots are retained in full; never add review counters
         // from two histories or silently replace a newer schedule/draft.
@@ -187,6 +195,7 @@
       if(record.type==='activity')summary.activities+=Object.keys(next.items).length;
       if(record.type==='drill')summary.drills+=Object.keys(next.items).length;
       if(record.type==='rewrite')summary.rewrites+=Object.keys(next.items).length;
+      if(record.type==='prompts')summary.prompts+=next.prompts.filter(p=>!p.deleted).length;
       const after=JSON.stringify(next);if(before!==after){changes.push({key,before,after});summary.changed++;}
     }
     // Existing history must not wrap itself on each export/import cycle.

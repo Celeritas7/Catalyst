@@ -111,4 +111,28 @@ Import the work-Japanese file on desktop → entries appear on the iPad; add a n
 offline → it syncs after reconnecting; a backup still round-trips; turning sync off
 and removing the account copy leaves both device notebooks intact.
 
-Order: 8A → 8B → 8C → 8D. Phase 7B onward can go before or after.
+### 8E — My practice prompts — implemented
+
+The learner's own starter messages for practice chats (for example a conversation
+partner in another app), on the Notebook tab after My sentence notebook. Unlike
+notebook entries, prompts can be edited and removed.
+
+- Each prompt: title (≤120), text (≤10,000), an optional "where I am" line (≤200,
+  added after the text when copied), and either "only for this learning language"
+  or all languages. Buttons: Copy, Edit, Remove (with confirmation).
+- Stored per account (or guest) on this device (`catalyst_prompts_v1:<scope>`),
+  included in recovery files (one `prompts` record per owner; restoring keeps the
+  later copy of each prompt), and synced with the account copy while **Keep my
+  notebook in my account** is on. Guest prompts never upload.
+- A removed prompt stays as an empty tombstone so the removal reaches other
+  devices; between two copies, the later `updatedAt` wins.
+- `sql/catalyst-prompts.sql` (run once; safe to re-run): `catalyst_practice_prompts`
+  with own-row security, no delete grant, the app's limits, and a trigger that skips
+  any update older than the stored copy. `sql/catalyst-prompts-verify.sql` is the
+  read-only check. Until it is run, prompts save on the device and the section says
+  the account copy is not set up yet.
+- Tests: `tests/prompts.test.cjs` (module, recovery, and sync against the real SQL in
+  PGlite as the signed-in learner) and `tests/prompts-ui.test.cjs` (compiled release,
+  mock tables). Made-up data only.
+
+Order: 8A → 8B → 8C → 8D. Phase 7B onward can go before or after. 8E is independent.
