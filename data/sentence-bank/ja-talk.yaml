@@ -78,3 +78,22 @@ topics:
       - {t: "ご一緒でよろしいですか。", r: "ごいっしょ で よろしい です か", e: "All on one bill?", mr: "एकत्र बिल करू का?"}
       - {t: "別々でお願いします。", r: "べつべつ で おねがい します", e: "Separately, please.", mr: "वेगवेगळं करा.", re: 13}
       - {t: "ごちそうさまでした。", r: "ごちそうさま でした", e: "Thank you, that was delicious. (as you leave)", mr: "जेवण छान झालं, धन्यवाद."}
+
+  - id: meeting
+    title: Meeting someone new
+    lines:
+      - {t: "はじめまして。", r: "はじめまして", e: "Nice to meet you. (the first thing you say)", mr: "नमस्कार, पहिल्यांदाच भेटतोय."}
+      - {t: "よろしくお願いします。", r: "よろしく おねがい します", e: "Nice to meet you. (after your name)", mr: "ओळख झाल्याचा आनंद आहे.", re: 1}
+      - {t: "お名前は？", r: "おなまえ わ", e: "And your name is?", mr: "तुमचं नाव काय?"}
+      - {t: "どちらからですか。", r: "どちら から です か", e: "Where are you from?", mr: "तुम्ही कुठले?"}
+      - {t: "インドです。", r: "いんど です", e: "India.", mr: "भारतातला.", re: 4}
+      - {t: "日本は長いんですか。", r: "にほん わ ながいん です か", e: "Have you been in Japan long?", mr: "जपानमध्ये बरेच दिवस आहात का?"}
+      - {t: "いや、まだそんなに。", r: "いや まだ そんなに", e: "No, not that long yet.", mr: "नाही, अजून तितके नाही.", re: 6}
+      - {t: "日本語、上手ですね。", r: "にほんご じょうず です ね", e: "Your Japanese is good!", mr: "तुमचं जपानी छान आहे!"}
+      - {t: "いえいえ、まだまだです。", r: "いえいえ まだまだ です", e: "Oh no, I've a long way to go.", mr: "छे छे, अजून खूप शिकायचंय.", re: 8}
+      - {t: "お仕事は何されてるんですか。", r: "おしごと わ なに されてるん です か", e: "What do you do for work?", mr: "तुम्ही काय काम करता?"}
+      - {t: "会社員です。", r: "かいしゃいん です", e: "I work for a company.", mr: "मी एका कंपनीत काम करतो.", re: 10}
+      - {t: "趣味は何ですか。", r: "しゅみ わ なん です か", e: "What do you like doing in your free time?", mr: "तुमचे छंद काय?"}
+      - {t: "料理とか、旅行とかです。", r: "りょうり とか りょこう とか です", e: "Cooking, travel, that kind of thing.", mr: "स्वयंपाक, प्रवास, असंच काहीतरी.", re: 12}
+      - {t: "どこに住んでるんですか。", r: "どこ に すんでるん です か", e: "Where do you live?", mr: "तुम्ही कुठे राहता?"}
+      - {t: "お会いできてよかったです。", r: "おあい できて よかった です", e: "It was nice meeting you.", mr: "तुम्हाला भेटून छान वाटलं."}

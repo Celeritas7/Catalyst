@@ -533,6 +533,183 @@
      "dev": "गोचिसोसामा देशिता"
     }
    ]
+  },
+  {
+   "id": "meeting",
+   "title": "Meeting someone new",
+   "lines": [
+    {
+     "id": "talk:ja:meeting:1",
+     "topic": "meeting",
+     "sort": 1,
+     "t": "はじめまして。",
+     "e": "Nice to meet you. (the first thing you say)",
+     "mr": "नमस्कार, पहिल्यांदाच भेटतोय.",
+     "checked": false,
+     "r": "はじめまして",
+     "dev": "हाजिमेमाशिते"
+    },
+    {
+     "id": "talk:ja:meeting:2",
+     "topic": "meeting",
+     "sort": 2,
+     "t": "よろしくお願いします。",
+     "e": "Nice to meet you. (after your name)",
+     "mr": "ओळख झाल्याचा आनंद आहे.",
+     "checked": false,
+     "r": "よろしく おねがい します",
+     "re": "talk:ja:meeting:1",
+     "dev": "योरोशिकु ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:meeting:3",
+     "topic": "meeting",
+     "sort": 3,
+     "t": "お名前は？",
+     "e": "And your name is?",
+     "mr": "तुमचं नाव काय?",
+     "checked": false,
+     "r": "おなまえ わ",
+     "dev": "ओनामाए वा"
+    },
+    {
+     "id": "talk:ja:meeting:4",
+     "topic": "meeting",
+     "sort": 4,
+     "t": "どちらからですか。",
+     "e": "Where are you from?",
+     "mr": "तुम्ही कुठले?",
+     "checked": false,
+     "r": "どちら から です か",
+     "dev": "दोचिरा कारा देसु का"
+    },
+    {
+     "id": "talk:ja:meeting:5",
+     "topic": "meeting",
+     "sort": 5,
+     "t": "インドです。",
+     "e": "India.",
+     "mr": "भारतातला.",
+     "checked": false,
+     "r": "いんど です",
+     "re": "talk:ja:meeting:4",
+     "dev": "इंदो देसु"
+    },
+    {
+     "id": "talk:ja:meeting:6",
+     "topic": "meeting",
+     "sort": 6,
+     "t": "日本は長いんですか。",
+     "e": "Have you been in Japan long?",
+     "mr": "जपानमध्ये बरेच दिवस आहात का?",
+     "checked": false,
+     "r": "にほん わ ながいん です か",
+     "dev": "निहों वा नागाइं देसु का"
+    },
+    {
+     "id": "talk:ja:meeting:7",
+     "topic": "meeting",
+     "sort": 7,
+     "t": "いや、まだそんなに。",
+     "e": "No, not that long yet.",
+     "mr": "नाही, अजून तितके नाही.",
+     "checked": false,
+     "r": "いや まだ そんなに",
+     "re": "talk:ja:meeting:6",
+     "dev": "इया मादा सोंनानि"
+    },
+    {
+     "id": "talk:ja:meeting:8",
+     "topic": "meeting",
+     "sort": 8,
+     "t": "日本語、上手ですね。",
+     "e": "Your Japanese is good!",
+     "mr": "तुमचं जपानी छान आहे!",
+     "checked": false,
+     "r": "にほんご じょうず です ね",
+     "dev": "निहोंगो जोज़ु देसु ने"
+    },
+    {
+     "id": "talk:ja:meeting:9",
+     "topic": "meeting",
+     "sort": 9,
+     "t": "いえいえ、まだまだです。",
+     "e": "Oh no, I've a long way to go.",
+     "mr": "छे छे, अजून खूप शिकायचंय.",
+     "checked": false,
+     "r": "いえいえ まだまだ です",
+     "re": "talk:ja:meeting:8",
+     "dev": "इएइए मादामादा देसु"
+    },
+    {
+     "id": "talk:ja:meeting:10",
+     "topic": "meeting",
+     "sort": 10,
+     "t": "お仕事は何されてるんですか。",
+     "e": "What do you do for work?",
+     "mr": "तुम्ही काय काम करता?",
+     "checked": false,
+     "r": "おしごと わ なに されてるん です か",
+     "dev": "ओशिगोतो वा नानि सारेतेरुं देसु का"
+    },
+    {
+     "id": "talk:ja:meeting:11",
+     "topic": "meeting",
+     "sort": 11,
+     "t": "会社員です。",
+     "e": "I work for a company.",
+     "mr": "मी एका कंपनीत काम करतो.",
+     "checked": false,
+     "r": "かいしゃいん です",
+     "re": "talk:ja:meeting:10",
+     "dev": "काइशाइं देसु"
+    },
+    {
+     "id": "talk:ja:meeting:12",
+     "topic": "meeting",
+     "sort": 12,
+     "t": "趣味は何ですか。",
+     "e": "What do you like doing in your free time?",
+     "mr": "तुमचे छंद काय?",
+     "checked": false,
+     "r": "しゅみ わ なん です か",
+     "dev": "शुमि वा नां देसु का"
+    },
+    {
+     "id": "talk:ja:meeting:13",
+     "topic": "meeting",
+     "sort": 13,
+     "t": "料理とか、旅行とかです。",
+     "e": "Cooking, travel, that kind of thing.",
+     "mr": "स्वयंपाक, प्रवास, असंच काहीतरी.",
+     "checked": false,
+     "r": "りょうり とか りょこう とか です",
+     "re": "talk:ja:meeting:12",
+     "dev": "र्योरि तोका र्योको तोका देसु"
+    },
+    {
+     "id": "talk:ja:meeting:14",
+     "topic": "meeting",
+     "sort": 14,
+     "t": "どこに住んでるんですか。",
+     "e": "Where do you live?",
+     "mr": "तुम्ही कुठे राहता?",
+     "checked": false,
+     "r": "どこ に すんでるん です か",
+     "dev": "दोको नि सुंदेरुं देसु का"
+    },
+    {
+     "id": "talk:ja:meeting:15",
+     "topic": "meeting",
+     "sort": 15,
+     "t": "お会いできてよかったです。",
+     "e": "It was nice meeting you.",
+     "mr": "तुम्हाला भेटून छान वाटलं.",
+     "checked": false,
+     "r": "おあい できて よかった です",
+     "dev": "ओआइ देकिते योकात्ता देसु"
+    }
+   ]
   }
  ]
 }
