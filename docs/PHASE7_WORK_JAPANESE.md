@@ -291,6 +291,13 @@ apologising, declining, reporting progress, asking permission, saying
    content commit `93716dc637736ec85d0a3fd0a9efb38915044336`. Each choice has its
    own pair of full forms; answers in order: 開けてもよろしいでしょうか,
    帰らせていただけますか, 質問してもよろしいでしょうか, 説明させていただけますか.
+5. **7H-5 Saying "understood"** (`ja-work-understood`): 承知しました (humble, safe
+   for managers, customers and outside contacts; 承知いたしました more polite)
+   versus 了解です (friendly, with teammates at your level). A detail covers
+   かしこまりました and notes that 了解しました to a manager is debated. Four new
+   examples are appended to `politeness:ja` (indices 35–38), pinned to content
+   commit `b2df3a31cd2c4ed1f833f311c54dc6ecf6714984`. Choice answers in order:
+   承知しました, 了解です, 承知しました, 了解です.
 
 Next after 7F: the final 7G device check.
 

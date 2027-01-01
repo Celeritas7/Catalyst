@@ -873,6 +873,10 @@
       - {t: "今日は早めに帰らせていただけますか。", r: "きょう わ はやめに かえらせて いただけますか", e: "Could you let me leave early today?", h: "いただけますか"}
       - {t: "一つ質問してもよろしいでしょうか。", r: "ひとつ しつもん しても よろしいでしょうか", e: "May I ask one question?", h: "よろしいでしょうか"}
       - {t: "来週、提案の説明をさせていただけますか。", r: "らいしゅう ていあん の せつめい を させて いただけますか", e: "Could you let me explain the proposal next week?", h: "させていただけますか"}
+      - {t: "承知しました、明日までにお送りします。", r: "しょうち しました あした まで に おおくり します", e: "Understood. I will send it by tomorrow.", h: "承知しました"}
+      - {t: "了解です、じゃあ三時に集合で。", r: "りょうかい です じゃあ さんじ に しゅうごう で", e: "Got it, so we meet at three.", h: "了解です"}
+      - {t: "承知しました、すぐに修正いたします。", r: "しょうち しました すぐに しゅうせい いたします", e: "Understood. I will correct it right away.", h: "承知しました"}
+      - {t: "了解です、後で確認しておきます。", r: "りょうかい です あとで かくにん して おきます", e: "Got it, I'll check it later.", h: "了解です"}
   my:
     form: "ပါ"
     note: "ပါ before the ending, or after a command, makes it polite."
