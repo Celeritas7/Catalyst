@@ -51,7 +51,7 @@ topics:
       - {t: "ဒီနေ့ မအားဘူး။", e: "I'm not free today.", mr: "आज मला वेळ नाही.", re: 9}
       - {t: "ကိစ္စမရှိပါဘူး။ နောက်မှ ဆုံကြတာပေါ့။", e: "No problem. Let's meet another time.", mr: "काही हरकत नाही. पुन्हा कधीतरी भेटू.", re: 10}
       - {t: "ဖုန်းနံပါတ် ရနိုင်မလား။", e: "Could I have your phone number?", mr: "तुमचा फोन नंबर मिळेल का?"}
-      - {t: "ဗိုက်ဘာ ရှိလား။", e: "Do you have Viber?", mr: "तुमच्याकडे Viber आहे का?"}
+      - {t: "ဗိုင်ဘာ ရှိလား။", e: "Do you have Viber?", mr: "तुमच्याकडे Viber आहे का?"}
       - {t: "ဒီနေ့ ပျော်ခဲ့တယ်။", e: "I had a great time today.", mr: "आज खूप मजा आली."}
       - {t: "အိမ်ရောက်ရင် စာပို့နော်။", e: "Message me when you get home.", mr: "घरी पोहोचल्यावर मेसेज करा हं."}
 
