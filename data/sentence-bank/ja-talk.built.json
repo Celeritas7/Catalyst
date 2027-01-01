@@ -1557,6 +1557,170 @@
      "dev": "जा राइशुउ नि शियो"
     }
    ]
+  },
+  {
+   "id": "home",
+   "title": "Home and neighbours",
+   "lines": [
+    {
+     "id": "talk:ja:home:1",
+     "topic": "home",
+     "sort": 1,
+     "t": "お届け物です。",
+     "e": "A delivery for you. (at the intercom)",
+     "mr": "तुमचं पार्सल आहे.",
+     "checked": false,
+     "r": "おとどけもの です",
+     "dev": "ओतोदोकेमोनो देसु"
+    },
+    {
+     "id": "talk:ja:home:2",
+     "topic": "home",
+     "sort": 2,
+     "t": "はい、今行きます。",
+     "e": "OK, coming!",
+     "mr": "हो, आलोच.",
+     "checked": false,
+     "r": "はい いま いきます",
+     "re": "talk:ja:home:1",
+     "dev": "हाइ इमा इकिमासु"
+    },
+    {
+     "id": "talk:ja:home:3",
+     "topic": "home",
+     "sort": 3,
+     "t": "ここにサインお願いします。",
+     "e": "Please sign here.",
+     "mr": "इथे सही करा.",
+     "checked": false,
+     "r": "ここ に さいん おねがい します",
+     "dev": "कोको नि साइं ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:home:4",
+     "topic": "home",
+     "sort": 4,
+     "t": "はい、これでいいですか。",
+     "e": "Sure, is this all right?",
+     "mr": "हो, असं चालेल?",
+     "checked": false,
+     "r": "はい これ で いい です か",
+     "re": "talk:ja:home:3",
+     "dev": "हाइ कोरे दे इइ देसु का"
+    },
+    {
+     "id": "talk:ja:home:5",
+     "topic": "home",
+     "sort": 5,
+     "t": "再配達をお願いしたいんですが。",
+     "e": "I'd like to have a parcel redelivered.",
+     "mr": "मला पार्सलची पुन्हा डिलिव्हरी हवी आहे.",
+     "checked": false,
+     "r": "さいはいたつ お おねがい したいん です が",
+     "dev": "साइहाइतात्सु ओ ओनेगाइ शिताइं देसु गा"
+    },
+    {
+     "id": "talk:ja:home:6",
+     "topic": "home",
+     "sort": 6,
+     "t": "隣の田中です。よろしくお願いします。",
+     "e": "I'm Tanaka from next door. Nice to meet you.",
+     "mr": "मी शेजारचा तानाका. ओळख ठेवा.",
+     "checked": false,
+     "r": "となり の たなか です よろしく おねがい します",
+     "dev": "तोनारि नो तानाका देसु योरोशिकु ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:home:7",
+     "topic": "home",
+     "sort": 7,
+     "t": "こちらこそ、よろしくお願いします。",
+     "e": "Nice to meet you too.",
+     "mr": "मलाही तुम्हाला भेटून आनंद झाला.",
+     "checked": false,
+     "r": "こちらこそ よろしく おねがい します",
+     "re": "talk:ja:home:6",
+     "dev": "कोचिराकोसो योरोशिकु ओनेगाइ शिमासु"
+    },
+    {
+     "id": "talk:ja:home:8",
+     "topic": "home",
+     "sort": 8,
+     "t": "隣に引っ越してきました。",
+     "e": "I've just moved in next door.",
+     "mr": "मी शेजारी राहायला आलोय.",
+     "checked": false,
+     "r": "となり に ひっこして きました",
+     "dev": "तोनारि नि हिक्कोशिते किमाशिता"
+    },
+    {
+     "id": "talk:ja:home:9",
+     "topic": "home",
+     "sort": 9,
+     "t": "燃えるゴミって何曜日ですか。",
+     "e": "Which day is burnable rubbish?",
+     "mr": "जाळण्याचा कचरा कोणत्या दिवशी टाकायचा?",
+     "checked": false,
+     "r": "もえる ごみって なんようび です か",
+     "dev": "मोएरु गोमित्ते नांयोबि देसु का"
+    },
+    {
+     "id": "talk:ja:home:10",
+     "topic": "home",
+     "sort": 10,
+     "t": "月曜と木曜ですよ。",
+     "e": "Mondays and Thursdays.",
+     "mr": "सोमवार आणि गुरुवार.",
+     "checked": false,
+     "r": "げつよう と もくよう です よ",
+     "dev": "गेत्सुयो तो मोकुयो देसु यो"
+    },
+    {
+     "id": "talk:ja:home:11",
+     "topic": "home",
+     "sort": 11,
+     "t": "分かりました、ありがとうございます。",
+     "e": "Got it, thank you.",
+     "mr": "समजलं, धन्यवाद.",
+     "checked": false,
+     "r": "わかりました ありがとう ございます",
+     "re": "talk:ja:home:10",
+     "dev": "वाकारिमाशिता आरिगातो गोज़ाइमासु"
+    },
+    {
+     "id": "talk:ja:home:12",
+     "topic": "home",
+     "sort": 12,
+     "t": "うるさくてすみません。",
+     "e": "Sorry about the noise.",
+     "mr": "आवाजाबद्दल माफ करा.",
+     "checked": false,
+     "r": "うるさくて すみません",
+     "dev": "उरुसाकुते सुमिमासें"
+    },
+    {
+     "id": "talk:ja:home:13",
+     "topic": "home",
+     "sort": 13,
+     "t": "いってきます。",
+     "e": "I'm off! (leaving home)",
+     "mr": "येतो हं!",
+     "checked": false,
+     "r": "いって きます",
+     "dev": "इत्ते किमासु"
+    },
+    {
+     "id": "talk:ja:home:14",
+     "topic": "home",
+     "sort": 14,
+     "t": "ただいま。",
+     "e": "I'm home!",
+     "mr": "आलो घरी!",
+     "checked": false,
+     "r": "ただいま",
+     "dev": "तादाइमा"
+    }
+   ]
   }
  ]
 }
